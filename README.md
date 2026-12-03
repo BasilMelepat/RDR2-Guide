@@ -30,6 +30,25 @@ Fill in `MONGODB_URI` (local MongoDB or an Atlas connection string) and `JWT_SEC
 
 Express serves `client/dist` and `/api` from one origin, so the cookie and the service worker work without extra setup. Production needs HTTPS (any host that gives you a certificate, such as Render, Railway or a VPS behind Caddy or nginx).
 
+## Deploy on Vercel (two projects)
+
+This repo is set up for the API at https://rdr2-fullguide-api.vercel.app and the app at https://rdr2-fullguide.vercel.app.
+
+**API project** (Root Directory: `server`)
+
+Environment variables:
+
+- `MONGODB_URI`: your MongoDB Atlas connection string (allow Vercel's IPs in Atlas, or use 0.0.0.0/0)
+- `JWT_SECRET`: a long random string
+- `NODE_ENV`: `production`
+- `CLIENT_ORIGIN`: `https://rdr2-fullguide.vercel.app`
+
+**App project** (Root Directory: `client`, framework Vite)
+
+No environment variables are needed. `client/vercel.json` forwards `/api/*` to the API project, so the browser only ever talks to the app's own address. That keeps the sign-in cookie first-party, which browsers that block third-party cookies (Safari, for example) require. If you rename the API project, change the address in `client/vercel.json`.
+
+Check `https://rdr2-fullguide-api.vercel.app/api/health` returns `{"ok":true}`, then sign up on the app.
+
 ## API
 
 | Method | Path | Purpose |
