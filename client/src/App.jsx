@@ -2,29 +2,40 @@ import React, { useCallback, useEffect, useRef, useState } from "react";
 import Ledger from "./Ledger.jsx";
 import AuthForm from "./AuthForm.jsx";
 import About from "./About.jsx";
+import Account from "./Account.jsx";
+import Nav from "./Nav.jsx";
 import * as api from "./api.js";
 import { readLocal, writeLocal, isDirty, setDirty } from "./storage.js";
 
 const GUEST = "frontier-ledger-guest";
 const getGuest = () => { try { return localStorage.getItem(GUEST) === "1"; } catch { return false; } };
 const setGuestFlag = (v) => { try { v ? localStorage.setItem(GUEST, "1") : localStorage.removeItem(GUEST); } catch { /* ignore */ } };
+const viewFromHash = () => (location.hash === "#about" ? "about" : location.hash === "#account" ? "account" : "ledger");
 
 export default function App() {
   const [phase, setPhase] = useState("boot"); // boot | ready
   const [user, setUser] = useState(null);
   const [note, setNote] = useState("");
+  const [offline, setOffline] = useState(false);
+  const [toast, setToast] = useState("");
   const [guest, setGuest] = useState(getGuest());
-  const [showAuth, setShowAuth] = useState(false);
-  const [view, setView] = useState(location.hash === "#about" ? "about" : "ledger");
+  const [view, setView] = useState(viewFromHash());
   const userRef = useRef(null);
   const timer = useRef(null);
+  const toastTimer = useRef(null);
+
+  const say = useCallback((text) => {
+    setToast(text);
+    clearTimeout(toastTimer.current);
+    toastTimer.current = setTimeout(() => setToast(""), 2600);
+  }, []);
 
   useEffect(() => {
-    const onHash = () => setView(location.hash === "#about" ? "about" : "ledger");
+    const onHash = () => setView(viewFromHash());
     window.addEventListener("hashchange", onHash);
     return () => window.removeEventListener("hashchange", onHash);
   }, []);
-  const go = (v) => { location.hash = v === "about" ? "about" : ""; setView(v); window.scrollTo(0, 0); };
+  const go = (v) => { location.hash = v === "ledger" ? "" : v; setView(v); window.scrollTo(0, 0); };
 
   // Decide what progress the tracker starts from, then show it.
   useEffect(() => {
@@ -41,7 +52,7 @@ export default function App() {
         }
         setNote("Synced to your account.");
       } catch (e) {
-        if (e.status !== 401 && userRef.current) setNote("Offline. Changes sync when you reconnect.");
+        if (e.status !== 401 && userRef.current) setOffline(true);
       }
       setPhase("ready");
     })();
@@ -52,13 +63,14 @@ export default function App() {
     try {
       await api.putProgress(readLocal());
       setDirty(false);
+      setOffline(false);
       setNote("Synced to your account.");
     } catch (e) {
-      if (e.status === 401) { setUser(null); userRef.current = null; setNote("Session expired. Sign in again."); return; }
+      if (e.status === 401) { setUser(null); userRef.current = null; say("Session expired. Sign in again."); return; }
       setDirty(true);
-      setNote("Offline. Changes sync when you reconnect.");
+      setOffline(true);
     }
-  }, []);
+  }, [say]);
 
   // Save after the tracker reports a change.
   useEffect(() => {
@@ -80,6 +92,7 @@ export default function App() {
     writeLocal(checked);
     setDirty(false);
     setGuestFlag(false);
+    location.hash = "";
     window.location.reload();                                  // restart the tracker with the merged ticks
   }
 
@@ -87,53 +100,43 @@ export default function App() {
     try { await api.logout(); } catch { /* ignore */ }
     setDirty(false);
     setUser(null); userRef.current = null;
-    setNote("");
+    setNote(""); setOffline(false);
+    setGuestFlag(true); setGuest(true);
+    say("Signed out. Progress stays on this device.");
   }
 
-  function openSignIn() { setShowAuth(true); setView("ledger"); }
-
-  function skip() { setGuestFlag(true); setGuest(true); setShowAuth(false); }
+  function skip() { setGuestFlag(true); setGuest(true); }
 
   if (phase === "boot") return <p className="boot">Loading the ledger&hellip;</p>;
 
-  const gated = !user && (!guest || showAuth);
-  const hideLedger = gated || view === "about";
+  if (!user && !guest) {
+    return (
+      <main className="gate">
+        <div className="logo big" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34" fill="currentColor"><path d="m12 17.27 6.18 3.73-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" /></svg></div>
+        <p className="eyebrow">Red Dead Redemption 2</p>
+        <h1>Frontier Ledger</h1>
+        <p className="lead">Create an account to keep your progress on every device, or skip and keep it on this device only. You can sign in later from the Account tab.</p>
+        <AuthForm onDone={authed} onSkip={skip} />
+      </main>
+    );
+  }
 
   return (
     <>
-      {gated && (
-        <main className="gate">
-          <p className="eyebrow">Red Dead Redemption 2 &middot; Completionist guide</p>
-          <h1>Frontier Ledger</h1>
-          <p>Create an account to keep your progress on every device, or skip and keep it on this device only. You can sign in later from the bar at the top.</p>
-          <AuthForm onDone={authed} onSkip={skip} />
-        </main>
-      )}
-      {!gated && view === "about" && (
-        <About user={user} guest={guest} note={note} onSignIn={openSignIn} onSignOut={signOut} onBack={() => go("ledger")} />
-      )}
       {/* The tracker stays mounted so its state survives; it is only hidden. */}
-      <div hidden={hideLedger}>
-        <div className="acct">
-          <div className="acct-in">
-            {user ? (
-              <>
-                <span className="acct-name">{user.name || user.email}</span>
-                <button type="button" onClick={signOut}>Sign out</button>
-              </>
-            ) : (
-              <>
-                <button type="button" onClick={openSignIn}>Sign in / Sign up</button>
-                <span className="acct-note">Guest mode. Progress is saved on this device.</span>
-              </>
-            )}
-            {note && <span className="acct-note" role="status">{note}</span>}
-            <span className="spacer" />
-            <button type="button" onClick={() => go("about")}>About</button>
-          </div>
+      <div hidden={view !== "ledger"} className="view"><Ledger name={user ? (user.name || user.email.split("@")[0]) : ""} /></div>
+      {view === "account" && (
+        <div className="view">
+          <Account user={user} note={note} offline={offline} onDone={authed} onSignOut={signOut} />
         </div>
-        <Ledger />
-      </div>
+      )}
+      {view === "about" && (
+        <div className="view">
+          <About user={user} guest={guest} note={offline ? "Offline. Changes sync when you reconnect." : note} onSignIn={() => go("account")} onSignOut={signOut} onBack={() => go("ledger")} />
+        </div>
+      )}
+      <div className={"toast" + (toast ? " show" : "")} role="status" aria-live="polite">{toast}</div>
+      <Nav view={view} onGo={go} />
     </>
   );
 }

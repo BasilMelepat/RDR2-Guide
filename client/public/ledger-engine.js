@@ -878,12 +878,32 @@
       (it[2] ? '<span class="wh">' + esc(it[2]) + "</span>" : "") + "</span></label></li>";
   }
 
+  var IC = {
+    flag: '<path d="M14.4 6 14 4H5v17h2v-7h5.6l.4 2h7V6z"/>',
+    bookmark: '<path d="M17 3H7c-1.1 0-1.99.9-1.99 2L5 21l7-3 7 3V5c0-1.1-.9-2-2-2z"/>',
+    star: '<path d="m12 17.27 6.18 3.73-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>',
+    paw: '<circle cx="5" cy="10" r="2.2"/><circle cx="9.5" cy="5.5" r="2.2"/><circle cx="14.5" cy="5.5" r="2.2"/><circle cx="19" cy="10" r="2.2"/><path d="M12 10.5c-3 0-6 3.2-6 6 0 2 1.5 3 3 3 1.2 0 2-.5 3-.5s1.8.5 3 .5c1.5 0 3-1 3-3 0-2.8-3-6-6-6z"/>',
+    leaf: '<path d="M6.05 8.05c-2.73 2.73-2.73 7.15-.02 9.88 1.47-3.4 4.09-6.24 7.36-7.93-2.77 2.34-4.71 5.61-5.39 9.32 2.6 1.23 5.8.78 7.95-1.37C19.1 14.9 20 4 20 4S9.3 4.9 6.05 8.05z"/>',
+    chev: '<path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>',
+    lock: '<path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/>',
+    check: '<path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>'
+  };
+  function ico(name, cls) { return '<svg class="ic ' + (cls || "") + '" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false" fill="currentColor">' + IC[name] + "</svg>"; }
+  function secIcon(sec) {
+    var k = (sec.key + " " + sec.title).toLowerCase();
+    if (/^main/.test(sec.key)) return "flag";
+    if (/^(todo|left)/.test(sec.key)) return "bookmark";
+    if (/plant|herb|flower|mushroom|berr/.test(k)) return "leaf";
+    if (/animal|wildlife|fish|bird|mammal|reptile|amphib|legend|exotic|trapper|pelt/.test(k)) return "paw";
+    return "star";
+  }
+
   function secHtml(sec) {
     var open = openState[sec.key];
     if (open === undefined) open = !!sec.open;
-    var h = '<details data-sec="' + esc(sec.key) + '"' + (open ? " open" : "") + "><summary><h2>" + esc(sec.title) + "</h2>" +
+    var h = '<details data-sec="' + esc(sec.key) + '"' + (open ? " open" : "") + "><summary><span class=\"sic\">" + ico(secIcon(sec)) + "</span><h2>" + esc(sec.title) + "</h2>" +
       (sec.from ? '<span class="from">' + esc(sec.from) + "</span>" : "") +
-      '<span class="count"></span></summary>';
+      '<span class="count"></span>' + ico("chev", "chev") + "</summary>";
     if (sec.sub) h += '<p class="sub">' + esc(sec.sub) + "</p>";
     h += "<ul>";
     sec.items.forEach(function (it) { h += itemHtml(it, !!sec.mission); });
@@ -920,7 +940,7 @@
     host.innerHTML = out.map(secHtml).join("");
   }
 
-  var LOCK = '<svg class="lock" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" focusable="false"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="currentColor"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+  var LOCK = ico("lock", "lock");
 
   function renderTabs() {
     var strip = $("tabs");
@@ -1015,9 +1035,42 @@
     $("bar").setAttribute("aria-valuenow", pct);
     renderTabs();
     renderStatus();
+    updateStats();
   }
 
-  function render() { renderSecs(); update(); }
+  // Whole-game numbers for the statistics panel.
+  function updateStats() {
+    var rq = 0, rd = 0, un = 0, ticks = 0, n, C = 439.82;
+    for (n = 1; n <= 7; n++) {
+      var r = required(n);
+      rq += r.length; rd += countDone(r);
+      if (isUnlocked(n)) un++;
+    }
+    Object.keys(checked).forEach(function (k) {
+      if (checked[k] && k.indexOf("#") < 0 && !/^ov\d/.test(k)) ticks++;
+    });
+    var pct = rq ? Math.round(rd / rq * 100) : 0;
+    var ring = $("sring");
+    if (!ring) return;
+    ring.style.strokeDasharray = C;
+    ring.style.strokeDashoffset = C * (1 - pct / 100);
+    $("spct").textContent = pct + "%";
+    $("s1").textContent = un + " / 7";
+    $("s2").textContent = rd + " / " + rq;
+    $("s3").textContent = ticks;
+  }
+
+  function enter() {
+    ["status", "secs"].forEach(function (id) {
+      var el = $(id);
+      el.classList.remove("enter");
+      void el.offsetWidth;
+      el.classList.add("enter");
+      clearTimeout(el._t);
+      el._t = setTimeout(function () { el.classList.remove("enter"); }, 1200);
+    });
+  }
+  function render() { renderSecs(); update(); enter(); }
 
   function persist() { saveLocal(); }
 

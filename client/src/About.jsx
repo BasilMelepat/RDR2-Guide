@@ -9,9 +9,8 @@ const rows = [
 
 export default function About({ user, guest, note, onSignIn, onSignOut, onBack }) {
   return (
-    <main className="gate about">
-      <p className="eyebrow">Red Dead Redemption 2 &middot; Completionist guide</p>
-      <h1>About</h1>
+    <main className="page about">
+      <h1 className="ptitle">About</h1>
       <p>Frontier Ledger is a chapter-by-chapter completionist checklist. Progress carries over from chapter to chapter, and it works offline once installed.</p>
 
       <dl className="about-list">

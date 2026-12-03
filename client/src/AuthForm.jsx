@@ -43,7 +43,7 @@ export default function AuthForm({ onDone, onSkip }) {
       {error && <p className="auth-error" role="alert">{error}</p>}
       <div className="gate-actions">
         <button type="submit" className="primary" disabled={busy}>{busy ? "One moment..." : up ? "Create account" : "Sign in"}</button>
-        <button type="button" onClick={onSkip}>Skip for now</button>
+        {onSkip && <button type="button" onClick={onSkip}>Skip for now</button>}
       </div>
     </form>
   );

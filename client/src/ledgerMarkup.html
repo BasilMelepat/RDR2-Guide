@@ -1,27 +1,59 @@
 <div class="wrap">
   <header class="top">
-    <p class="eyebrow">Red Dead Redemption 2 &middot; Completionist guide</p>
-    <h1>Frontier Ledger</h1>
-    <div class="overall">
-      <div class="bar" role="progressbar" aria-label="Progress in this chapter view" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="bar"><i id="barfill"></i></div>
-      <div class="count"><b id="done">0</b> / <span id="total">0</span></div>
+    <div class="hello">
+      <p class="eyebrow">Red Dead Redemption 2 &middot; Completionist</p>
+      <h1><span id="greet">Good evening</span>, <b id="who">rider</b></h1>
     </div>
-    <div class="tabs" id="tabs" role="tablist" aria-label="Chapters"></div>
+    <label class="search">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+      <input type="search" id="q" placeholder="Search name or place" aria-label="Search the checklist">
+    </label>
+    <div class="count total" title="Ticked in this chapter view"><b id="done">0</b><span>/</span><span id="total">0</span></div>
+    <div class="bar" role="progressbar" aria-label="Progress in this chapter view" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="bar"><i id="barfill"></i></div>
   </header>
 
-  <div class="tools">
-    <input type="search" id="q" placeholder="Search name or place" aria-label="Search the checklist">
-    <button type="button" id="hide" aria-pressed="false">Hide done</button>
-  </div>
+  <div class="grid">
+    <aside class="side">
+      <section class="chapters" aria-label="Chapters">
+        <h2 class="shead">Chapters</h2>
+        <div class="tabs" id="tabs" role="tablist" aria-label="Chapters"></div>
+      </section>
 
-  <div id="status"></div>
-  <div id="secs"></div>
+      <section class="stats" aria-label="Your statistics">
+        <h2 class="shead">Your statistics</h2>
+        <div class="ringwrap">
+          <svg class="ring" viewBox="0 0 180 180" aria-hidden="true">
+            <circle class="rt" cx="90" cy="90" r="70"/>
+            <circle class="rf" id="sring" cx="90" cy="90" r="70" transform="rotate(-90 90 90)"/>
+          </svg>
+          <div class="rc"><small>Story progress</small><b id="spct">0%</b></div>
+        </div>
+        <div class="badges">
+          <div class="badge"><span class="bic"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M12 17c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm6-9h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6h1.9c0-1.71 1.39-3.1 3.1-3.1s3.1 1.39 3.1 3.1v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2z"/></svg></span><b id="s1">0 / 7</b><small>Chapters open</small></div>
+          <div class="badge"><span class="bic"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M14.4 6 14 4H5v17h2v-7h5.6l.4 2h7V6z"/></svg></span><b id="s2">0 / 0</b><small>Story missions</small></div>
+          <div class="badge"><span class="bic"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg></span><b id="s3">0</b><small>Items ticked</small></div>
+        </div>
+      </section>
+    </aside>
 
-  <div class="foot">
-    <p>A chapter opens once its required main missions are ticked. Optional missions do not count toward that. Everything you tick stays ticked in later chapters, so each chapter lists every compendium animal, plant and collectible found so far, plus what is new.</p>
-    <p>The in-game compendium (Pause, Progress, Compendium) shows blank slots for anything still missing, so use it to catch what this list misses. Spawns rotate: quitting to the main menu and continuing reshuffles which species appear nearby.</p>
-    <p id="sync">Progress is saved on this device. Export it to back it up or move it to another device.</p>
-    <div class="actions"><button type="button" id="export">Export progress</button><button type="button" id="import">Import progress</button><button type="button" id="install" class="primary" hidden>Install app</button><input type="file" id="importfile" accept="application/json,.json" hidden></div>
-    <div id="resetbox"><button type="button" id="reset">Reset all ticks</button></div>
+    <main class="main">
+      <div id="status"></div>
+      <div class="listhead">
+        <h2>Checklist</h2>
+        <button type="button" id="hide" class="chip" aria-pressed="false">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+          Hide done
+        </button>
+      </div>
+      <div id="secs"></div>
+
+      <div class="foot">
+        <p>A chapter opens once its required main missions are ticked. Optional missions do not count toward that. Everything you tick stays ticked in later chapters, so each chapter lists every compendium animal, plant and collectible found so far, plus what is new.</p>
+        <p>The in-game compendium (Pause, Progress, Compendium) shows blank slots for anything still missing, so use it to catch what this list misses. Spawns rotate: quitting to the main menu and continuing reshuffles which species appear nearby.</p>
+        <p id="sync">Progress is saved on this device. Export it to back it up or move it to another device.</p>
+        <div class="actions"><button type="button" id="export">Export progress</button><button type="button" id="import">Import progress</button><button type="button" id="install" class="primary" hidden>Install app</button><input type="file" id="importfile" accept="application/json,.json" hidden></div>
+        <div id="resetbox"><button type="button" id="reset">Reset all ticks</button></div>
+      </div>
+    </main>
   </div>
 </div>

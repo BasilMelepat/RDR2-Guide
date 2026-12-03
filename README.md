@@ -68,9 +68,13 @@ Check `https://rdr2-fullguide-api.vercel.app/api/health` returns `{"ok":true}`, 
 - Later loads: the account is the source of truth, unless you changed things offline, in which case the device's version is sent up first.
 - Two devices edited offline at once: the last one to sync wins.
 
+## Look and feel
+
+The UI follows a dark maroon dashboard style: a left icon rail on wide screens (a bottom tab bar on phones), a greeting header with search, a hero card for the current chapter, a chapter list, a statistics ring, filled icons, rounded cards and short entrance animations. Animations are switched off for people who have "reduce motion" turned on. Styling lives in `client/src/theme.css` and `client/src/app.css`; the tracker's markup is `client/src/ledgerMarkup.html`.
+
 ## About page and build number
 
-The About page (the About button in the top bar, or `#about` in the address) shows the version from `client/package.json` and a build number. The build number is `BUILD_NUMBER` from your CI if set, otherwise the build time as `YYMMDD.HHMM` (UTC). It also has Sign in and Sign out.
+The About page (the About tab, or `#about` in the address) shows the version from `client/package.json` and a build number. The build number is `BUILD_NUMBER` from your CI if set, otherwise the build time as `YYMMDD.HHMM` (UTC). It also has Sign in and Sign out.
 
 ## Updating the app
 

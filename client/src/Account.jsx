@@ -1,0 +1,37 @@
+import React from "react";
+import Icon from "./icons.jsx";
+import AuthForm from "./AuthForm.jsx";
+
+export default function Account({ user, note, offline, onDone, onSignOut }) {
+  if (!user) {
+    return (
+      <main className="page">
+        <h1 className="ptitle">Account</h1>
+        <section className="panel">
+          <div className="hero-ic"><Icon name="cloud" size={30} /></div>
+          <h2>Keep your progress everywhere</h2>
+          <p>You are using the ledger as a guest, so ticks are saved on this device only. Sign up or sign in to sync them across your devices. Ticks already on this device are kept.</p>
+          <AuthForm onDone={onDone} />
+        </section>
+      </main>
+    );
+  }
+  const initial = (user.name || user.email || "?").trim().charAt(0).toUpperCase();
+  return (
+    <main className="page">
+      <h1 className="ptitle">Account</h1>
+      <section className="panel profile">
+        <div className="avatar" aria-hidden="true">{initial}</div>
+        <div className="who">
+          <b>{user.name || "Frontier rider"}</b>
+          <span>{user.email}</span>
+        </div>
+      </section>
+      <section className="panel">
+        <div className="row"><span className="row-ic"><Icon name="cloud" /></span><div><b>Sync</b><span>{offline ? "Offline. Changes sync when you reconnect." : note || "Synced to your account."}</span></div></div>
+        <div className="row"><span className="row-ic"><Icon name="phone" /></span><div><b>This device</b><span>Progress is also kept here so the app works offline.</span></div></div>
+      </section>
+      <button type="button" className="primary wide" onClick={onSignOut}><Icon name="logout" size={20} /> Sign out</button>
+    </main>
+  );
+}
