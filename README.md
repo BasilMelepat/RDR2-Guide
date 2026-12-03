@@ -1,0 +1,58 @@
+# Frontier Ledger (MERN)
+
+A chapter-by-chapter completionist checklist for Red Dead Redemption 2.
+
+- **MongoDB + Mongoose**: stores each user's ticked items
+- **Express**: email and password sign up and sign in (passwords hashed with bcrypt, session in an httpOnly cookie) and a small progress API
+- **React (Vite)**: app shell, sign up and sign in form, account bar and sync; hosts the tracker
+- **Node**: runs the server, and in production also serves the built React app
+- **PWA**: installable and works offline. Ticks made offline are saved on the device and synced when you reconnect.
+
+The tracker itself (all chapters, collectibles, unlock rules, link sync) is `client/public/ledger-engine.js`. React mounts it, seeds its starting ticks from your account, and saves each change through the API.
+
+## 1. Configure
+
+    cp server/.env.example server/.env
+
+Fill in `MONGODB_URI` (local MongoDB or an Atlas connection string) and `JWT_SECRET` (a long random string).
+
+## 2. Run in development
+
+    npm run install:all
+    npm run dev:server      # API on http://localhost:5000
+    npm run dev:client      # app on http://localhost:5173 (proxies /api to the server)
+
+## 3. Run in production
+
+    npm run install:all
+    npm run build           # builds client/dist
+    NODE_ENV=production npm start
+
+Express serves `client/dist` and `/api` from one origin, so the cookie and the service worker work without extra setup. Production needs HTTPS (any host that gives you a certificate, such as Render, Railway or a VPS behind Caddy or nginx).
+
+## API
+
+| Method | Path | Purpose |
+| --- | --- | --- |
+| POST | `/api/auth/signup` | Body `{ name, email, password }`. Creates the account and signs in |
+| POST | `/api/auth/login` | Body `{ email, password }`. Sets the session cookie |
+| GET | `/api/auth/me` | Current user |
+| POST | `/api/auth/logout` | Clears the cookie |
+| GET | `/api/progress` | Saved ticks |
+| PUT | `/api/progress` | Replace saved ticks with `{ checked }` |
+| POST | `/api/progress/merge` | Add ticks without removing any (used at first sign-in) |
+
+## How sync behaves
+
+- Guests: the first screen offers sign up, sign in or **Skip for now**. Skipping keeps ticks in this browser only, and the account bar stays available for signing in later.
+- First sign-in or sign-up: ticks already on the device are merged into the account, so nothing is lost.
+- Later loads: the account is the source of truth, unless you changed things offline, in which case the device's version is sent up first.
+- Two devices edited offline at once: the last one to sync wins.
+
+## About page and build number
+
+The About page (the About button in the top bar, or `#about` in the address) shows the version from `client/package.json` and a build number. The build number is `BUILD_NUMBER` from your CI if set, otherwise the build time as `YYMMDD.HHMM` (UTC). It also has Sign in and Sign out.
+
+## Updating the app
+
+Change `CACHE` in `client/public/sw.js` when you ship changes so installed copies refresh.

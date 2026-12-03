@@ -1,0 +1,27 @@
+<div class="wrap">
+  <header class="top">
+    <p class="eyebrow">Red Dead Redemption 2 &middot; Completionist guide</p>
+    <h1>Frontier Ledger</h1>
+    <div class="overall">
+      <div class="bar" role="progressbar" aria-label="Progress in this chapter view" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="bar"><i id="barfill"></i></div>
+      <div class="count"><b id="done">0</b> / <span id="total">0</span></div>
+    </div>
+    <div class="tabs" id="tabs" role="tablist" aria-label="Chapters"></div>
+  </header>
+
+  <div class="tools">
+    <input type="search" id="q" placeholder="Search name or place" aria-label="Search the checklist">
+    <button type="button" id="hide" aria-pressed="false">Hide done</button>
+  </div>
+
+  <div id="status"></div>
+  <div id="secs"></div>
+
+  <div class="foot">
+    <p>A chapter opens once its required main missions are ticked. Optional missions do not count toward that. Everything you tick stays ticked in later chapters, so each chapter lists every compendium animal, plant and collectible found so far, plus what is new.</p>
+    <p>The in-game compendium (Pause, Progress, Compendium) shows blank slots for anything still missing, so use it to catch what this list misses. Spawns rotate: quitting to the main menu and continuing reshuffles which species appear nearby.</p>
+    <p id="sync">Progress is saved on this device. Export it to back it up or move it to another device.</p>
+    <div class="actions"><button type="button" id="export">Export progress</button><button type="button" id="import">Import progress</button><button type="button" id="install" class="primary" hidden>Install app</button><input type="file" id="importfile" accept="application/json,.json" hidden></div>
+    <div id="resetbox"><button type="button" id="reset">Reset all ticks</button></div>
+  </div>
+</div>
