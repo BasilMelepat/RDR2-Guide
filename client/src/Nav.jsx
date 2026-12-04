@@ -10,7 +10,7 @@ const items = [
 export default function Nav({ view, onGo }) {
   return (
     <nav className="nav" aria-label="Main">
-      <span className="rail-logo" aria-hidden="true"><Icon name="horse" size={30} /></span>
+      <span className="rail-logo" aria-hidden="true"><img src="/icons/favicon.svg" alt="" width="54" height="54" draggable="false" /></span>
       {items.map((it) => (
         <button key={it.id} type="button" aria-label={it.label} className={view === it.id ? "on" : ""} aria-current={view === it.id ? "page" : undefined} onClick={() => onGo(it.id)}>
           <span className="pill"><Icon name={it.icon} size={24} /></span>
