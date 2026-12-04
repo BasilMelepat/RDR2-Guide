@@ -21,3 +21,4 @@ export const logout = () => call("/auth/logout", { method: "POST" });
 export const getProgress = () => call("/progress");
 export const putProgress = (checked) => call("/progress", { method: "PUT", body: JSON.stringify({ checked }) });
 export const mergeProgress = (checked) => call("/progress/merge", { method: "POST", body: JSON.stringify({ checked }) });
+export const updateName = (name) => call("/auth/me", { method: "PATCH", body: JSON.stringify({ name }) });

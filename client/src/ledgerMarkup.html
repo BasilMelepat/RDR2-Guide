@@ -48,11 +48,20 @@
       <div id="secs"></div>
 
       <div class="foot">
-        <p>A chapter opens once its required main missions are ticked. Optional missions do not count toward that. Everything you tick stays ticked in later chapters, so each chapter lists every compendium animal, plant and collectible found so far, plus what is new.</p>
-        <p>The in-game compendium (Pause, Progress, Compendium) shows blank slots for anything still missing, so use it to catch what this list misses. Spawns rotate: quitting to the main menu and continuing reshuffles which species appear nearby.</p>
+        <h2 class="shead">Your data</h2>
         <p id="sync">Progress is saved on this device. Export it to back it up or move it to another device.</p>
-        <div class="actions"><button type="button" id="export">Export progress</button><button type="button" id="import">Import progress</button><button type="button" id="install" class="primary" hidden>Install app</button><input type="file" id="importfile" accept="application/json,.json" hidden></div>
-        <div id="resetbox"><button type="button" id="reset">Reset all ticks</button></div>
+        <div class="tiles">
+          <button type="button" id="export" class="tile"><span class="tic"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg></span><span>Export</span></button>
+          <button type="button" id="import" class="tile"><span class="tic"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M9 16h6v-6h4l-7-7-7 7h4zm-4 2h14v2H5z"/></svg></span><span>Import</span></button>
+          <div id="resetbox"><button type="button" id="reset" class="tile danger"><span class="tic"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg></span><span>Reset</span></button></div>
+        </div>
+        <button type="button" id="install" class="primary wide" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg> Install app</button>
+        <input type="file" id="importfile" accept="application/json,.json" hidden>
+        <details class="how">
+          <summary><span class="sic"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg></span><h2>How this works</h2><svg class="ic chev" viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true"><path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg></summary>
+          <p>A chapter opens once its required main missions are ticked. Optional missions do not count toward that. Everything you tick stays ticked in later chapters, so each chapter lists every compendium animal, plant and collectible found so far, plus what is new.</p>
+          <p>The in-game compendium (Pause, Progress, Compendium) shows blank slots for anything still missing, so use it to catch what this list misses. Spawns rotate: quitting to the main menu and continuing reshuffles which species appear nearby.</p>
+        </details>
       </div>
     </main>
   </div>

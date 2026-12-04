@@ -10,9 +10,9 @@ const items = [
 export default function Nav({ view, onGo }) {
   return (
     <nav className="nav" aria-label="Main">
-      <span className="rail-logo" aria-hidden="true"><Icon name="star" size={22} /></span>
+      <span className="rail-logo" aria-hidden="true"><Icon name="horse" size={30} /></span>
       {items.map((it) => (
-        <button key={it.id} type="button" className={view === it.id ? "on" : ""} aria-current={view === it.id ? "page" : undefined} onClick={() => onGo(it.id)}>
+        <button key={it.id} type="button" aria-label={it.label} className={view === it.id ? "on" : ""} aria-current={view === it.id ? "page" : undefined} onClick={() => onGo(it.id)}>
           <span className="pill"><Icon name={it.icon} size={24} /></span>
           <span className="lbl">{it.label}</span>
         </button>

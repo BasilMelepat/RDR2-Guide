@@ -4,6 +4,7 @@ import AuthForm from "./AuthForm.jsx";
 import About from "./About.jsx";
 import Account from "./Account.jsx";
 import Nav from "./Nav.jsx";
+import Icon from "./icons.jsx";
 import * as api from "./api.js";
 import { readLocal, writeLocal, isDirty, setDirty } from "./storage.js";
 
@@ -105,6 +106,12 @@ export default function App() {
     say("Signed out. Progress stays on this device.");
   }
 
+  async function rename(name) {
+    const { user: u } = await api.updateName(name);
+    setUser(u); userRef.current = u;
+    say("Name updated.");
+  }
+
   function skip() { setGuestFlag(true); setGuest(true); }
 
   if (phase === "boot") return <p className="boot">Loading the ledger&hellip;</p>;
@@ -112,7 +119,7 @@ export default function App() {
   if (!user && !guest) {
     return (
       <main className="gate">
-        <div className="logo big" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34" fill="currentColor"><path d="m12 17.27 6.18 3.73-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" /></svg></div>
+        <div className="logo big" aria-hidden="true"><Icon name="horse" size={44} /></div>
         <p className="eyebrow">Red Dead Redemption 2</p>
         <h1>Frontier Ledger</h1>
         <p className="lead">Create an account to keep your progress on every device, or skip and keep it on this device only. You can sign in later from the Account tab.</p>
@@ -127,7 +134,7 @@ export default function App() {
       <div hidden={view !== "ledger"} className="view"><Ledger name={user ? (user.name || user.email.split("@")[0]) : ""} /></div>
       {view === "account" && (
         <div className="view">
-          <Account user={user} note={note} offline={offline} onDone={authed} onSignOut={signOut} />
+          <Account user={user} note={note} offline={offline} onDone={authed} onSignOut={signOut} onRename={rename} />
         </div>
       )}
       {view === "about" && (

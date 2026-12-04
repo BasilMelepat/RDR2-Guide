@@ -962,13 +962,13 @@
     if (!isUnlocked(cur)) {
       var b = blocker(cur);
       var rem = required(b).length - countDone(required(b));
-      h = '<div class="card"><p class="eyebrow">' + (c.n === 7 ? "Epilogue" : "Chapter " + c.n) + " &middot; " + LOCK + '<span class="sr">locked</span></p><h2>' + esc(c.name) + "</h2>" +
+      h = '<div class="card ch-' + cur + '"><p class="eyebrow">' + (c.n === 7 ? "Epilogue" : "Chapter " + c.n) + " &middot; " + LOCK + '<span class="sr">locked</span></p><h2>' + esc(c.name) + "</h2>" +
         '<p class="lockline">Tick the ' + rem + " required main mission" + (rem === 1 ? "" : "s") + " left in " + chTitle(b) + " to open " + chTitle(b + 1) + ".</p>" +
         '<div class="actions"><button type="button" class="primary" data-act="go" data-n="' + b + '">Go to ' + chTitle(b) + '</button>' +
         '<button type="button" class="linkish" data-act="override" data-n="' + (b + 1) + '">Unlock ' + chTitle(b + 1) + " anyway</button></div></div>";
     } else {
       var req = required(cur), d = countDone(req), pct = req.length ? Math.round(d / req.length * 100) : 0;
-      h = '<div class="card"><p class="eyebrow">' + (c.n === 7 ? "Epilogue" : "Chapter " + c.n) + " &middot; " + esc(c.camp) + "</p><h2>" + esc(c.name) + "</h2>" +
+      h = '<div class="card ch-' + cur + '"><p class="eyebrow">' + (c.n === 7 ? "Epilogue" : "Chapter " + c.n) + " &middot; " + esc(c.camp) + "</p><h2>" + esc(c.name) + "</h2>" +
         '<p class="blurb">' + esc(c.blurb) + "</p>" +
         '<div class="overall"><div class="bar" role="progressbar" aria-label="Required main missions" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '"><i style="width:' + pct + '%"></i></div>' +
         '<div class="count"><b>' + d + "</b> / " + req.length + " required missions</div></div>";
@@ -1146,7 +1146,7 @@
 
   function showResetButton() {
     var box = $("resetbox");
-    box.innerHTML = '<button type="button" id="reset">Reset all ticks</button>';
+    box.innerHTML = '<button type="button" id="reset" class="tile danger"><span class="tic"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg></span><span>Reset</span></button>';
     $("reset").addEventListener("click", showConfirm);
   }
   function showConfirm() {

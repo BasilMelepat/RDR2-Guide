@@ -87,6 +87,16 @@ router.post("/login", authLimiter, async (req, res) => {
 
 router.get("/me", requireAuth, (req, res) => res.json({ user: publicUser(req.user) }));
 
+router.patch("/me", requireAuth, async (req, res) => {
+  const raw = req.body && req.body.name;
+  if (typeof raw !== "string") return res.status(400).json({ error: "Enter a name." });
+  const name = raw.replace(/[\u0000-\u001f\u007f]/g, "").trim();
+  if (name.length > 60) return res.status(400).json({ error: "Name must be 60 characters or fewer." });
+  req.user.name = name;
+  await req.user.save();
+  res.json({ user: publicUser(req.user) });
+});
+
 router.post("/logout", (req, res) => {
   res.clearCookie(COOKIE, { ...cookieOpts(), maxAge: undefined });
   res.json({ ok: true });

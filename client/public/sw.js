@@ -1,6 +1,6 @@
 /* Frontier Ledger service worker: works offline after the first visit.
    Bump CACHE when you change any file so installed copies update. */
-const CACHE = "frontier-ledger-mern-v1";
+const CACHE = "frontier-ledger-mern-v3";
 const FONTS = "frontier-ledger-fonts-v1";
 const ASSETS = [
   "/",
@@ -54,6 +54,18 @@ self.addEventListener("fetch", (event) => {
         caches.open(CACHE).then((c) => c.put("/", copy));
         return res;
       }).catch(() => caches.match("/"))
+    );
+    return;
+  }
+
+  // The tracker script is not fingerprinted, so always try the network first (cached copy is the offline fallback).
+  if (url.pathname === "/ledger-engine.js") {
+    event.respondWith(
+      fetch(req, { cache: "no-cache" }).then((res) => {
+        const copy = res.clone();
+        caches.open(CACHE).then((c) => c.put(req, copy));
+        return res;
+      }).catch(() => caches.match(req))
     );
     return;
   }

@@ -117,3 +117,75 @@ button.wide { display: flex; align-items: center; justify-content: center; gap: 
   .page { padding-top: 40px; }
 }
 @keyframes slidein { from { transform: translateX(-120%); } to { transform: none; } }
+
+.who { flex: 1; }
+button.mini { display: inline-flex; align-items: center; gap: 6px; justify-self: start; margin-top: 8px; padding: 6px 12px; font-size: 12.5px; }
+.namedit { display: grid; gap: 10px; }
+.namedit label { display: grid; gap: 6px; padding: 0; cursor: default; font-size: 13px; font-weight: 600; }
+.namedit input { font: inherit; font-size: 16px; font-weight: 400; color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 11px 14px; width: 100%; min-width: 0; }
+.namedit input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(226, 58, 48, 0.25); }
+.namedit .gate-actions { margin: 4px 0 0; }
+
+/* Phones: floating dock. The active tab expands to show its label. */
+@media (max-width: 959px) {
+  :root { --nav-h: 84px; }
+  .nav {
+    left: 0; right: 0;
+    width: calc(100% - 24px);
+    max-width: 420px;
+    margin: 0 auto;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    padding: 8px;
+    gap: 6px;
+    border: 1px solid var(--line);
+    border-radius: 32px;
+    background: color-mix(in srgb, var(--surface) 88%, transparent);
+    -webkit-backdrop-filter: blur(20px) saturate(1.6);
+    backdrop-filter: blur(20px) saturate(1.6);
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    justify-content: stretch;
+  }
+  .nav button {
+    flex: 1 1 0;
+    max-width: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    height: 50px;
+    padding: 0 12px;
+    border-radius: 25px;
+    color: var(--muted);
+    transition: flex-grow 0.4s var(--ease), background-color 0.25s, color 0.25s, box-shadow 0.25s, transform 0.15s;
+  }
+  .nav button.on {
+    flex-grow: 2.6;
+    gap: 8px;
+    background: var(--accent);
+    color: #fff;
+    box-shadow: 0 8px 20px rgba(226, 58, 48, 0.5);
+  }
+  .nav .pill, .nav button.on .pill { width: auto; height: auto; background: none; box-shadow: none; transform: none; }
+  .nav button.on .pill { color: #fff; }
+  .nav .lbl { display: block; max-width: 0; opacity: 0; overflow: hidden; white-space: nowrap; font-size: 14px; font-weight: 700; transition: max-width 0.4s var(--ease), opacity 0.25s; }
+  .nav button.on .lbl { max-width: 96px; opacity: 1; }
+  .nav button:active { transform: scale(0.94); }
+  .toast { bottom: calc(var(--nav-h) + 14px + env(safe-area-inset-bottom, 0px)); }
+}
+
+/* Phones: gradient blur behind the dock, so content fades out softly under it */
+@media (max-width: 959px) {
+  body::after {
+    content: "";
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    height: calc(var(--nav-h) + 56px + env(safe-area-inset-bottom, 0px));
+    z-index: 15;
+    pointer-events: none;
+    background: linear-gradient(to top, var(--bg) 0%, color-mix(in srgb, var(--bg) 82%, transparent) 38%, color-mix(in srgb, var(--bg) 35%, transparent) 70%, transparent 100%);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    -webkit-mask-image: linear-gradient(to top, #000 0%, #000 45%, transparent 100%);
+    mask-image: linear-gradient(to top, #000 0%, #000 45%, transparent 100%);
+  }
+}
