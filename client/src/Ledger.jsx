@@ -24,6 +24,12 @@ export default function Ledger({ name }) {
     const w = document.getElementById("who");
     if (g) g.textContent = greeting();
     if (w) w.textContent = name || "rider";
+    const av = document.getElementById("avatar");
+    if (av) {
+      if (!av.dataset.def) av.dataset.def = av.innerHTML;
+      if (name) av.textContent = name.trim().charAt(0).toUpperCase();
+      else av.innerHTML = av.dataset.def;
+    }
   }, [name]);
   return <div ref={host} />;
 }

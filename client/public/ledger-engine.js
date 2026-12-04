@@ -422,7 +422,7 @@
         ["t11", "Camp item requests to look for", "Jack's comic book, Javier's Oleander Sage, Mary-Beth's fountain pen, Tilly's necklace, Susan's oregano, Bill's hair pomade.", 1]
       ]) },
     { n: 3, label: "3", short: "Clemens Point", name: "Clemens Point", camp: "Clemens Point, Scarlett Meadows",
-      blurb: "Lemoyne opens up. Strauss gives a new round of debtors here, and several camp tasks are exclusive to this chapter.",
+      blurb: "Lemoyne opens up. Strauss gives a new round of debtors here and several camp tasks are exclusive to this chapter.",
       missions: [
         ["c3m01", "The New South", "", 0],
         ["c3m02", "Further Questions of Female Suffrage", "", 0],
@@ -444,7 +444,7 @@
         ["c3m18", "The Battle of Shady Belle", "Last mission of the chapter. Save first.", 0]
       ],
       todo: [
-        ["c3t1", "Companion activity for this camp", "Fishing with Javier or Kieran, or a coach robbery offered by Sean or Bill.", 1],
+        ["c3t1", "Companion activity for this camp", "Fishing with Javier or Kieran or a coach robbery offered by Sean or Bill.", 1],
         ["c3t2", "Rare Rolling Block Rifle", "Loot it from the bounty hunter in the Braithwaite barn during Magicians for Sport. The regular rifle does not count.", 1],
         ["c3t3", "The three camp item requests exclusive to this chapter", "Keep delivering requests to camp members.", 1],
         ["c3t4", "Lion's Paw", "Collect it in the final part of the stranger mission He's British, of Course.", 1],
@@ -471,7 +471,7 @@
         ["c4m16", "Banking, the Old American Art", "Last mission of the chapter. Save first.", 0]
       ],
       todo: [
-        ["c4t1", "Third companion activity", "Micah's or Lenny's coach robbery, Pearson's hunting outing, or Uncle's cattle robbery.", 1],
+        ["c4t1", "Third companion activity", "Micah's or Lenny's coach robbery, Pearson's hunting outing or Uncle's cattle robbery.", 1],
         ["c4t2", "Five camp item requests in total", "The fifth one is the Errand Boy trophy.", 1],
         ["c4t3", "Donate up to $250 before the tithing box disappears", "", 1],
         ["c4t4", "Story chains: Brother Dorkins, Sister Calderon and Mary's requests", "", 1],
@@ -529,7 +529,7 @@
         ["c6t6", "Ornate Dagger", "From the Saint Denis vampire encounter. Save first.", 1]
       ] },
     { n: 7, label: "E", short: "Epilogue", name: "Epilogue", camp: "Pronghorn Ranch and Beecher's Hope",
-      blurb: "Two parts after the story. New Austin opens, and most remaining collectibles can be finished here.",
+      blurb: "Two parts after the story. New Austin opens and most remaining collectibles can be finished here.",
       missions: [
         ["e1m01", "The Wheel", "Part 1, Pronghorn Ranch.", 0],
         ["e1m02", "Simple Pleasures", "Part 1.", 0],
@@ -907,7 +907,7 @@
     if (sec.sub) h += '<p class="sub">' + esc(sec.sub) + "</p>";
     h += "<ul>";
     sec.items.forEach(function (it) { h += itemHtml(it, !!sec.mission); });
-    h += '</ul><p class="empty" hidden>Nothing matches.</p></details>';
+    h += '</ul><p class="empty" hidden><b>Nothin\' out here, partner.</b></p></details>';
     return h;
   }
 
@@ -1060,21 +1060,89 @@
     $("s3").textContent = ticks;
   }
 
+  var enterDir = "";
   function enter() {
+    var dir = enterDir;
+    enterDir = "";
     ["status", "secs"].forEach(function (id) {
       var el = $(id);
-      el.classList.remove("enter");
+      el.classList.remove("enter", "next", "prev");
       void el.offsetWidth;
       el.classList.add("enter");
+      if (dir) el.classList.add(dir);
       clearTimeout(el._t);
       el._t = setTimeout(function () { el.classList.remove("enter"); }, 1200);
     });
   }
-  function render() { renderSecs(); update(); enter(); }
+  // Parallax: the hero scenery drifts slower than the page. --py is read by the card's background-position.
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var parallaxQueued = false;
+  function parallax() {
+    parallaxQueued = false;
+    var host = $("status"), card = host && host.querySelector(".card");
+    if (!card) return;
+    var r = card.getBoundingClientRect();
+    if (r.bottom < -40 || r.top > window.innerHeight) return;
+    // t runs 0 to 1 as the card crosses the screen from the bottom edge to the top edge.
+    var t = (window.innerHeight - r.top) / (window.innerHeight + r.height);
+    var shift = reduceMotion ? 0 : Math.max(0, Math.min(1, t)) * 32;
+    host.style.setProperty("--py", shift.toFixed(1) + "px");
+  }
+  function queueParallax() { if (!parallaxQueued) { parallaxQueued = true; requestAnimationFrame(parallax); } }
+  window.addEventListener("scroll", queueParallax, { passive: true });
+  window.addEventListener("resize", queueParallax);
+  function render() { renderSecs(); update(); enter(); queueParallax(); }
 
   function persist() { saveLocal(); }
 
+  // Swipe left or right to move between chapters (touch screens). The content follows the finger,
+  // springs back if the swipe is short and slides in from the matching side when it commits.
+  (function () {
+    var area = document.querySelector(".grid");
+    if (!area) return;
+    var sx = 0, sy = 0, dx = 0, tracking = false, locked = false;
+    function targets() { return [$("status"), $("secs")]; }
+    function setShift(px, anim) {
+      targets().forEach(function (el) {
+        el.style.transition = anim ? "transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s" : "none";
+        el.style.transform = px ? "translateX(" + px + "px)" : "";
+        el.style.opacity = px ? String(1 - Math.min(Math.abs(px) / 420, 0.35)) : "";
+      });
+    }
+    area.addEventListener("touchstart", function (e) {
+      tracking = false; locked = false;
+      if (e.touches.length !== 1) return;
+      var t = e.target;
+      if (t && t.closest && t.closest("#tabs, input, textarea, button.tile, .slots")) return;
+      sx = e.touches[0].clientX; sy = e.touches[0].clientY; dx = 0; tracking = true;
+    }, { passive: true });
+    area.addEventListener("touchmove", function (e) {
+      if (!tracking) return;
+      var x = e.touches[0].clientX - sx, y = e.touches[0].clientY - sy;
+      if (!locked) {
+        if (Math.abs(y) > 10 && Math.abs(y) > Math.abs(x)) { tracking = false; return; }
+        if (Math.abs(x) > 12 && Math.abs(x) > Math.abs(y) * 1.4) locked = true; else return;
+      }
+      dx = x;
+      var edge = (dx < 0 && cur >= 7) || (dx > 0 && cur <= 1);
+      setShift(dx * (edge ? 0.12 : 0.45), false);
+    }, { passive: true });
+    function end() {
+      if (!tracking || !locked) { tracking = false; return; }
+      var n = cur + (dx < 0 ? 1 : -1);
+      var commit = Math.abs(dx) > 70 && n >= 1 && n <= 7;
+      tracking = false; locked = false;
+      if (commit) { setShift(0, false); gotoChapter(n); }
+      else setShift(0, true);
+      dx = 0;
+    }
+    area.addEventListener("touchend", end);
+    area.addEventListener("touchcancel", end);
+  })();
+
+
   function gotoChapter(n) {
+    enterDir = n > cur ? "next" : n < cur ? "prev" : "";
     cur = n;
     try { localStorage.setItem(VIEWKEY, String(n)); } catch (e) {}
     render();

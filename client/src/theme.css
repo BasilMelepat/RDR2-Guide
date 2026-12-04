@@ -198,7 +198,7 @@ summary h2 { font-family: var(--font-ui); font-weight: 700; font-size: 16px; }
 summary .count { font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: var(--track); color: var(--fg); }
 .chev { font-size: 22px; color: var(--muted); transition: transform 0.3s var(--ease); }
 details[open] .chev { transform: rotate(90deg); }
-.sub { padding: 0 16px 12px; color: var(--muted); font-size: 13.5px; }
+.sub { margin: 0; padding: 12px 16px 14px; color: var(--muted); font-size: 13.5px; line-height: 1.45; position: relative; z-index: 1; }
 ul { padding: 0 6px 6px; border-top: 1px solid var(--line); }
 li { border-bottom: 1px solid rgba(255, 255, 255, 0.06); border-radius: 0; transition: background-color 0.15s; }
 li:last-child { border-bottom: 0; }
@@ -274,7 +274,7 @@ label.slot input[type="checkbox"] { width: 28px; height: 28px; }
 #status .card::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(12, 4, 4, 0.55) 0%, rgba(12, 4, 4, 0.35) 55%, rgba(12, 4, 4, 0.05) 100%); }
 #status .card > * { text-shadow: 0 1px 8px rgba(0, 0, 0, 0.45); }
 #status .card button, #status .card .bar { text-shadow: none; }
-#status .card.card[class*="ch-"] { background-size: 100% auto, 100% 100%; background-position: right bottom, center; background-repeat: no-repeat; padding-bottom: 96px; }
+#status .card.card[class*="ch-"] { background-size: 100% auto, 100% 100%; background-position: right calc(100% + var(--py, 0px)), center; will-change: background-position; background-repeat: no-repeat; padding-bottom: 96px; }
 @media (min-width: 640px) {
   #status .card.card[class*="ch-"] { background-size: cover, 100% 100%; padding-bottom: 22px; }
   #status .card::before { background: linear-gradient(90deg, rgba(12, 4, 4, 0.62) 0%, rgba(12, 4, 4, 0.3) 55%, transparent 85%); }
@@ -318,6 +318,65 @@ button.tile.danger .tic { background: rgba(255, 138, 92, 0.14); color: var(--rus
 .foot details.how .sic { width: 34px; height: 34px; }
 .foot details.how h2 { font-size: 15px; }
 .foot details.how p { margin: 0 0 10px; }
+
+/* Chapter swipe: new content slides in from the side it was swiped toward */
+@keyframes slideNext { from { opacity: 0; transform: translateX(56px) scale(0.98); } to { opacity: 1; transform: none; } }
+@keyframes slidePrev { from { opacity: 0; transform: translateX(-56px) scale(0.98); } to { opacity: 1; transform: none; } }
+.enter.next > * { animation-name: slideNext; }
+.enter.prev > * { animation-name: slidePrev; }
+#status, #secs { will-change: transform; }
+
+/* Header: avatar + greeting + count, search, progress, all in one panel */
+header.top {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin-top: 14px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  background: radial-gradient(420px 160px at 100% 0%, rgba(226, 58, 48, 0.22), transparent 70%), linear-gradient(165deg, var(--surface-2), var(--surface));
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.topbar { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.avatar-sm { display: grid; place-items: center; flex: none; width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(145deg, #ff6a4d, var(--accent) 55%, #8f1d18); color: #fff; font-size: 20px; font-weight: 700; box-shadow: 0 6px 16px rgba(226, 58, 48, 0.5), inset 0 0 0 2px rgba(255, 255, 255, 0.15); }
+.hello { flex: 1; min-width: 0; grid-column: auto; }
+.hello .eyebrow { margin: 0; font-size: 11.5px; letter-spacing: 0.08em; }
+.hello h1 { font-family: var(--font-ui); font-size: 21px; font-weight: 700; line-height: 1.2; color: var(--fg); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.count.total { gap: 5px; align-items: center; padding: 8px 12px; background: rgba(0, 0, 0, 0.25); border-color: rgba(255, 255, 255, 0.08); flex: none; }
+.count.total svg { color: var(--accent); }
+.count.total b { font-size: 15px; }
+header.top .search { background: rgba(0, 0, 0, 0.25); border-color: rgba(255, 255, 255, 0.08); }
+header.top > .bar { grid-column: auto; height: 6px; margin: -2px 0 0; background: rgba(0, 0, 0, 0.3); }
+@media (min-width: 960px) {
+  header.top { grid-template-columns: 1fr minmax(260px, 360px); align-items: center; gap: 14px 20px; margin-top: 24px; padding: 18px 22px; }
+  header.top > .bar { grid-column: 1 / -1; }
+  .hello h1 { font-size: 24px; }
+}
+
+/* Give the active chapter chip's glow room so the scroller does not clip it */
+.tabs { padding: 4px 2px 16px; margin-bottom: -12px; }
+@media (min-width: 960px) { .tabs { padding: 0; margin-bottom: 0; } }
+
+/* Section titles stay pinned to the top while their list scrolls underneath */
+details { overflow: visible; }
+details > summary {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 4;
+  border-radius: var(--r);
+  background: color-mix(in srgb, var(--surface) 90%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  backdrop-filter: blur(14px) saturate(1.4);
+}
+details[open] > summary { border-radius: var(--r) var(--r) 0 0; box-shadow: 0 1px 0 var(--line), 0 10px 18px -12px rgba(0, 0, 0, 0.6); }
+details[open] > ul { border-radius: 0 0 var(--r) var(--r); }
+.foot details.how > summary { position: static; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
+
+.empty { display: grid; gap: 4px; justify-items: center; text-align: center; padding: 22px 18px; color: var(--muted); font-size: 13.5px; }
+.empty b { color: var(--fg); font-size: 15px; font-weight: 700; }
+.empty[hidden] { display: none; }
 
 /* Chapter art: one scene per chapter on the hero card */
 #status .card.ch-1 { background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 200%22 preserveAspectRatio=%22xMaxYMax slice%22%3E%3Ccircle cx=%22470%22 cy=%2262%22 r=%2224%22 fill=%22%23ffd9b0%22 opacity=%22.75%22/%3E%3Cpath d=%22M0 150L90 70L160 130L250 52L340 128L420 82L520 140L600 98V200H0z%22 fill=%22%232c3556%22/%3E%3Cpath d=%22M250 52L220 78L233 72L244 80L258 72L268 79L280 78z%22 fill=%22%23eef3ff%22 opacity=%22.93%22/%3E%3Cpath d=%22M90 70L60 96L74 90L84 98L97 90L108 97L120 96z%22 fill=%22%23eef3ff%22 opacity=%22.93%22/%3E%3Cpath d=%22M420 82L375 108L395 102L411 110L431 102L447 109L465 108z%22 fill=%22%23eef3ff%22 opacity=%22.93%22/%3E%3Cpath d=%22M0 178L120 140L230 172L350 134L470 170L600 146V200H0z%22 fill=%22%231b2240%22/%3E%3Cpath d=%22M380 146l-8 20h15z%22 fill=%22%230d1224%22/%3E%3Cpath d=%22M380 159l-10 20h20z%22 fill=%22%230d1224%22/%3E%3Cpath d=%22M380 173l-13 20h26z%22 fill=%22%230d1224%22/%3E%3Crect x=%22378%22 y=%22190%22 width=%224%22 height=%228%22 fill=%22%230d1224%22/%3E%3Cpath d=%22M402 162l-8 14h15z%22 fill=%22%230d1224%22/%3E%3Cpath d=%22M402 171l-10 14h20z%22 fill=%22%230d1224%22/%3E%3Cpath d=%22M402 180l-13 14h26z%22 fill=%22%230d1224%22/%3E%3Crect x=%22400%22 y=%22190%22 width=%224%22 height=%228%22 fill=%22%230d1224%22/%3E%3Cpath d=%22M424 154l-8 17h15z%22 fill=%22%230d1224%22/%3E%3Cpath d=%22M424 165l-10 17h20z%22 fill=%22%230d1224%22/%3E%3Cpath d=%22M424 176l-13 17h26z%22 fill=%22%230d1224%22/%3E%3Crect x=%22422%22 y=%22190%22 width=%224%22 height=%228%22 fill=%22%230d1224%22/%3E%3Cpath d=%22M446 146l-8 20h15z%22 fill=%22%230d1224%22/%3E%3Cpath d=%22M446 159l-10 20h20z%22 fill=%22%230d1224%22/%3E%3Cpath d=%22M446 173l-13 20h26z%22 fill=%22%230d1224%22/%3E%3Crect x=%22444%22 y=%22190%22 width=%224%22 height=%228%22 fill=%22%230d1224%22/%3E%3Cpath d=%22M468 162l-8 14h15z%22 fill=%22%230d1224%22/%3E%3Cpath d=%22M468 171l-10 14h20z%22 fill=%22%230d1224%22/%3E%3Cpath d=%22M468 180l-13 14h26z%22 fill=%22%230d1224%22/%3E%3Crect x=%22466%22 y=%22190%22 width=%224%22 height=%228%22 fill=%22%230d1224%22/%3E%3Cpath d=%22M490 154l-8 17h15z%22 fill=%22%230d1224%22/%3E%3Cpath d=%22M490 165l-10 17h20z%22 fill=%22%230d1224%22/%3E%3Cpath d=%22M490 176l-13 17h26z%22 fill=%22%230d1224%22/%3E%3Crect x=%22488%22 y=%22190%22 width=%224%22 height=%228%22 fill=%22%230d1224%22/%3E%3Cpath d=%22M512 146l-8 20h15z%22 fill=%22%230d1224%22/%3E%3Cpath d=%22M512 159l-10 20h20z%22 fill=%22%230d1224%22/%3E%3Cpath d=%22M512 173l-13 20h26z%22 fill=%22%230d1224%22/%3E%3Crect x=%22510%22 y=%22190%22 width=%224%22 height=%228%22 fill=%22%230d1224%22/%3E%3Cpath d=%22M534 162l-8 14h15z%22 fill=%22%230d1224%22/%3E%3Cpath d=%22M534 171l-10 14h20z%22 fill=%22%230d1224%22/%3E%3Cpath d=%22M534 180l-13 14h26z%22 fill=%22%230d1224%22/%3E%3Crect x=%22532%22 y=%22190%22 width=%224%22 height=%228%22 fill=%22%230d1224%22/%3E%3Cpath d=%22M556 154l-8 17h15z%22 fill=%22%230d1224%22/%3E%3Cpath d=%22M556 165l-10 17h20z%22 fill=%22%230d1224%22/%3E%3Cpath d=%22M556 176l-13 17h26z%22 fill=%22%230d1224%22/%3E%3Crect x=%22554%22 y=%22190%22 width=%224%22 height=%228%22 fill=%22%230d1224%22/%3E%3Cpath d=%22M578 146l-8 20h15z%22 fill=%22%230d1224%22/%3E%3Cpath d=%22M578 159l-10 20h20z%22 fill=%22%230d1224%22/%3E%3Cpath d=%22M578 173l-13 20h26z%22 fill=%22%230d1224%22/%3E%3Crect x=%22576%22 y=%22190%22 width=%224%22 height=%228%22 fill=%22%230d1224%22/%3E%3C/svg%3E") right bottom / cover no-repeat, linear-gradient(120deg,#16213a 0%,#4b2a4c 55%,#a8403f 100%); }

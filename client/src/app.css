@@ -189,3 +189,11 @@ button.mini { display: inline-flex; align-items: center; gap: 6px; justify-self:
     mask-image: linear-gradient(to top, #000 0%, #000 45%, transparent 100%);
   }
 }
+
+.credit { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 26px 0 0; color: var(--muted); font-size: 13.5px; text-align: center; }
+.credit b { color: var(--fg); font-weight: 700; }
+.credit .ic { color: var(--accent); flex: none; }
+
+.notice { display: flex; gap: 12px; align-items: flex-start; margin: 18px 0 0; padding: 14px 16px; border-radius: 18px; background: rgba(255, 138, 92, 0.1); border: 1px solid rgba(255, 138, 92, 0.35); color: var(--fg); animation: rise 0.55s var(--ease) 0.2s both; }
+.notice .ic { color: var(--rust); flex: none; margin-top: 1px; }
+.notice p { margin: 0; font-size: 13.5px; line-height: 1.5; color: var(--fg); }

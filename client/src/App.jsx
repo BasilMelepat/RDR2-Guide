@@ -122,7 +122,7 @@ export default function App() {
         <div className="logo big" aria-hidden="true"><Icon name="horse" size={44} /></div>
         <p className="eyebrow">Red Dead Redemption 2</p>
         <h1>Frontier Ledger</h1>
-        <p className="lead">Create an account to keep your progress on every device, or skip and keep it on this device only. You can sign in later from the Account tab.</p>
+        <p className="lead">Create an account to keep your progress on every device or skip and keep it on this device only. You can sign in later from the Account tab.</p>
         <AuthForm onDone={authed} onSkip={skip} />
       </main>
     );

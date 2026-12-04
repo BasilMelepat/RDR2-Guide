@@ -11,7 +11,7 @@ export default function About({ user, guest, note, onSignIn, onSignOut, onBack }
   return (
     <main className="page about">
       <h1 className="ptitle">About</h1>
-      <p>Frontier Ledger is a chapter-by-chapter completionist checklist. Progress carries over from chapter to chapter, and it works offline once installed.</p>
+      <p>Frontier Ledger is a chapter-by-chapter completionist checklist. Progress carries over from chapter to chapter and it works offline once installed.</p>
 
       <dl className="about-list">
         {rows.map(([k, v]) => (<div key={k}><dt>{k}</dt><dd>{v}</dd></div>))}
@@ -19,12 +19,21 @@ export default function About({ user, guest, note, onSignIn, onSignOut, onBack }
         <div><dt>Status</dt><dd>{user ? (note || "Synced to your account.") : "Progress is saved on this device."}</dd></div>
       </dl>
 
+      <aside className="notice" role="note">
+        <svg className="ic" viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z" /></svg>
+        <p>Frontier Ledger is an unofficial, fan-made checklist. It is not an official guide for Red Dead Redemption 2 and it may contain mistakes or missing items. Please double-check against the in-game compendium. Red Dead Redemption 2 belongs to Rockstar Games, who are not affiliated with this app.</p>
+      </aside>
+
       <div className="gate-actions">
         {user
           ? <button type="button" className="primary" onClick={onSignOut}>Sign out</button>
           : <button type="button" className="primary" onClick={onSignIn}>Sign in / Sign up</button>}
         <button type="button" onClick={onBack}>Back to the ledger</button>
       </div>
+      <p className="credit">
+        <svg className="ic" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" /></svg>
+        Designed &amp; Cared by <b>Basil Melepat</b>
+      </p>
     </main>
   );
 }
