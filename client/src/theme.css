@@ -378,6 +378,41 @@ details[open] > ul { border-radius: 0 0 var(--r) var(--r); }
 .empty b { color: var(--fg); font-size: 15px; font-weight: 700; }
 .empty[hidden] { display: none; }
 
+/* Search combobox */
+header.top { overflow: visible; z-index: 30; }
+.search { position: relative; }
+.combo-list { position: absolute; left: 0; right: 0; top: calc(100% + 8px); z-index: 60; margin: 0; padding: 6px; list-style: none; max-height: min(340px, 52vh); overflow-y: auto; border: 1px solid var(--line); border-radius: 20px; background: color-mix(in srgb, var(--surface-2) 94%, #000); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); box-shadow: 0 18px 44px rgba(0, 0, 0, 0.6); animation: drop 0.18s var(--ease) both; text-align: left; }
+.combo-list li { display: grid; grid-template-columns: 1fr auto; gap: 1px 10px; align-items: center; padding: 10px 12px; border-radius: 14px; color: var(--fg); cursor: pointer; }
+.combo-list li[aria-selected="true"] { background: rgba(226, 58, 48, 0.2); }
+.combo-list li[aria-disabled="true"] { opacity: 0.45; cursor: not-allowed; }
+.combo-list .co-nm { font-size: 14.5px; font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.combo-list .co-nm mark { background: none; color: var(--accent); }
+.combo-list .co-sub { grid-column: 1; font-size: 12px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.combo-list .co-done { grid-column: 2; grid-row: 1 / 3; color: var(--accent); font-size: 18px; display: grid; }
+.combo-list .combo-none { display: block; padding: 14px 12px; color: var(--muted); font-size: 13.5px; cursor: default; }
+li.flash { animation: flash 2.2s ease; }
+@keyframes flash { 0%, 55% { background: rgba(226, 58, 48, 0.3); box-shadow: 0 0 0 2px rgba(226, 58, 48, 0.55); } 100% { background: transparent; box-shadow: 0 0 0 2px transparent; } }
+@media (prefers-reduced-motion: reduce) { .combo-list { animation: none; } }
+
+
+/* Category filter chips */
+.cats { order: 4; display: flex; gap: 8px; overflow-x: auto; margin: 12px -16px 0; padding: 2px 16px 4px; scrollbar-width: none; }
+.cats::-webkit-scrollbar { display: none; }
+.cats[hidden] { display: none; }
+.cats .chip { flex: none; padding: 9px 15px; font-size: 13.5px; }
+@media (min-width: 960px) { .cats { margin: 12px 0 0; padding: 2px 0 4px; flex-wrap: wrap; overflow: visible; } }
+
+#status { touch-action: pan-y; }
+
+.ghead { display: flex; justify-content: space-between; align-items: baseline; padding: 14px 16px 6px; border-bottom: 0; background: rgba(255, 255, 255, 0.03); font: 700 11.5px/1.2 var(--font-ui); letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+.ghead:active { background: rgba(255, 255, 255, 0.03); }
+.ghead .gc { letter-spacing: 0.04em; color: var(--muted); font-weight: 600; }
+
+.avatar-sm.is-logo { background: none; border-radius: 15px; overflow: hidden; box-shadow: 0 6px 16px rgba(226, 58, 48, 0.45); }
+.avatar-sm.is-logo img { display: block; width: 100%; height: 100%; }
+.logo.big { background: none; overflow: hidden; }
+.logo.big img { display: block; width: 100%; height: 100%; }
+
 /* Chapter art: one scene per chapter on the hero card */
 #status .card.ch-1 { background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 200%22 preserveAspectRatio=%22xMaxYMax slice%22%3E%3Ccircle cx=%22470%22 cy=%2262%22 r=%2224%22 fill=%22%23ffd9b0%22 opacity=%22.75%22/%3E%3Cpath d=%22M0 150L90 70L160 130L250 52L340 128L420 82L520 140L600 98V200H0z%22 fill=%22%232c3556%22/%3E%3Cpath d=%22M250 52L220 78L233 72L244 80L258 72L268 79L280 78z%22 fill=%22%23eef3ff%22 opacity=%22.93%22/%3E%3Cpath d=%22M90 70L60 96L74 90L84 98L97 90L108 97L120 96z%22 fill=%22%23eef3ff%22 opacity=%22.93%22/%3E%3Cpath d=%22M420 82L375 108L395 102L411 110L431 102L447 109L465 108z%22 fill=%22%23eef3ff%22 opacity=%22.93%22/%3E%3Cpath d=%22M0 178L120 140L230 172L350 134L470 170L600 146V200H0z%22 fill=%22%231b2240%22/%3E%3Cpath d=%22M380 146l-8 20h15z%22 fill=%22%230d1224%22/%3E%3Cpath d=%22M380 159l-10 20h20z%22 fill=%22%230d1224%22/%3E%3Cpath d=%22M380 173l-13 20h26z%22 fill=%22%230d1224%22/%3E%3Crect x=%22378%22 y=%22190%22 width=%224%22 height=%228%22 fill=%22%230d1224%22/%3E%3Cpath d=%22M402 162l-8 14h15z%22 fill=%22%230d1224%22/%3E%3Cpath d=%22M402 171l-10 14h20z%22 fill=%22%230d1224%22/%3E%3Cpath d=%22M402 180l-13 14h26z%22 fill=%22%230d1224%22/%3E%3Crect x=%22400%22 y=%22190%22 width=%224%22 height=%228%22 fill=%22%230d1224%22/%3E%3Cpath d=%22M424 154l-8 17h15z%22 fill=%22%230d1224%22/%3E%3Cpath d=%22M424 165l-10 17h20z%22 fill=%22%230d1224%22/%3E%3Cpath d=%22M424 176l-13 17h26z%22 fill=%22%230d1224%22/%3E%3Crect x=%22422%22 y=%22190%22 width=%224%22 height=%228%22 fill=%22%230d1224%22/%3E%3Cpath d=%22M446 146l-8 20h15z%22 fill=%22%230d1224%22/%3E%3Cpath d=%22M446 159l-10 20h20z%22 fill=%22%230d1224%22/%3E%3Cpath d=%22M446 173l-13 20h26z%22 fill=%22%230d1224%22/%3E%3Crect x=%22444%22 y=%22190%22 width=%224%22 height=%228%22 fill=%22%230d1224%22/%3E%3Cpath d=%22M468 162l-8 14h15z%22 fill=%22%230d1224%22/%3E%3Cpath d=%22M468 171l-10 14h20z%22 fill=%22%230d1224%22/%3E%3Cpath d=%22M468 180l-13 14h26z%22 fill=%22%230d1224%22/%3E%3Crect x=%22466%22 y=%22190%22 width=%224%22 height=%228%22 fill=%22%230d1224%22/%3E%3Cpath d=%22M490 154l-8 17h15z%22 fill=%22%230d1224%22/%3E%3Cpath d=%22M490 165l-10 17h20z%22 fill=%22%230d1224%22/%3E%3Cpath d=%22M490 176l-13 17h26z%22 fill=%22%230d1224%22/%3E%3Crect x=%22488%22 y=%22190%22 width=%224%22 height=%228%22 fill=%22%230d1224%22/%3E%3Cpath d=%22M512 146l-8 20h15z%22 fill=%22%230d1224%22/%3E%3Cpath d=%22M512 159l-10 20h20z%22 fill=%22%230d1224%22/%3E%3Cpath d=%22M512 173l-13 20h26z%22 fill=%22%230d1224%22/%3E%3Crect x=%22510%22 y=%22190%22 width=%224%22 height=%228%22 fill=%22%230d1224%22/%3E%3Cpath d=%22M534 162l-8 14h15z%22 fill=%22%230d1224%22/%3E%3Cpath d=%22M534 171l-10 14h20z%22 fill=%22%230d1224%22/%3E%3Cpath d=%22M534 180l-13 14h26z%22 fill=%22%230d1224%22/%3E%3Crect x=%22532%22 y=%22190%22 width=%224%22 height=%228%22 fill=%22%230d1224%22/%3E%3Cpath d=%22M556 154l-8 17h15z%22 fill=%22%230d1224%22/%3E%3Cpath d=%22M556 165l-10 17h20z%22 fill=%22%230d1224%22/%3E%3Cpath d=%22M556 176l-13 17h26z%22 fill=%22%230d1224%22/%3E%3Crect x=%22554%22 y=%22190%22 width=%224%22 height=%228%22 fill=%22%230d1224%22/%3E%3Cpath d=%22M578 146l-8 20h15z%22 fill=%22%230d1224%22/%3E%3Cpath d=%22M578 159l-10 20h20z%22 fill=%22%230d1224%22/%3E%3Cpath d=%22M578 173l-13 20h26z%22 fill=%22%230d1224%22/%3E%3Crect x=%22576%22 y=%22190%22 width=%224%22 height=%228%22 fill=%22%230d1224%22/%3E%3C/svg%3E") right bottom / cover no-repeat, linear-gradient(120deg,#16213a 0%,#4b2a4c 55%,#a8403f 100%); }
 #status .card.ch-2 { background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 200%22 preserveAspectRatio=%22xMaxYMax slice%22%3E%3Ccircle cx=%22470%22 cy=%22112%22 r=%2262%22 fill=%22%23ff8a5c%22 opacity=%22.55%22/%3E%3Cpath d=%22M0 200V150c60-24 110-8 170-26s120-34 190-14 150 30 240 6v84z%22 fill=%22%23430f0d%22 opacity=%22.85%22/%3E%3Cpath d=%22M0 200v-30c70-14 130 4 210-8s150-22 220-6 120 12 170 2v42z%22 fill=%22%23260808%22/%3E%3Cpath d=%22M513 172L518 102h4L527 172z%22 fill=%22%231a0505%22/%3E%3Ccircle cx=%22520%22 cy=%22102%22 r=%223%22 fill=%22%231a0505%22/%3E%3Cpath d=%22M520 102l16 -16%22 stroke=%22%231a0505%22 stroke-width=%222.5%22/%3E%3Cpath d=%22M520 102l-16 16%22 stroke=%22%231a0505%22 stroke-width=%222.5%22/%3E%3Cpath d=%22M520 102l16 16%22 stroke=%22%231a0505%22 stroke-width=%222.5%22/%3E%3Cpath d=%22M520 102l-16 -16%22 stroke=%22%231a0505%22 stroke-width=%222.5%22/%3E%3Cpath d=%22M433 176L438 136h4L447 176z%22 fill=%22%231a0505%22/%3E%3Ccircle cx=%22440%22 cy=%22136%22 r=%223%22 fill=%22%231a0505%22/%3E%3Cpath d=%22M440 136l16 -16%22 stroke=%22%231a0505%22 stroke-width=%222.5%22/%3E%3Cpath d=%22M440 136l-16 16%22 stroke=%22%231a0505%22 stroke-width=%222.5%22/%3E%3Cpath d=%22M440 136l16 16%22 stroke=%22%231a0505%22 stroke-width=%222.5%22/%3E%3Cpath d=%22M440 136l-16 -16%22 stroke=%22%231a0505%22 stroke-width=%222.5%22/%3E%3C/svg%3E") right bottom / cover no-repeat, linear-gradient(120deg,#5c1512 0%,#922019 55%,#d5472f 100%); }

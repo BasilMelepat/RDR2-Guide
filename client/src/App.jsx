@@ -119,7 +119,7 @@ export default function App() {
   if (!user && !guest) {
     return (
       <main className="gate">
-        <div className="logo big" aria-hidden="true"><Icon name="horse" size={44} /></div>
+        <div className="logo big" aria-hidden="true"><img src="/icons/favicon.svg" alt="" width="64" height="64" draggable="false" /></div>
         <p className="eyebrow">Red Dead Redemption 2</p>
         <h1>Frontier Ledger</h1>
         <p className="lead">Create an account to keep your progress on every device or skip and keep it on this device only. You can sign in later from the Account tab.</p>

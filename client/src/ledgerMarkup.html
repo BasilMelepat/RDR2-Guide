@@ -1,7 +1,7 @@
 <div class="wrap">
   <header class="top">
     <div class="topbar">
-      <span class="avatar-sm" id="avatar" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><g transform="translate(-6.82 -5.32) scale(.0682)"><path d="M150 430C150 340 160 280 188 222C204 190 222 160 238 134L232 92L244 78L266 128C280 128 298 134 314 148C340 172 372 214 396 258C408 280 414 296 408 312C402 326 384 332 368 326C352 320 342 306 330 296C316 284 298 286 286 302C280 330 292 380 310 430Z"/><path d="M190 218C170 214 150 226 138 246C152 244 164 248 172 256C154 266 144 282 140 302C154 296 166 296 176 302C162 318 156 338 156 360C166 348 178 342 190 342L206 300Z"/></g></svg></span>
+      <span class="avatar-sm is-logo" id="avatar" aria-hidden="true"><img src="/icons/favicon.svg" alt="" width="48" height="48" draggable="false"></span>
       <div class="hello">
         <p class="eyebrow" id="greet">Good evening</p>
         <h1 id="who">rider</h1>
@@ -10,7 +10,8 @@
     </div>
     <label class="search">
       <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
-      <input type="search" id="q" placeholder="Search name or place" aria-label="Search the checklist">
+      <input type="search" id="q" placeholder="Search name or place" aria-label="Search the checklist" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="qlist" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+      <ul id="qlist" class="combo-list" role="listbox" aria-label="Matching items" hidden></ul>
     </label>
     <div class="bar" role="progressbar" aria-label="Progress in this chapter view" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="bar"><i id="barfill"></i></div>
   </header>
@@ -48,6 +49,7 @@
           Hide done
         </button>
       </div>
+      <div id="cats" class="cats" role="group" aria-label="Filter by category" hidden></div>
       <div id="secs"></div>
 
       <div class="foot">

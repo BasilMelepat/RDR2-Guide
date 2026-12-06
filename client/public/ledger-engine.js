@@ -229,7 +229,7 @@
       ["cc58", "World's Champions: Felix Hawley", "Ice-covered shack north of Barrow Lagoon.", 0],
       ["cc59", "World's Champions: R.S. Harradon", "Northwest table, MacLean's House, north of Bluewater Marsh.", 0]
     ]},
-    { id: "moreani", title: "More animals: New Hanover and Ambarino", sub: "Further species from regional lists. Domestic animals such as pigs, roosters, dogs and mules spawn at random, so keep revisiting farms.", items: [
+    { id: "moreani", title: "Other species", sub: "Further species from regional lists. Domestic animals such as pigs, roosters, dogs and mules spawn at random, so keep revisiting farms.", items: [
       ["ma01", "American Pronghorn Doe", "Heartlands.", 0],
       ["ma02", "Rocky Mountain Bull Elk", "Grizzlies and New Hanover forests.", 0],
       ["ma03", "Rocky Mountain Cow Elk", "Grizzlies and New Hanover forests.", 0],
@@ -275,7 +275,7 @@
       ["ma43", "Bluetick Coonhound", "Random spawn near homes.", 0],
       ["ma44", "Siberian Husky", "Random spawn near homes.", 0]
     ]},
-    { id: "lwe", title: "Lemoyne and West Elizabeth: wildlife", sub: "West Elizabeth is open around Strawberry. Lemoyne looks to open at the start of Chapter 3, so check whether you can ride in. Blackwater is off-limits until the epilogue.", items: [
+    { id: "lwe", title: "Wildlife", sub: "West Elizabeth is open around Strawberry. Lemoyne looks to open at the start of Chapter 3, so check whether you can ride in. Blackwater is off-limits until the epilogue.", items: [
       ["w01", "Legendary Buck", "Big Valley, northwest of Strawberry. West Elizabeth.", 0],
       ["w02", "Legendary Boar", "Bluewater Marsh, north of Lagras. Lemoyne.", 0],
       ["w03", "Legendary Coyote", "Scarlett Meadows, northwest of Rhodes. Lemoyne.", 0],
@@ -302,7 +302,7 @@
       ["w24", "Ram's Head Orchid", "Plant. West Elizabeth.", 0],
       ["w25", "Oleander Sage", "Plant. Lemoyne, around Saint Denis.", 0]
     ]},
-    { id: "lwc", title: "Lemoyne and West Elizabeth: other collectibles", sub: "Dreamcatchers 12 to 14, the rest of the bones and the last two rock carvings.", items: [
+    { id: "lwc", title: "Remaining relics", sub: "Dreamcatchers 12 to 14, the rest of the bones and the last two rock carvings.", items: [
       ["w30", "Dreamcatcher: Aberdeen Pig Farm", "Lemoyne.", 0],
       ["w31", "Dreamcatcher: Lonnie's Shack", "Lemoyne.", 0],
       ["w32", "Dreamcatcher: Bluewater Marsh border", "Lemoyne.", 0],
@@ -314,7 +314,7 @@
       ["w38", "Carving: Lake Owanjila", "Next to the path, near Strawberry.", 0],
       ["w39", "Carving: Big Valley", "Climb to the huge skeleton, then take the left path down.", 0]
     ]},
-    { id: "ccwe", title: "Cigarette cards: West Elizabeth", sub: "Cards in Blackwater stay out of reach until the epilogue. One horse card in this region is missing from my sources.", items: [
+    { id: "ccwe", title: "West Elizabeth", label: "Cigarette cards, West Elizabeth", sub: "Cards in Blackwater stay out of reach until the epilogue. One horse card in this region is missing from my sources.", items: [
       ["we01", "Amazing Inventions: Electrical Execution Apparatus", "Under the bunk bed, house near Little Creek River.", 0],
       ["we02", "Amazing Inventions: Typewriter", "By a warehouse door near the second T in West Elizabeth.", 0],
       ["we03", "Artists and Poets: Elise Rose", "Second floor table, Strawberry hotel.", 0],
@@ -333,7 +333,7 @@
       ["we16", "Stars of the Stage: Augusta Tremlow", "Top of the windmill, Hanging Dog Ranch.", 0],
       ["we17", "Vistas of America: Blackwater", "Rooftop of Blackwater Grand Theatre. Epilogue.", 0]
     ]},
-    { id: "cclem", title: "Cigarette cards: Lemoyne", sub: "Fifty-nine cards. Saint Denis cards may stay locked until later chapters.", items: [
+    { id: "cclem", title: "Lemoyne", label: "Cigarette cards, Lemoyne", sub: "Fifty-nine cards. Saint Denis cards may stay locked until later chapters.", items: [
       ["le01", "Amazing Inventions: Dynamite", "Porch of Shady Belle.", 0],
       ["le02", "Amazing Inventions: Fountain Pen", "Desk in an open building, Pleasance.", 0],
       ["le03", "Amazing Inventions: Steam Locomotive", "Bird nest upstairs, ruined church, Bolger Glade.", 0],
@@ -645,7 +645,7 @@
         ["Legendary Buck Vest", "1 " + L + "Buck Pelt, 1 " + P + "Ram Hide"],
         ["Legendary Cougar and Wolf Vest", "1 " + L + "Cougar Pelt, 1 " + L + "Wolf Pelt"]
       ]) },
-      { id: "trbcc", ch: 2, title: "Trapper: boots, chaps and coats", sub: "Pelts must be perfect quality, so use the right weapon and ammo.", items: mk("trb", [
+      { id: "trbcc", ch: 2, label: "Trapper: boots, chaps and coats", title: "Boots, chaps and coats", sub: "Pelts must be perfect quality, so use the right weapon and ammo.", items: mk("trb", [
         ["Skunk Trapper Boots", "2 " + P + "Skunk Pelts"],
         ["Boar and Bull Fowler Boots", "1 " + P + "Ox Hide, 1 " + P + "Boar Pelt"],
         ["Bull Fowler Boots", "1 " + P + "Boar Pelt, 1 " + P + "Bull Hide"],
@@ -674,7 +674,7 @@
         ["Beaver Hunting Jacket", "1 " + P + "Cow Hide, 2 " + P + "Beaver Pelts"],
         ["Coyote Scout Jacket", "1 " + P + "Ox Hide, 1 " + P + "Coyote Pelt"]
       ]) },
-      { id: "trgv", ch: 2, title: "Trapper: gloves and vests", sub: "Pelts must be perfect quality.", items: mk("trg", [
+      { id: "trgv", ch: 2, label: "Trapper: gloves and vests", title: "Gloves and vests", sub: "Pelts must be perfect quality.", items: mk("trg", [
         ["Winter Cavalry Gloves", "1 " + P + "Rabbit Pelt, 2 " + P + "Muskrat Pelts"],
         ["Snake Skin Cavalry Gloves", "1 " + P + "Boar Pelt, 1 " + P + "Snake Skin"],
         ["Buck Riding Gloves", "1 " + P + "Buck Pelt"],
@@ -696,7 +696,7 @@
         ["Rustic Vest", "1 " + P + "Cougar Pelt"],
         ["No-Man's Vest", "1 " + P + "Panther Pelt, 1 " + P + "Goat Hide"]
       ]) },
-      { id: "trhat", ch: 2, title: "Trapper: hats", sub: "Pelts must be perfect quality. Feather accessories are in the next list.", items: mk("trh", [
+      { id: "trhat", ch: 2, label: "Trapper: hats", title: "Hats", sub: "Pelts must be perfect quality. Feather accessories are in the next list.", items: mk("trh", [
         ["Squirrel Flat Cap", "6 " + P + "Squirrel Pelts"],
         ["Rat Flat Cap", "10 " + P + "Rat Pelts"],
         ["Grenadier Hat", "1 " + P + "Muskrat Pelt, 1 " + P + "Beaver Pelt"],
@@ -721,7 +721,7 @@
         ["Gila Monster Gambler's Hat", "1 " + P + "Elk Pelt, 1 " + P + "Gila Monster Skin"],
         ["Beaver Drifter Hat", "2 " + P + "Beaver Pelts"]
       ]) },
-      { id: "trsad", ch: 2, title: "Trapper: saddles and feather accessories", sub: "Saddles need perfect pelts. Accessories need only feathers, so pick them up while hunting birds.", items: mk("trs", [
+      { id: "trsad", ch: 2, label: "Trapper: saddles and feather accessories", title: "Saddles and feather accessories", sub: "Saddles need perfect pelts. Accessories need only feathers, so pick them up while hunting birds.", items: mk("trs", [
         ["Alligator Ranch Cutter Saddle", "1 " + P + "Alligator Skin"],
         ["Beaver Roping Saddle", "1 " + P + "Beaver Pelt"],
         ["Boar Mother Hubbard Saddle", "1 " + P + "Boar Pelt"],
@@ -756,26 +756,66 @@
       ["Duck Feather", 2], ["Chicken Feather", 4], ["Crow Feather", 2], ["Woodpecker Feather", 6], ["Pigeon Feather", 2], ["Rooster Feather", 4],
       ["Songbird Feather", 2], ["Goose Feather", 2]
     ];
-    COLLECT.push({ id: "trmat", ch: 2, title: "Trapper: materials to gather", sub: "Totals for the non-legendary crafts, from one guide. Other guides list slightly different quantities, so confirm in game. Pelts should be perfect quality.", items: tot.map(function (r, i) {
+    COLLECT.push({ id: "trmat", ch: 2, label: "Trapper: materials to gather", title: "Materials to gather", sub: "Totals for the non-legendary crafts, from one guide. Other guides list slightly different quantities, so confirm in game. Pelts should be perfect quality.", items: tot.map(function (r, i) {
       return ["trm" + (i < 9 ? "0" : "") + (i + 1), r[0] + " x" + r[1], /Feather/.test(r[0]) ? "Collect from birds." : "Perfect quality.", 0, r[1]];
     }) });
   })();
 
-  // Wildlife lists in alphabetical order. The extra animals join the main animal list.
+  // Cigarette card sets in the in-game collection order, with each set's cards in card-number order.
+  var CARD_SETS = [["Prominent Americans", ["President Fisher", "President Hardin", "Lillian Powell", "Leviticus Cornwall", "J.D. McKnight", "Luther Covington", "Harvey Griggs", "Henrietta Beatrice Woods", "General Quincy Harris", "General Cornelius Palmer", "Senator Thaddeus Waxman", "President Alfred Macalister"]], ["World's Champions", ["Percy Wood", "Edwin A Rowe", "Theobald Getzin", "H.T. Slocum", "R.S. Harradon", "E.D. Ewing", "Patsey Hill", "William Sleicher", "Edwin Singerly", "Felix Hawley", "Capt. Jack Page", "Axel McCormack"]], ["Famous Gunslingers", ["Frank Heck", "Otis Miller Boys", "Jack Hall Gang", "Butcher Brothers", "Flaco Hernandez", "Slim Grant", "Landon Ricketts", "Black Belle", "Billy Midnight", "Emmet Granger", "Jim Boy Calloway", "Bart Love"]], ["Artists and Poets", ["Edith Corinne", "Elise Rose", "W.G. Hoyt", "Aldous Bramley", "Preston T. Stephenson", "Evelyn Miller", "Slick Hutton", "Laurence Carson", "Miss Maud Delancy", "Charles Chatenay", "Georgie Dixie", "Rochard McCullough"]], ["Vistas of America", ["New York", "Saint Denis", "Blackwater", "Armadillo", "Rio Bravo", "The Grizzlies", "San Francisco", "Tall Trees", "Valentine", "Chicago", "Rhodes", "Annesburg"]], ["Gems of Beauty", ["Leila Stetson", "Isabelle Barlow", "Hattie Langtry", "Isabelle Standish", "Maud Engel", "Sadie Russel", "Geraldine Emerson", "Agnes Guyon", "Jennie Willets", "Ilga Ulmer", "Fay Delaro", "Pauline Henderson"]], ["Flora of North America", ["Golden Currant", "Hummingbird Sage", "Oleander Sage", "Yarrow", "Indian Tobacco", "Black Mangrove", "Longleaf Pine", "Desert Fan Palm", "Coastal Redwood", "Horse Crippler Cactus", "Blazing Star", "Caroline Lupine"]], ["Fauna of North America", ["Black Widow Spider", "Bloodhound", "Blue Jay", "Catfish", "Coral Snake", "Grouper", "Large Mouth Bass", "Panther", "Parrot", "Pheasant", "Snapping Turtle", "Turkey"]], ["Stars of the Stage", ["Laurence Dunn", "Louis Durand", "Jesse Raymond", "Augusta Tremlow", "Mabel Potter", "Robin Koninsky", "Isadore Reid", "Irene Grubb", "Nettie Palmer", "Jim Cobb", "Mittie Comstock", "Robert Elliot Patchen"]], ["Marvels of Travel", ["Packet Ship", "Schooner", "Camel Caravan", "Elephant Carriage", "Goat Carriage", "Hot Air Balloon", "U.S. Frigate", "The Showboat", "Balener Whaling Vessel", "Stagecoach", "Steam Locomotive", "Velocipede"]], ["Amazing Inventions", ["Camera", "Cylinder Phonograph", "Dynamite", "Electrical Execution Apparatus", "Electrical Light Bulb", "Fountain Pen", "Manned Glider", "Player Piano", "Revolver", "Steam Locomotive", "Telegraph", "Typewriter"]], ["Breeds of Horses", ["American Paint", "Appaloosa", "Andalusian", "American Standardbred", "Nokota", "Ardennes", "Dutch Warmblood", "Turkoman", "Hungarian Halfbreed", "Mustang", "Thoroughbred", "Missouri Fox Trotter"]]];
+  var CARD_ALIAS = {"Electric Light Bulb": "Electrical Light Bulb", "Jennie Willetts": "Jennie Willets", "Theobaud Getzin": "Theobald Getzin", "Sadie Russell": "Sadie Russel", "Maud Delancy": "Miss Maud Delancy", "W.G. Hoyt": "W.G. Hoyt", "Charles Chatenay": "Charles Chatenay"};
+  function cardKey(n) { return n.toLowerCase().replace(/[^a-z0-9]/g, ""); }
+  var CARD_POS = {};
+  CARD_SETS.forEach(function (s, si) { s[1].forEach(function (n, ci) { CARD_POS[cardKey(s[0]) + "|" + cardKey(n)] = si * 100 + ci; }); });
+  function cardSplit(name) {
+    var i = name.indexOf(": ");
+    return i < 0 ? ["", name] : [name.slice(0, i), name.slice(i + 2)];
+  }
+  function cardPos(it) {
+    var p = cardSplit(it[1]);
+    var k = cardKey(p[0]) + "|" + cardKey(CARD_ALIAS[p[1]] || p[1]);
+    return k in CARD_POS ? CARD_POS[k] : 99999;
+  }
+
+  // In-game compendium order for the animal, fish and plant lists. Names that differ slightly map through ALIAS.
+  var DEX = {
+    animals: ["American Alligator", "American Alligator (small)", "Nine-Banded Armadillo", "American Badger", "Little Brown Bat", "American Black Bear", "Grizzly Bear", "North American Beaver", "Blue Jay", "Wild Boar", "Whitetail Buck", "Whitetail Deer", "American Bison", "Angus Bull", "Devon Bull", "Hereford Bull", "American Bullfrog", "Northern Cardinal", "American Domestic Cat", "Cedar Waxwing", "Dominique Chicken", "Dominique Rooster", "Java Chicken", "Java Rooster", "Leghorn Chicken", "Leghorn Rooster", "Greater Prairie Chicken", "Western Chipmunk", "Californian Condor", "Cougar", "Double-crested Cormorant", "Neotropic Cormorant", "Florida Cracker Cow", "California Valley Coyote", "Cuban Land Crab", "Red Swamp Crayfish", "Whooping Crane", "Sandhill Crane", "American Crow", "American Fox Hound", "Australian Shepherd", "Bloodhound", "Bluetick Coonhound", "Border Collie", "Catahoula Cur", "Chesapeake Bay Retriever", "Siberian Husky", "Labrador Retriever", "Poodle", "Mutt", "Rufus", "Standard Donkey", "Mallard Duck", "Pekin Duck", "Bald Eagle", "Golden Eagle", "Reddish Egret", "Little Egret", "Snowy Egret", "Rocky Mountain Bull Elk", "Rocky Mountain Cow Elk", "American Red Fox", "American Gray Fox", "Silver Fox", "Banded Gila Monster", "Alpine Goat", "Canada Goose", "Ferruginous Hawk", "Red-tailed Hawk", "Rough-legged Hawk", "Great Blue Heron", "Tricolored Heron", "Desert Iguana", "Green Iguana", "Collared Peccary", "Common Loon", "Pacific Loon", "Yellow-billed Loon", "Western Bull Moose", "Western Moose", "Mule", "American Muskrat", "Baltimore Oriole", "Hooded Oriole", "Californian Horned Owl", "Coastal Horned Owl", "Great Horned Owl", "Angus Ox", "Devon Ox", "Panther", "Florida Panther", "Carolina Parakeet", "Blue and Yellow Macaw", "Great Green Macaw", "Scarlet Macaw", "American White Pelican", "Brown Pelican", "Ring-necked Pheasant", "Chinese Ring-necked Pheasant", "Berkshire Pig", "Big China Pig", "Old Spot Pig", "Band-tailed Pigeon", "Rock Pigeon", "Virginia Opossum", "American Pronghorn Buck", "American Pronghorn Doe", "Sonoran Pronghorn Buck", "Sonoran Pronghorn Doe", "Baja California Pronghorn Buck", "Baja California Pronghorn Doe", "California Quail", "Sierra Nevada Bighorn Ram", "Sierra Nevada Bighorn Sheep", "Desert Bighorn Ram", "Desert Bighorn Sheep", "Rocky Mountain Bighorn Ram", "Rocky Mountain Bighorn Sheep", "Black-tailed Jackrabbit", "North American Raccoon", "Black Rat", "Brown Rat", "Western Raven", "Red-footed Booby", "American Robin", "Roseate Spoonbill", "Herring Gull", "Laughing Gull", "Ring-billed Gull", "Merino Sheep", "Striped Skunk", "Red Boa Snake", "Rainbow Boa Snake", "Sunglow Boa Snake", "Diamondback Rattlesnake", "Fer-de-Lance Snake", "Black-tailed Rattlesnake", "Timber Rattlesnake", "Northern Copperhead Snake", "Southern Copperhead Snake", "Midland Water Snake", "Cottonmouth Snake", "Northern Water Snake", "Scarlet Tanager Songbird", "Western Tanager Songbird", "Eurasian Tree Sparrow", "American Tree Sparrow", "Golden Crowned Sparrow", "American Red Squirrel", "Western Gray Squirrel", "Black Squirrel", "Western Toad", "Sonoran Desert Toad", "Eastern Wild Turkey", "Rio Grande Wild Turkey", "Alligator Snapping Turtle", "Eastern Turkey Vulture", "Western Turkey Vulture", "Gray Wolf", "Timber Wolf", "Red-bellied Woodpecker", "Pileated Woodpecker", "Legendary Bull Gator", "Legendary Bharati Grizzly Bear", "Legendary Beaver", "Legendary White Bison", "Legendary Tatanka Bison", "Legendary Boar", "Legendary Buck", "Legendary Cougar", "Legendary Coyote", "Legendary Fox", "Legendary Elk", "Legendary Moose", "Legendary Giaguaro Panther", "Legendary Pronghorn", "Legendary Big Horn Ram", "Legendary Wolf"],
+    fish: ["Bluegill", "Chain Pickerel", "Redfin Pickerel", "Rock Bass", "Smallmouth Bass", "Bullhead Catfish", "Perch", "Lake Sturgeon", "Largemouth Bass", "Steelhead Trout", "Channel Catfish", "Longnose Gar", "Muskie", "Northern Pike", "Sockeye Salmon"],
+    plants: ["Alaskan Ginseng", "American Ginseng", "Bay Bolete", "Blackberry", "Blackcurrant", "Burdock Root", "Chanterelles", "Common Bulrush", "Creeping Thyme", "Desert Sage", "English Mace", "Evergreen Huckleberry", "Golden Currant", "Hummingbird Sage", "Indian Tobacco", "Milkweed", "Oleander Sage", "Oregano", "Parasol Mushroom", "Prairie Poppy", "Ram's Head", "Red Raspberry", "Red Sage", "Vanilla Flower", "Violet Snowdrops", "Wild Carrot", "Wild Feverfew", "Wild Mint", "Wintergreen Berry", "Yarrow", "Acuna's Star Orchid", "Cigar Orchid", "Clamshell Orchid", "Dragon's Mouth Orchid", "Ghost Orchid", "Lady of the Night Orchid", "Lady Slipper Orchid", "Moccasin Flower Orchid", "Night Scented Orchid", "Queen's Orchid", "Rat Tail Orchid", "Sparrow's Egg Orchid", "Spider Orchid"]
+  };
+  var DEX_ALIAS = {"Legendary Bighorn Ram": "Legendary Big Horn Ram", "American Pronghorn": "American Pronghorn Buck", "Moose": "Western Bull Moose", "Rocky Mountain Elk": "Rocky Mountain Bull Elk", "Coyote": "California Valley Coyote", "Scarlet Tanager": "Scarlet Tanager Songbird", "Western Tanager": "Western Tanager Songbird", "Leghorn Chicken and Rooster": "Leghorn Chicken", "Legendary Bullgator": "Legendary Bull Gator", "Snapping Turtle": "Alligator Snapping Turtle", "Common Raven": "Western Raven", "Ram's Head Orchid": "Ram's Head", "Chanterelle": "Chanterelles", "Violet Snowdrop": "Violet Snowdrops", "Rainbow Trout": "Steelhead Trout"};
+  function dexSort(list) {
+    function key(n) { return n.toLowerCase().replace(/[^a-z]/g, ""); }
+    var pos = {};
+    list.forEach(function (n, i) { if (!(key(n) in pos)) pos[key(n)] = i; });
+    function at(it) { var k = key(DEX_ALIAS[it[1]] || it[1]); return k in pos ? pos[k] : 9999; }
+    return function (a, b) { return at(a) - at(b); };
+  }
+
+  // Wildlife lists follow the in-game compendium order. The extra animals join the main animal list.
   (function () {
     var by = {};
     COLLECT.forEach(function (s) { by[s.id] = s; });
     function byName(a, b) { return a[1].localeCompare(b[1], undefined, { sensitivity: "base" }); }
-    by.ani.items = by.ani.items.concat(by.moreani.items).sort(byName);
+    // The southern wildlife list joins the main lists: animals go to Animals and plants go to Plants and herbs.
+    // The second Sierra Nevada Bighorn Ram is the same species as the one already in Animals, so it is dropped.
+    var southPlants = by.lwe.items.filter(function (it) { return /^Plant\./.test(it[2]); });
+    var southAnimals = by.lwe.items.filter(function (it) { return southPlants.indexOf(it) < 0 && it[0] !== "w20"; });
+    by.ani.items = by.ani.items.concat(by.moreani.items, southAnimals).sort(dexSort(DEX.animals));
     by.ani.title = "Animals";
-    by.ani.sub = "New Hanover and Ambarino. Study and skin each one, using the right weapon for a perfect pelt. Domestic animals such as pigs, roosters and dogs spawn at random, so keep revisiting farms.";
-    COLLECT = COLLECT.filter(function (s) { return s.id !== "moreani"; });
-    by.fish.items.sort(byName);
-    by.plant.items.sort(byName);
-    var leg = by.lwe.items.filter(function (it) { return /^Legendary/.test(it[1]); }).sort(byName);
-    var plants = by.lwe.items.filter(function (it) { return /^Plant\./.test(it[2]); }).sort(byName);
-    var animals = by.lwe.items.filter(function (it) { return leg.indexOf(it) < 0 && plants.indexOf(it) < 0; }).sort(byName);
-    by.lwe.items = leg.concat(animals, plants);
+    by.ani.sub = "Study and skin each one, using the right weapon for a perfect pelt. Domestic animals such as pigs, roosters and dogs spawn at random, so keep revisiting farms. West Elizabeth is open around Strawberry. Lemoyne looks to open at the start of Chapter 3, so check whether you can ride in. Blackwater is off-limits until the epilogue.";
+    // The remaining relics join their own lists, and the two regional card lists join the main card list.
+    function pick(re) { return by.lwc.items.filter(function (it) { return re.test(it[1]); }); }
+    by.dc.items = by.dc.items.concat(pick(/^Dreamcatcher:/));
+    by.bone.items = by.bone.items.concat(pick(/^Bone:/));
+    by.rock.items = by.rock.items.concat(pick(/^Carving:/));
+    by.cards.items = by.cards.items.concat(by.ccwe.items, by.cclem.items).sort(function (a, b) { return cardPos(a) - cardPos(b); });
+    by.cards.grouped = true;
+    by.cards.sub = "Spots come from guides that name landmarks, so use the in-game map to confirm. Cards in Blackwater stay out of reach until the epilogue. Saint Denis cards may stay locked until later chapters. Nine cards are missing from my sources, so a few sets show fewer than twelve.";
+    COLLECT = COLLECT.filter(function (s) { return ["moreani", "lwe", "lwc", "ccwe", "cclem"].indexOf(s.id) < 0; });
+    by.fish.items.sort(dexSort(DEX.fish));
+    by.leg.items.sort(dexSort(DEX.animals));
+    by.plant.items = by.plant.items.concat(southPlants).sort(dexSort(DEX.plants));
   })();
 
   var idCh = {};
@@ -820,6 +860,7 @@
   var VIEWKEY = KEY + "-view";
   var checked = {};
   var hideDone = false;
+  var cat = "all";
   var query = "";
   var cur = 1;
   var openState = {};
@@ -858,7 +899,7 @@
     return changed;
   }
 
-  function itemHtml(it, isMission) {
+  function itemHtml(it, isMission, extra) {
     var tag = "";
     if (it[3]) tag = isMission ? (it[3] === 2 ? "optional, missable" : "optional") : "missable";
     var cnt = idCount[it[0]] || 1;
@@ -867,12 +908,12 @@
       for (var k = 1; k <= cnt; k++) {
         boxes += '<label class="slot"><input type="checkbox" id="c-' + it[0] + "-" + k + '" data-id="' + it[0] + '" data-slot="' + k + '" aria-label="' + esc(it[1]) + ", " + k + " of " + cnt + '"></label>';
       }
-      return '<li data-id="' + it[0] + '" data-text="' + esc((it[1] + " " + it[2]).toLowerCase()) + '"><div class="mrow"><label class="mhead"><input type="checkbox" id="c-' + it[0] + '" data-id="' + it[0] + '" data-all="1" aria-label="Mark ' + esc(it[1]) + ' done">' +
+      return '<li data-id="' + it[0] + '" data-text="' + esc((it[1] + " " + it[2] + (extra ? " " + extra : "")).toLowerCase()) + '"><div class="mrow"><label class="mhead"><input type="checkbox" id="c-' + it[0] + '" data-id="' + it[0] + '" data-all="1" aria-label="Mark ' + esc(it[1]) + ' done">' +
         '<span class="txt"><span class="nm">' + esc(it[1]) +
         (tag ? ' <span class="flag">' + tag + "</span>" : "") + ' <span class="qty"></span></span>' +
         (it[2] ? '<span class="wh">' + esc(it[2]) + "</span>" : "") + '</span></label><span class="slots">' + boxes + "</span></div></li>";
     }
-    return '<li data-id="' + it[0] + '" data-text="' + esc((it[1] + " " + it[2]).toLowerCase()) + '"><label>' +
+    return '<li data-id="' + it[0] + '" data-text="' + esc((it[1] + " " + it[2] + (extra ? " " + extra : "")).toLowerCase()) + '"><label>' +
       '<input type="checkbox" id="c-' + it[0] + '" data-id="' + it[0] + '">' +
       '<span class="txt"><span class="nm">' + esc(it[1]) + (tag ? ' <span class="flag">' + tag + "</span>" : "") + "</span>" +
       (it[2] ? '<span class="wh">' + esc(it[2]) + "</span>" : "") + "</span></label></li>";
@@ -893,6 +934,7 @@
     var k = (sec.key + " " + sec.title).toLowerCase();
     if (/^main/.test(sec.key)) return "flag";
     if (/^(todo|left)/.test(sec.key)) return "bookmark";
+    if (/^tr(leg|bcc|gv|hat|sad|mat)$/.test(sec.key)) return "paw";
     if (/plant|herb|flower|mushroom|berr/.test(k)) return "leaf";
     if (/animal|wildlife|fish|bird|mammal|reptile|amphib|legend|exotic|trapper|pelt/.test(k)) return "paw";
     return "star";
@@ -906,7 +948,15 @@
       '<span class="count"></span>' + ico("chev", "chev") + "</summary>";
     if (sec.sub) h += '<p class="sub">' + esc(sec.sub) + "</p>";
     h += "<ul>";
-    sec.items.forEach(function (it) { h += itemHtml(it, !!sec.mission); });
+    var lastGroup = null;
+    sec.items.forEach(function (it) {
+      if (sec.grouped) {
+        var p = cardSplit(it[1]), g = cardPos(it) < 99999 ? p[0] : "Other";
+        if (g !== lastGroup) { lastGroup = g; h += '<li class="ghead" role="presentation"><span>' + esc(g) + '</span><span class="gc"></span></li>'; }
+        if (cardPos(it) < 99999) { h += itemHtml([it[0], p[1], it[2], it[3], it[4]], false, p[0].toLowerCase()); return; }
+      }
+      h += itemHtml(it, !!sec.mission);
+    });
     h += '</ul><p class="empty" hidden><b>Nothin\' out here, partner.</b></p></details>';
     return h;
   }
@@ -921,7 +971,7 @@
     if (c.todo.length) out.push({ key: "todo" + cur, title: "Before leaving " + (cur === 7 ? "the epilogue" : "this chapter"), open: true, items: c.todo,
       sub: "Camp tasks and one-time items that can be lost when the camp moves." });
     COLLECT.filter(function (s) { return s.ch === cur; }).forEach(function (s) {
-      out.push({ key: s.id, title: s.title, sub: s.sub, items: s.items });
+      out.push({ key: s.id, title: s.title, sub: s.sub, items: s.items, grouped: s.grouped });
     });
     var left = [];
     for (var k = 1; k < cur; k++) {
@@ -935,8 +985,31 @@
     if (left.length) out.push({ key: "left", title: "Left behind in earlier chapters", open: false, items: left,
       sub: "Optional missions and camp tasks you have not ticked. Many can no longer be done after the camp moves. Tick any you finished." });
     COLLECT.filter(function (s) { return s.ch < cur; }).forEach(function (s) {
-      out.push({ key: s.id, title: s.title, sub: s.sub, items: s.items, from: "Chapter " + s.ch });
+      out.push({ key: s.id, title: s.title, sub: s.sub, items: s.items, grouped: s.grouped, from: "Chapter " + s.ch });
     });
+    // Category chips: only categories present in this chapter are offered
+    var CATS = [["missions", "Missions"], ["animals", "Animals"], ["plants", "Plants"], ["relics", "Relics"], ["cards", "Cards"], ["trapper", "Trapper"], ["other", "Other"]];
+    function catOf(key) {
+      if (/^(main|todo|left)/.test(key)) return "missions";
+      if (/^(leg|ani|fish)$/.test(key)) return "animals";
+      if (key === "plant") return "plants";
+      if (/^(dc|bone|rock)$/.test(key)) return "relics";
+      if (key === "cards") return "cards";
+      if (/^tr/.test(key)) return "trapper";
+      return "other";
+    }
+    var present = {};
+    out.forEach(function (s) { present[catOf(s.key)] = true; });
+    var chips = CATS.filter(function (c) { return present[c[0]]; });
+    if (cat !== "all" && !present[cat]) cat = "all";
+    var bar = $("cats");
+    if (bar) {
+      bar.hidden = chips.length < 2;
+      bar.innerHTML = [["all", "All"]].concat(chips).map(function (c) {
+        return '<button type="button" class="chip" data-cat="' + c[0] + '" aria-pressed="' + (cat === c[0]) + '">' + c[1] + "</button>";
+      }).join("");
+    }
+    if (cat !== "all") out = out.filter(function (s) { return catOf(s.key) === cat; });
     host.innerHTML = out.map(secHtml).join("");
   }
 
@@ -1023,6 +1096,13 @@
         li.hidden = !vis;
         if (vis) shown++;
       });
+      var head = null, hv = 0, hd = 0, ht = 0;
+      function closeHead() { if (head) { head.hidden = hv === 0; head.querySelector(".gc").textContent = hd + " / " + ht; } }
+      d.querySelectorAll("ul > li").forEach(function (li) {
+        if (li.classList.contains("ghead")) { closeHead(); head = li; hv = 0; hd = 0; ht = 0; }
+        else if (head) { ht++; if (!li.hidden) hv++; if (li.classList.contains("done")) hd++; }
+      });
+      closeHead();
       d.querySelector(".count").textContent = sd + " / " + n;
       var em = d.querySelector(".empty");
       if (em) em.hidden = shown > 0;
@@ -1095,13 +1175,13 @@
 
   function persist() { saveLocal(); }
 
-  // Swipe left or right to move between chapters (touch screens). The content follows the finger,
-  // springs back if the swipe is short and slides in from the matching side when it commits.
+  // Swipe the chapter card left or right to move between chapters (touch screens). The card follows the finger,
+  // springs back if the swipe is short and the new chapter slides in from the matching side when it commits.
   (function () {
-    var area = document.querySelector(".grid");
+    var area = $("status");
     if (!area) return;
     var sx = 0, sy = 0, dx = 0, tracking = false, locked = false;
-    function targets() { return [$("status"), $("secs")]; }
+    function targets() { return [$("status")]; }
     function setShift(px, anim) {
       targets().forEach(function (el) {
         el.style.transition = anim ? "transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s" : "none";
@@ -1200,9 +1280,131 @@
     if (t && t.getAttribute && t.getAttribute("data-sec")) openState[t.getAttribute("data-sec")] = t.open;
   }, true);
 
+  // Search combobox: suggestions from every chapter. Picking one opens its chapter and scrolls to it.
+  var combo = { list: [], idx: -1, open: false, index: null, q: "" };
+  function comboIndex() {
+    if (combo.index) return combo.index;
+    var seen = {}, out = [];
+    function add(it, ch, sec, kind) {
+      if (seen[it[0]]) return;
+      seen[it[0]] = 1;
+      out.push({ id: it[0], name: it[1], low: (it[1] + " " + (it[2] || "")).toLowerCase(), nm: it[1].toLowerCase(), ch: ch, sec: sec, kind: kind });
+    }
+    CH.forEach(function (c, i) {
+      c.missions.forEach(function (m) { add(m, i + 1, "Main missions", "mission"); });
+      c.todo.forEach(function (m) { add(m, i + 1, "Before leaving", "todo"); });
+    });
+    COLLECT.forEach(function (s) { s.items.forEach(function (m) { add(m, s.ch, s.label || s.title, "collect"); }); });
+    combo.index = out;
+    return out;
+  }
+  function comboFind(q) {
+    var starts = [], has = [], idx = comboIndex();
+    for (var i = 0; i < idx.length && starts.length < 8; i++) {
+      var r = idx[i];
+      if (r.nm.indexOf(q) === 0) starts.push(r);
+      else if (has.length < 8 && r.low.indexOf(q) !== -1) has.push(r);
+    }
+    var all = starts.concat(has);
+    return all.filter(function (r) { return isUnlocked(r.ch); }).concat(all.filter(function (r) { return !isUnlocked(r.ch); })).slice(0, 8);
+  }
+  function comboMark(name, q) {
+    var i = name.toLowerCase().indexOf(q);
+    if (i < 0) return esc(name);
+    return esc(name.slice(0, i)) + "<mark>" + esc(name.slice(i, i + q.length)) + "</mark>" + esc(name.slice(i + q.length));
+  }
+  function comboRender() {
+    var ul = $("qlist"), q = $("q");
+    if (!combo.open || !combo.q) { ul.hidden = true; q.setAttribute("aria-expanded", "false"); q.removeAttribute("aria-activedescendant"); return; }
+    ul.hidden = false;
+    q.setAttribute("aria-expanded", "true");
+    if (!combo.list.length) { ul.innerHTML = '<li class="combo-none" role="presentation">Nothin\' by that name, partner.</li>'; q.removeAttribute("aria-activedescendant"); return; }
+    ul.innerHTML = combo.list.map(function (r, i) {
+      var locked = !isUnlocked(r.ch);
+      return '<li role="option" id="qo' + i + '" data-i="' + i + '"' + (i === combo.idx ? ' aria-selected="true"' : ' aria-selected="false"') + (locked ? ' aria-disabled="true"' : "") + ">" +
+        '<span class="co-nm">' + comboMark(r.name, combo.q) + "</span>" +
+        '<span class="co-sub">' + (r.ch === 7 ? "Epilogue" : "Chapter " + r.ch) + " &middot; " + esc(r.sec) + (locked ? " &middot; locked" : "") + "</span>" +
+        (checked[r.id] ? '<span class="co-done" aria-label="done">' + ico("check", "") + "</span>" : "") + "</li>";
+    }).join("");
+    if (combo.idx >= 0) q.setAttribute("aria-activedescendant", "qo" + combo.idx); else q.removeAttribute("aria-activedescendant");
+    var sel = ul.querySelector('[aria-selected="true"]');
+    if (sel && sel.scrollIntoView) sel.scrollIntoView({ block: "nearest" });
+  }
+  function comboClose() { combo.open = false; combo.idx = -1; comboRender(); }
+  function comboPick(i) {
+    var r = combo.list[i];
+    if (!r || !isUnlocked(r.ch)) return;
+    var target = r.kind === "collect" ? Math.max(cur, r.ch) : r.ch;
+    cat = "all";
+    $("q").value = r.name;
+    query = r.name.toLowerCase();
+    comboClose();
+    if (target !== cur) gotoChapter(target);
+    document.querySelectorAll("#secs details").forEach(function (d) { d.open = true; });
+    update();
+    try {
+      var li = document.querySelector('#secs li[data-id="' + r.id + '"]');
+      if (li) {
+        var y = li.getBoundingClientRect().top + window.pageYOffset - 140;
+        window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+        li.classList.remove("flash"); void li.offsetWidth; li.classList.add("flash");
+        setTimeout(function () { li.classList.remove("flash"); }, 2200);
+      }
+      $("q").blur();
+    } catch (e) {}
+  }
+  (function () {
+    var q = $("q"), ul = $("qlist");
+    function refresh() {
+      combo.q = q.value.trim().toLowerCase();
+      combo.list = combo.q ? comboFind(combo.q) : [];
+      combo.idx = -1;
+      combo.open = !!combo.q;
+      comboRender();
+    }
+    q.addEventListener("input", refresh);
+    q.addEventListener("focus", function () { if (q.value.trim()) refresh(); });
+    q.addEventListener("blur", function () { setTimeout(comboClose, 120); });
+    q.addEventListener("keydown", function (e) {
+      var n = combo.list.length;
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+        if (!combo.open) { refresh(); }
+        n = combo.list.length;
+        if (!n) return;
+        e.preventDefault();
+        var step = e.key === "ArrowDown" ? 1 : -1, nx = combo.idx, tries = 0;
+        do { nx = (nx + step + n) % n; tries++; } while (!isUnlocked(combo.list[nx].ch) && tries <= n);
+        if (isUnlocked(combo.list[nx].ch)) { combo.idx = nx; comboRender(); }
+      } else if (e.key === "Enter") {
+        if (combo.open && combo.idx >= 0) { e.preventDefault(); comboPick(combo.idx); }
+        else comboClose();
+      } else if (e.key === "Escape") {
+        if (combo.open) { e.preventDefault(); comboClose(); }
+        else if (q.value) { q.value = ""; query = ""; update(); }
+      } 
+    });
+    ul.addEventListener("mousedown", function (e) { e.preventDefault(); });
+    ul.addEventListener("click", function (e) {
+      var li = e.target.closest && e.target.closest("li[data-i]");
+      if (li) { e.preventDefault(); e.stopPropagation(); comboPick(parseInt(li.getAttribute("data-i"), 10)); }
+    });
+    ul.addEventListener("mousemove", function (e) {
+      var li = e.target.closest && e.target.closest("li[data-i]");
+      if (li) { var i = parseInt(li.getAttribute("data-i"), 10); if (i !== combo.idx) { combo.idx = i; ul.querySelectorAll("li[data-i]").forEach(function (x) { x.setAttribute("aria-selected", x === li ? "true" : "false"); }); } }
+    });
+  })();
+
   $("q").addEventListener("input", function (e) {
     query = e.target.value.trim().toLowerCase();
     if (query) document.querySelectorAll("#secs details").forEach(function (d) { d.open = true; });
+    update();
+  });
+
+  $("cats").addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("button[data-cat]");
+    if (!b) return;
+    cat = b.getAttribute("data-cat");
+    renderSecs();
     update();
   });
 

@@ -27,6 +27,7 @@ export default function Ledger({ name }) {
     const av = document.getElementById("avatar");
     if (av) {
       if (!av.dataset.def) av.dataset.def = av.innerHTML;
+      av.classList.toggle("is-logo", !name);
       if (name) av.textContent = name.trim().charAt(0).toUpperCase();
       else av.innerHTML = av.dataset.def;
     }
