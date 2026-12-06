@@ -1,6 +1,6 @@
 /* Frontier Ledger service worker: works offline after the first visit.
    Bump CACHE when you change any file so installed copies update. */
-const CACHE = "frontier-ledger-mern-v19";
+const CACHE = "frontier-ledger-mern-v21";
 const FONTS = "frontier-ledger-fonts-v1";
 const ASSETS = [
   "/",

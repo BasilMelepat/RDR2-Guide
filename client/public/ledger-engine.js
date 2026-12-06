@@ -957,7 +957,7 @@
       }
       h += itemHtml(it, !!sec.mission);
     });
-    h += '</ul><p class="empty" hidden><b>Nothin\' out here, partner.</b></p></details>';
+    h += '</ul></details>';
     return h;
   }
 
@@ -1070,7 +1070,7 @@
   }
 
   function update() {
-    var total = 0, done = 0;
+    var total = 0, done = 0, anyShown = 0;
     document.querySelectorAll("#secs details").forEach(function (d) {
       var sd = 0, n = 0, shown = 0;
       d.querySelectorAll("li[data-id]").forEach(function (li) {
@@ -1104,10 +1104,12 @@
       });
       closeHead();
       d.querySelector(".count").textContent = sd + " / " + n;
-      var em = d.querySelector(".empty");
-      if (em) em.hidden = shown > 0;
+      d.hidden = shown === 0;
+      if (shown > 0) anyShown++;
       total += n; done += sd;
     });
+    var nores = $("nores");
+    if (nores) nores.hidden = anyShown > 0;
     $("done").textContent = done;
     $("total").textContent = total;
     var pct = total ? Math.round(done / total * 100) : 0;
@@ -1318,7 +1320,7 @@
     if (!combo.open || !combo.q) { ul.hidden = true; q.setAttribute("aria-expanded", "false"); q.removeAttribute("aria-activedescendant"); return; }
     ul.hidden = false;
     q.setAttribute("aria-expanded", "true");
-    if (!combo.list.length) { ul.innerHTML = '<li class="combo-none" role="presentation">Nothin\' by that name, partner.</li>'; q.removeAttribute("aria-activedescendant"); return; }
+    if (!combo.list.length) { ul.hidden = true; q.setAttribute("aria-expanded", "false"); q.removeAttribute("aria-activedescendant"); return; }
     ul.innerHTML = combo.list.map(function (r, i) {
       var locked = !isUnlocked(r.ch);
       return '<li role="option" id="qo' + i + '" data-i="' + i + '"' + (i === combo.idx ? ' aria-selected="true"' : ' aria-selected="false"') + (locked ? ' aria-disabled="true"' : "") + ">" +
