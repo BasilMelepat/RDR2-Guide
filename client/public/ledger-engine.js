@@ -606,145 +606,163 @@
 
   // Trapper crafts. Material lists come from one guide, so check quantities at the Trapper before hunting.
   (function () {
-    function mk(prefix, list) {
-      return list.map(function (r, i) { return [prefix + (i < 9 ? "0" : "") + (i + 1), r[0], "", 0, 0, r[1].split(", ")]; });
-    }
-    var P = "perfect ", L = "legendary ";
     var note = "Lost legendary pelts are delivered to the Trapper automatically. Where the Trapper first opens is not stated in my sources, so these are listed from Chapter 2, when legendary hunts begin.";
     COLLECT.push(
-      { id: "trleg", ch: 2, title: "Trapper: legendary crafts", sub: "Each needs a pelt from a legendary animal. " + note, items: mk("trl", [
-        ["Legendary Alligator Fowlers", "1 " + L + "Alligator Skin"],
-        ["Legendary Boar and Bison Fowlers", "1 " + L + "Boar Pelt, 1 " + L + "Tatanka Bison Pelt"],
-        ["Legendary Bear Roper", "1 " + L + "Bear Pelt, 1 " + P + "Bull Hide"],
-        ["Legendary Moose Moccasins", "1 " + L + "Moose Pelt, 1 " + P + "Cow Hide"],
-        ["Legendary Elk Moccasins", "1 " + L + "Elk Pelt, 1 " + P + "Goat Hide"],
-        ["Legendary Fox Moccasins", "1 " + P + "Elk Pelt, 1 " + L + "Fox Pelt"],
-        ["Legendary Coyote Half Chaps", "1 " + L + "Coyote Pelt, 2 " + P + "Fox Pelts"],
-        ["Legendary Elk Half Chaps", "1 " + L + "Elk Pelt, 1 " + P + "Sheep Hide"],
-        ["Legendary Bison Batwing Chaps", "1 " + L + "Tatanka Bison Pelt"],
-        ["Legendary Ram Batwing Chaps", "1 " + L + "Ram Hide"],
-        ["Legendary Wolf Batwing Chaps", "1 " + L + "Wolf Pelt, 1 " + P + "Goat Hide"],
-        ["Legendary Pronghorn Coat", "1 " + L + "Pronghorn Hide, 1 " + P + "Moose Pelt"],
-        ["Legendary White Bison Coat", "1 " + L + "White Bison Pelt"],
-        ["Legendary Bear Coat", "1 " + L + "Bear Pelt, 1 " + P + "Bison Pelt"],
-        ["Legendary Panther Cloak", "1 " + L + "Panther Pelt"],
-        ["Legendary Moose Hunting Jacket", "1 " + L + "Moose Pelt, 1 " + P + "Wolf Pelt"],
-        ["Legendary Beaver Cavalry Gloves", "1 " + L + "Beaver Pelt"],
-        ["Legendary Ram Rifleman Gloves", "1 " + L + "Ram Hide, 1 " + P + "Boar Pelt"],
-        ["Legendary Cougar Riding Gloves", "1 " + L + "Cougar Pelt, 1 " + P + "Boar Pelt"],
-        ["Legendary Pronghorn Range Gloves", "1 " + L + "Pronghorn Hide, 1 " + P + "Muskrat Pelt"],
-        ["Legendary Buck and Fox Range Gloves", "1 " + L + "Buck Pelt, 1 " + L + "Fox Pelt"],
-        ["Legendary Panther Range Gloves", "1 " + L + "Panther Pelt, 1 " + P + "Gila Monster Skin"],
-        ["Legendary Elk Range Gloves", "1 " + L + "Elk Pelt"],
-        ["Legendary Bear Head Hat", "1 " + L + "Bear Pelt"],
-        ["Legendary Coyote Mountain Hat", "1 " + L + "Coyote Pelt, 2 Eagle Feathers"],
-        ["Legendary Beaver Flop Hat", "1 " + L + "Beaver Pelt, 1 " + L + "Boar Pelt, 1 Cardinal Feather"],
-        ["Legendary Cougar Flop Hat", "1 " + L + "Cougar Pelt, 2 Turkey Feathers"],
-        ["Legendary White Bison Hat", "1 " + L + "White Bison Pelt"],
-        ["Legendary Ram Hat", "1 " + L + "Ram Hide"],
-        ["Legendary Alligator Gambler's Hat", "1 " + L + "Alligator Skin, 2 " + P + "Snake Skins"],
-        ["Legendary Bison Vest", "1 " + L + "Tatanka Bison Pelt"],
-        ["Legendary Alligator Vest", "1 " + L + "Alligator Skin"],
-        ["Legendary Buck Vest", "1 " + L + "Buck Pelt, 1 " + P + "Ram Hide"],
-        ["Legendary Cougar and Wolf Vest", "1 " + L + "Cougar Pelt, 1 " + L + "Wolf Pelt"]
-      ]) },
-      { id: "trbcc", ch: 2, label: "Trapper: boots, chaps and coats", title: "Boots, chaps and coats", sub: "Pelts must be perfect quality, so use the right weapon and ammo.", items: mk("trb", [
-        ["Skunk Trapper Boots", "2 " + P + "Skunk Pelts"],
-        ["Boar and Bull Fowler Boots", "1 " + P + "Ox Hide, 1 " + P + "Boar Pelt"],
-        ["Bull Fowler Boots", "1 " + P + "Boar Pelt, 1 " + P + "Bull Hide"],
-        ["Workman's Pride Boots", "1 " + P + "Cow Hide, 1 " + P + "Goat Hide"],
-        ["Moccasins", "1 " + P + "Buck Pelt"],
-        ["Two Toned Moccasins", "1 " + P + "Buck Pelt"],
-        ["Javelina Moccasins", "2 " + P + "Collared Peccary Pig Pelts"],
-        ["Moose Half Chaps", "1 " + P + "Moose Pelt"],
-        ["Pronghorn Half Chaps", "1 " + P + "Pronghorn Hide"],
-        ["Deer Pelt Half Chaps", "1 " + P + "Deer Pelt"],
-        ["Javelina Half Chaps", "1 " + P + "Collared Peccary Pig Pelt, 1 " + P + "Snake Skin"],
-        ["Muskrat Half Chaps", "2 " + P + "Muskrat Pelts"],
-        ["Batwing Chaps", "1 " + P + "Deer Pelt"],
-        ["Moose Batwing Chaps", "1 " + P + "Moose Pelt"],
-        ["Bear Batwing Chaps", "1 " + P + "Bear Pelt"],
-        ["Sheep Batwing Chaps", "2 " + P + "Sheep Hides"],
-        ["Ox-Fringed Shotgun Chaps", "1 " + P + "Ox Hide"],
-        ["Boar-Fringed Shotgun Chaps", "2 " + P + "Boar Pelts"],
-        ["Bear-Fringed Shotgun Chaps", "1 " + P + "Black Bear Pelt"],
-        ["Bull-Fringed Shotgun Chaps", "1 " + P + "Bull Hide"],
-        ["Elk-Fringed Shotgun Chaps", "1 " + P + "Elk Pelt"],
-        ["Wolf Coat", "1 " + P + "Ram Hide, 1 " + P + "Wolf Pelt"],
-        ["Ram Shotgun Coat", "2 " + P + "Ram Hides"],
-        ["Trapper's Cloak", "1 " + P + "Sheep Hide"],
-        ["Cougar Cutaway Coat", "2 " + P + "Cougar Pelts, 1 " + P + "Black Bear Pelt"],
-        ["Beaver Hunting Jacket", "1 " + P + "Cow Hide, 2 " + P + "Beaver Pelts"],
-        ["Coyote Scout Jacket", "1 " + P + "Ox Hide, 1 " + P + "Coyote Pelt"]
-      ]) },
-      { id: "trgv", ch: 2, label: "Trapper: gloves and vests", title: "Gloves and vests", sub: "Pelts must be perfect quality.", items: mk("trg", [
-        ["Winter Cavalry Gloves", "1 " + P + "Rabbit Pelt, 2 " + P + "Muskrat Pelts"],
-        ["Snake Skin Cavalry Gloves", "1 " + P + "Boar Pelt, 1 " + P + "Snake Skin"],
-        ["Buck Riding Gloves", "1 " + P + "Buck Pelt"],
-        ["Boar Riding Gloves", "1 " + P + "Boar Pelt, 2 " + P + "Rabbit Pelts"],
-        ["Elk Riding Gloves", "1 " + P + "Elk Pelt"],
-        ["Moose Range Gloves", "1 " + P + "Moose Pelt"],
-        ["Iguana Range Gloves", "1 " + P + "Collared Peccary Pig Pelt, 2 " + P + "Iguana Skins"],
-        ["Pigskin Rifleman Gloves", "1 " + P + "Pig Hide"],
-        ["Badger Rifleman Gloves", "1 " + P + "Badger Pelt"],
-        ["Billy Vest", "2 " + P + "Armadillo Skins, 1 " + P + "Goat Hide"],
-        ["Country Vest", "1 " + P + "Buck Pelt, 1 " + P + "Beaver Pelt"],
-        ["Huntsman Vest", "1 " + P + "Sheep Hide, 1 " + P + "Deer Pelt"],
-        ["Principal Vest", "1 " + P + "Cow Hide, 1 " + P + "Deer Pelt"],
-        ["Wilderness Vest", "1 " + P + "Wolf Pelt, 1 " + P + "Panther Pelt"],
-        ["Sheepskin Vest", "2 " + P + "Sheep Hides"],
-        ["Rugged Wrangler Vest", "1 " + P + "Pig Hide"],
-        ["Hinterland Vest", "1 " + P + "Ram Hide"],
-        ["Outdoorsmen Vest", "1 " + P + "Pronghorn Hide"],
-        ["Rustic Vest", "1 " + P + "Cougar Pelt"],
-        ["No-Man's Vest", "1 " + P + "Panther Pelt, 1 " + P + "Goat Hide"]
-      ]) },
-      { id: "trhat", ch: 2, label: "Trapper: hats", title: "Hats", sub: "Pelts must be perfect quality. Feather accessories are in the next list.", items: mk("trh", [
-        ["Squirrel Flat Cap", "6 " + P + "Squirrel Pelts"],
-        ["Rat Flat Cap", "10 " + P + "Rat Pelts"],
-        ["Grenadier Hat", "1 " + P + "Muskrat Pelt, 1 " + P + "Beaver Pelt"],
-        ["Bear Grenadier Hat", "1 " + P + "Black Bear Pelt"],
-        ["Beaver Mountain Hat", "1 " + P + "Beaver Pelt"],
-        ["Raccoon Mountain Hat", "1 " + P + "Raccoon Pelt, 1 " + P + "Beaver Pelt, 2 Hawk Feathers"],
-        ["Skunk Mountain Hat", "1 " + P + "Skunk Pelt"],
-        ["Badger Mountain Hat", "1 " + P + "Badger Pelt"],
-        ["Fox Mountain Hat", "1 " + P + "Fox Pelt"],
-        ["Pronghorn Flop Hat", "1 " + P + "Pronghorn Hide, 4 " + P + "Opossum Pelts"],
-        ["Goat Flop Hat", "1 " + P + "Pronghorn Hide, 1 " + P + "Goat Hide"],
-        ["Elk Flop Hat", "1 " + P + "Elk Pelt"],
-        ["Snake Bulldogger Hat", "1 " + P + "Sheep Hide, 1 " + P + "Snake Skin"],
-        ["Plantation Slouch Hat", "1 " + P + "Bison Pelt"],
-        ["Iguana Big Valley Hat", "1 " + P + "Cow Hide, 1 " + P + "Iguana Skin"],
-        ["Deer Cavalry Hat", "1 " + P + "Deer Pelt, 10 Raven Feathers"],
-        ["Muskrat Cavalry Hat", "4 " + P + "Rabbit Pelts, 1 " + P + "Muskrat Pelt"],
-        ["Ram Sombrero", "1 " + P + "Ram Hide"],
-        ["Rat Infantry Hardee Hat", "1 " + P + "Goat Hide, 6 " + P + "Rat Pelts"],
-        ["Bison Gambler's Hat", "1 " + P + "Bison Pelt, 4 Robin Feathers, 4 Oriole Feathers"],
-        ["Coyote Gambler's Hat", "2 " + P + "Coyote Pelts"],
-        ["Gila Monster Gambler's Hat", "1 " + P + "Elk Pelt, 1 " + P + "Gila Monster Skin"],
-        ["Beaver Drifter Hat", "2 " + P + "Beaver Pelts"]
-      ]) },
-      { id: "trsad", ch: 2, label: "Trapper: saddles and feather accessories", title: "Saddles and feather accessories", sub: "Saddles need perfect pelts. Accessories need only feathers, so pick them up while hunting birds.", items: mk("trs", [
-        ["Alligator Ranch Cutter Saddle", "1 " + P + "Alligator Skin"],
-        ["Beaver Roping Saddle", "1 " + P + "Beaver Pelt"],
-        ["Boar Mother Hubbard Saddle", "1 " + P + "Boar Pelt"],
-        ["Bear Dakota Saddle", "1 " + P + "Bear Pelt"],
-        ["Panther Trail Saddle", "1 " + P + "Panther Pelt"],
-        ["Cougar McClelland Saddle", "1 " + P + "Cougar Pelt"],
-        ["Rattlesnake Vaquero Saddle", "10 " + P + "Snake Skins"],
-        ["Stalker Accessory", "2 Loon Feathers, 1 Condor Feather, 3 Raven Feathers"],
-        ["Scavenger Accessory", "1 Vulture Feather, 1 Seagull Feather"],
-        ["Huntsman Accessory", "1 " + P + "Boar Pelt, 1 Hawk Feather, 2 Quail Feathers"],
-        ["Homestead Accessory", "1 Chicken Feather, 2 Goose Feathers"],
-        ["Native Accessory", "1 Pheasant Feather, 4 Sparrow Feathers, 3 Robin Feathers"],
-        ["Pilgrim Accessory", "1 Turkey Feather, 2 Cedar Waxwing Feathers, 3 Blue Jay Feathers"],
-        ["Pursuer Accessory", "2 Eagle Feathers, 2 Pigeon Feathers"],
-        ["Pioneer Accessory", "3 Turkey Feathers, 3 Duck Feathers, 3 Chicken Feathers"],
-        ["Judicious Accessory", "1 Pheasant Feather, 1 Owl Feather"],
-        ["Glorious Accessory", "1 Oriole Feather, 3 Woodpecker Feathers"],
-        ["Majestic Accessory", "4 Rooster Feathers, 2 Woodpecker Feathers, 2 Songbird Feathers"],
-        ["Rococo Accessory", "2 Crow Feathers, 2 Cardinal Feathers"]
-      ]) }
+      { id: "trset", ch: 2, label: "Trapper: sets", title: "Trapper sets", grouped: "prefix", sub: "Each set is a group of crafts that share a theme, listed as the Trapper lists them. Pelts must be perfect quality unless a legendary pelt is named. " + note, items: [
+        ["trl24", "The Bear Hunter Set: Legendary Bear Head Hat", "", 0, 0, ["1 legendary Bear Pelt"]],
+        ["trl14", "The Bear Hunter Set: Legendary Bear Coat", "", 0, 0, ["1 legendary Bear Pelt", "1 perfect Bison Pelt"]],
+        ["trl03", "The Bear Hunter Set: Legendary Bear Roper", "", 0, 0, ["1 legendary Bear Pelt", "1 perfect Bull Hide"]],
+        ["trg04", "The Bear Hunter Set: Boar Riding Gloves", "", 0, 0, ["1 perfect Boar Pelt", "2 perfect Rabbit Pelts"]],
+        ["trh06", "The Trophy Buck Set: Raccoon Mountain Hat", "", 0, 0, ["1 perfect Beaver Pelt", "1 perfect Raccoon Pelt", "2 Hawk Feathers"]],
+        ["trl33", "The Trophy Buck Set: Legendary Buck Vest", "", 0, 0, ["1 legendary Buck Pelt", "1 perfect Ram Hide"]],
+        ["trl06", "The Trophy Buck Set: Legendary Fox Moccasins", "", 0, 0, ["1 legendary Fox Pelt", "1 perfect Elk Pelt"]],
+        ["trl21", "The Trophy Buck Set: Legendary Buck and Fox Range Gloves", "", 0, 0, ["1 legendary Buck Pelt", "1 legendary Fox Pelt"]],
+        ["trl26", "The Dreamcatcher Set: Legendary Beaver Flop Hat", "", 0, 0, ["1 legendary Beaver Pelt", "1 legendary Boar Pelt", "1 Cardinal Feather"]],
+        ["trl31", "The Dreamcatcher Set: Legendary Bison Vest", "", 0, 0, ["1 legendary Tatanka Bison Pelt"]],
+        ["trl09", "The Dreamcatcher Set: Legendary Bison Batwing Chaps", "", 0, 0, ["1 legendary Tatanka Bison Pelt"]],
+        ["trl02", "The Dreamcatcher Set: Legendary Boar and Bison Fowlers", "", 0, 0, ["1 legendary Boar Pelt", "1 legendary Tatanka Bison Pelt"]],
+        ["trl17", "The Dreamcatcher Set: Legendary Beaver Cavalry Gloves", "", 0, 0, ["1 legendary Beaver Pelt"]],
+        ["trl27", "The Beast of Prey Set: Legendary Cougar Flop Hat", "", 0, 0, ["1 legendary Cougar Pelt", "2 Turkey Feathers"]],
+        ["trl34", "The Beast of Prey Set: Legendary Cougar and Wolf Vest", "", 0, 0, ["1 legendary Cougar Pelt", "1 legendary Wolf Pelt"]],
+        ["trl11", "The Beast of Prey Set: Legendary Wolf Batwing Chaps", "", 0, 0, ["1 legendary Wolf Pelt", "1 perfect Goat Hide"]],
+        ["trb03", "The Beast of Prey Set: Bull Fowler Boots", "", 0, 0, ["1 perfect Boar Pelt", "1 perfect Bull Hide"]],
+        ["trl19", "The Beast of Prey Set: Legendary Cougar Riding Gloves", "", 0, 0, ["1 legendary Cougar Pelt", "1 perfect Boar Pelt"]],
+        ["trl25", "The Huntsman Set: Legendary Coyote Mountain Hat", "", 0, 0, ["1 legendary Coyote Pelt", "2 Eagle Feathers"]],
+        ["trl12", "The Huntsman Set: Legendary Pronghorn Coat", "", 0, 0, ["1 legendary Pronghorn Hide", "1 perfect Moose Pelt"]],
+        ["trl07", "The Huntsman Set: Legendary Coyote Half Chaps", "", 0, 0, ["1 legendary Coyote Pelt", "2 perfect Fox Pelts"]],
+        ["trb04", "The Huntsman Set: Workman's Pride Boots", "", 0, 0, ["1 perfect Cow Hide", "1 perfect Goat Hide"]],
+        ["trl20", "The Huntsman Set: Legendary Pronghorn Range Gloves", "", 0, 0, ["1 legendary Pronghorn Hide", "1 perfect Muskrat Pelt"]],
+        ["trl30", "The Death Roll Set: Legendary Alligator Gambler's Hat", "", 0, 0, ["1 legendary Alligator Skin", "2 perfect Snake Skins"]],
+        ["trl15", "The Death Roll Set: Legendary Panther Cloak", "", 0, 0, ["1 legendary Panther Pelt"]],
+        ["trl32", "The Death Roll Set: Legendary Alligator Vest", "", 0, 0, ["1 legendary Alligator Skin"]],
+        ["trl01", "The Death Roll Set: Legendary Alligator Fowlers", "", 0, 0, ["1 legendary Alligator Skin"]],
+        ["trl22", "The Death Roll Set: Legendary Panther Range Gloves", "", 0, 0, ["1 legendary Panther Pelt", "1 perfect Gila Monster Skin"]],
+        ["trl29", "The Stalker Set: Legendary Ram Hat", "", 0, 0, ["1 legendary Ram Hide"]],
+        ["trl16", "The Stalker Set: Legendary Moose Hunting Jacket", "", 0, 0, ["1 legendary Moose Pelt", "1 perfect Wolf Pelt"]],
+        ["trl10", "The Stalker Set: Legendary Ram Batwing Chaps", "", 0, 0, ["1 legendary Ram Hide"]],
+        ["trl04", "The Stalker Set: Legendary Moose Moccasins", "", 0, 0, ["1 legendary Moose Pelt", "1 perfect Cow Hide"]],
+        ["trl18", "The Stalker Set: Legendary Ram Rifleman Gloves", "", 0, 0, ["1 legendary Ram Hide", "1 perfect Boar Pelt"]],
+        ["trl28", "The Ghost Bison Set: Legendary White Bison Hat", "", 0, 0, ["1 legendary White Bison Pelt"]],
+        ["trl13", "The Ghost Bison Set: Legendary White Bison Coat", "", 0, 0, ["1 legendary White Bison Pelt"]],
+        ["trl08", "The Ghost Bison Set: Legendary Elk Half Chaps", "", 0, 0, ["1 legendary Elk Pelt", "1 perfect Sheep Hide"]],
+        ["trl05", "The Ghost Bison Set: Legendary Elk Moccasins", "", 0, 0, ["1 legendary Elk Pelt", "1 perfect Goat Hide"]],
+        ["trl23", "The Ghost Bison Set: Legendary Elk Range Gloves", "", 0, 0, ["1 legendary Elk Pelt"]],
+        ["trh18", "The Rattler Set: Ram Sombrero", "", 0, 0, ["1 perfect Ram Hide"]],
+        ["trg18", "The Rattler Set: Outdoorsmen Vest", "", 0, 0, ["1 perfect Pronghorn Hide"]],
+        ["trb11", "The Rattler Set: Javelina Half Chaps", "", 0, 0, ["1 perfect Collared Peccary Pig Pelt", "1 perfect Snake Skin"]],
+        ["trg07", "The Rattler Set: Iguana Range Gloves", "", 0, 0, ["1 perfect Collared Peccary Pig Pelt", "2 perfect Iguana Skins"]],
+        ["trh11", "The Wrangler Set: Goat Flop Hat", "", 0, 0, ["1 perfect Goat Hide", "1 perfect Pronghorn Hide"]],
+        ["trb24", "The Wrangler Set: Trapper's Cloak", "", 0, 0, ["1 perfect Sheep Hide"]],
+        ["trg20", "The Wrangler Set: No-Man's Vest", "", 0, 0, ["1 perfect Goat Hide", "1 perfect Panther Pelt"]],
+        ["trb06", "The Wrangler Set: Two Toned Moccasins", "", 0, 0, ["1 perfect Buck Pelt"]],
+        ["trg06", "The Wrangler Set: Moose Range Gloves", "", 0, 0, ["1 perfect Moose Pelt"]],
+        ["trh12", "The Bronco Buster Set: Elk Flop Hat", "", 0, 0, ["1 perfect Elk Pelt"]],
+        ["trb27", "The Bronco Buster Set: Coyote Scout Jacket", "", 0, 0, ["1 perfect Coyote Pelt", "1 perfect Ox Hide"]],
+        ["trg12", "The Bronco Buster Set: Huntsman Vest", "", 0, 0, ["1 perfect Deer Pelt", "1 perfect Sheep Hide"]],
+        ["trb18", "The Bronco Buster Set: Boar Fringed Shotgun Chaps", "", 0, 0, ["2 perfect Boar Pelts"]],
+        ["trg08", "The Bronco Buster Set: Pigskin Rifleman Gloves", "", 0, 0, ["1 perfect Pig Hide"]],
+        ["trh17", "The Marauder Set: Muskrat Cavalry Hat", "", 0, 0, ["1 perfect Muskrat Pelt", "4 perfect Rabbit Pelts"]],
+        ["trg13", "The Marauder Set: Principal Vest", "", 0, 0, ["1 perfect Cow Hide", "1 perfect Deer Pelt"]],
+        ["trb20", "The Marauder Set: Bull Fringed Shotgun Chaps", "", 0, 0, ["1 perfect Bull Hide"]],
+        ["trg02", "The Marauder Set: Snake Skin Cavalry Gloves", "", 0, 0, ["1 perfect Boar Pelt", "1 perfect Snake Skin"]],
+        ["trh14", "The Bounty Hunter Set: Plantation Slouch Hat", "", 0, 0, ["1 perfect Bison Pelt"]],
+        ["trb26", "The Bounty Hunter Set: Beaver Hunting Jacket", "", 0, 0, ["2 perfect Beaver Pelts", "1 perfect Cow Hide"]],
+        ["trg15", "The Bounty Hunter Set: Sheepskin Vest", "", 0, 0, ["2 perfect Sheep Hides"]],
+        ["trb09", "The Bounty Hunter Set: Pronghorn Half Chaps", "", 0, 0, ["1 perfect Pronghorn Hide"]],
+        ["trg03", "The Bounty Hunter Set: Buck Riding Gloves", "", 0, 0, ["1 perfect Buck Pelt"]],
+        ["trh23", "The Desperado Set: Beaver Drifter Hat", "", 0, 0, ["2 perfect Beaver Pelts"]],
+        ["trb22", "The Desperado Set: Wolf Coat", "", 0, 0, ["1 perfect Ram Hide", "1 perfect Wolf Pelt"]],
+        ["trg10", "The Desperado Set: Billy Vest", "", 0, 0, ["2 perfect Armadillo Skins", "1 perfect Goat Hide"]],
+        ["trb02", "The Desperado Set: Boar and Bull Fowler Boots", "", 0, 0, ["1 perfect Boar Pelt", "1 perfect Ox Hide"]],
+        ["trg01", "The Desperado Set: Winter Cavalry Gloves", "", 0, 0, ["2 perfect Muskrat Pelts", "1 perfect Rabbit Pelt"]],
+        ["trh21", "The Night Wrangler Set: Coyote Gambler's Hat", "", 0, 0, ["2 perfect Coyote Pelts"]],
+        ["trb25", "The Night Wrangler Set: Cougar Cutaway Coat", "", 0, 0, ["1 perfect Black Bear Pelt", "2 perfect Cougar Pelts"]],
+        ["trg14", "The Night Wrangler Set: Wilderness Vest", "", 0, 0, ["1 perfect Panther Pelt", "1 perfect Wolf Pelt"]],
+        ["trb08", "The Night Wrangler Set: Moose Half Chaps", "", 0, 0, ["1 perfect Moose Pelt"]],
+        ["trg09", "The Night Wrangler Set: Badger Rifleman Gloves", "", 0, 0, ["1 perfect Badger Pelt"]],
+        ["trh03", "The Mountain Man Set: Grenadier Hat", "", 0, 0, ["1 perfect Beaver Pelt", "1 perfect Muskrat Pelt"]],
+        ["trb23", "The Mountain Man Set: Ram Shotgun Coat", "", 0, 0, ["2 perfect Ram Hides"]],
+        ["trg11", "The Mountain Man Set: Country Vest", "", 0, 0, ["1 perfect Beaver Pelt", "1 perfect Buck Pelt"]],
+        ["trg05", "The Mountain Man Set: Elk Riding Gloves", "", 0, 0, ["1 perfect Elk Pelt"]]
+      ] },
+      { id: "trnon", ch: 2, label: "Trapper: other pieces", title: "Other pieces", grouped: "prefix", sub: "Crafts that belong to no set. Saddles cost only the pelts. Feather accessories need only feathers, so pick them up while hunting birds.", items: [
+        ["trh08", "Hats and accessories: Badger Mountain Hat", "", 0, 0, ["1 perfect Badger Pelt"]],
+        ["trh05", "Hats and accessories: Beaver Mountain Hat", "", 0, 0, ["1 perfect Beaver Pelt"]],
+        ["trh09", "Hats and accessories: Fox Mountain Hat", "", 0, 0, ["1 perfect Fox Pelt"]],
+        ["trh07", "Hats and accessories: Skunk Mountain Hat", "", 0, 0, ["1 perfect Skunk Pelt"]],
+        ["trh04", "Hats and accessories: Bear Grenadier Hat", "", 0, 0, ["1 perfect Black Bear Pelt"]],
+        ["trh01", "Hats and accessories: Squirrel Flat Cap", "", 0, 0, ["6 perfect Squirrel Pelts"]],
+        ["trh02", "Hats and accessories: Rat Flat Cap", "", 0, 0, ["10 perfect Rat Pelts"]],
+        ["trh13", "Hats and accessories: Snake Bulldogger Cap", "", 0, 0, ["1 perfect Sheep Hide", "1 perfect Snake Skin"]],
+        ["trh15", "Hats and accessories: Iguana Big Valley Hat", "", 0, 0, ["1 perfect Cow Hide", "1 perfect Iguana Skin"]],
+        ["trh22", "Hats and accessories: Gila Monster Gambler's Hat", "", 0, 0, ["1 perfect Elk Pelt", "1 perfect Gila Monster Skin"]],
+        ["trh10", "Hats and accessories: Pronghorn Flop Hat", "", 0, 0, ["4 perfect Opossum Pelts", "1 perfect Pronghorn Hide"]],
+        ["trh16", "Hats and accessories: Deer Cavalry Hat", "", 0, 0, ["1 perfect Deer Pelt", "10 Raven Feathers"]],
+        ["trh20", "Hats and accessories: Bison Gambler's Hat", "", 0, 0, ["1 perfect Bison Pelt", "4 Oriole Feathers", "4 Robin Feathers"]],
+        ["trh19", "Hats and accessories: Rat Infantry Hardee Hat", "", 0, 0, ["1 perfect Goat Hide", "6 perfect Rat Pelts"]],
+        ["trs08", "Hats and accessories: Stalker Accessory", "", 0, 0, ["1 Condor Feather", "2 Loon Feathers", "3 Raven Feathers"]],
+        ["trs09", "Hats and accessories: Scavenger Accessory", "", 0, 0, ["1 Seagull Feather", "1 Vulture Feather"]],
+        ["trs12", "Hats and accessories: Native Accessory", "", 0, 0, ["1 Pheasant Feather", "3 Robin Feathers", "4 Sparrow Feathers"]],
+        ["trs13", "Hats and accessories: Pilgrim Accessory", "", 0, 0, ["3 Blue Jay Feathers", "2 Cedar Waxwing Feathers", "1 Turkey Feather"]],
+        ["trs10", "Hats and accessories: Huntsman Accessory", "", 0, 0, ["1 perfect Boar Pelt", "1 Hawk Feather", "2 Quail Feathers"]],
+        ["trs15", "Hats and accessories: Pioneer Accessory", "", 0, 0, ["3 Chicken Feathers", "3 Duck Feathers", "3 Turkey Feathers"]],
+        ["trs19", "Hats and accessories: Rococo Accessory", "", 0, 0, ["2 Cardinal Feathers", "2 Crow Feathers"]],
+        ["trs17", "Hats and accessories: Glorious Accessory", "", 0, 0, ["1 Oriole Feather", "4 Woodpecker Feathers"]],
+        ["trs14", "Hats and accessories: Pursuer Accessory", "", 0, 0, ["2 Eagle Feathers", "2 Pigeon Feathers"]],
+        ["trs18", "Hats and accessories: Majestic Accessory", "", 0, 0, ["4 Rooster Feathers", "2 Songbird Feathers", "2 Woodpecker Feathers"]],
+        ["trs11", "Hats and accessories: Homestead Accessory", "", 0, 0, ["1 Chicken Feather", "2 Goose Feathers"]],
+        ["trs16", "Hats and accessories: Judicious Accessory", "", 0, 0, ["1 Owl Feather", "1 Pheasant Feather"]],
+        ["trg16", "Vests: Rugged Wrangler Vest", "", 0, 0, ["1 perfect Pig Hide"]],
+        ["trg17", "Vests: Hinterland Vest", "", 0, 0, ["1 perfect Ram Hide"]],
+        ["trg19", "Vests: Rustic Vest", "", 0, 0, ["1 perfect Cougar Pelt"]],
+        ["trb15", "Chaps: Bear Batwing Chaps", "", 0, 0, ["1 perfect Bear Pelt"]],
+        ["trb17", "Chaps: Ox Fringed Shotgun Chaps", "", 0, 0, ["1 perfect Ox Hide"]],
+        ["trb21", "Chaps: Elk Fringed Shotgun Chaps", "", 0, 0, ["1 perfect Elk Pelt"]],
+        ["trb14", "Chaps: Moose Batwing Chaps", "", 0, 0, ["1 perfect Moose Pelt"]],
+        ["trb13", "Chaps: Batwing Chaps", "", 0, 0, ["1 perfect Deer Pelt"]],
+        ["trb19", "Chaps: Bear Fringed Shotgun Chaps", "", 0, 0, ["1 perfect Black Bear Pelt"]],
+        ["trb16", "Chaps: Sheep Batwing Chaps", "", 0, 0, ["2 perfect Sheep Hides"]],
+        ["trb12", "Chaps: Muskrat Half Chaps", "", 0, 0, ["2 perfect Muskrat Pelts"]],
+        ["trb10", "Chaps: Deer Pelt Half Chaps", "", 0, 0, ["1 perfect Deer Pelt"]],
+        ["trb07", "Boots: Javelina Moccasins", "", 0, 0, ["2 perfect Collared Peccary Pig Pelts"]],
+        ["trb01", "Boots: Skunk Trapper Boots", "", 0, 0, ["2 perfect Skunk Pelts"]],
+        ["trb05", "Boots: Moccasins", "", 0, 0, ["1 perfect Buck Pelt"]],
+        ["trs07", "Saddles: Rattlesnake Vaquero Saddle", "", 0, 0, ["10 perfect Snake Skins"]],
+        ["trs06", "Saddles: Cougar McClelland Saddle", "", 0, 0, ["1 perfect Cougar Pelt"]],
+        ["trs03", "Saddles: Boar Mother Hubbard Saddle", "", 0, 0, ["1 perfect Boar Pelt"]],
+        ["trs01", "Saddles: Alligator Ranch Cutter Saddle", "", 0, 0, ["1 perfect Alligator Skin"]],
+        ["trs04", "Saddles: Bear Dakota Saddle", "", 0, 0, ["1 perfect Bear Pelt"]],
+        ["trs02", "Saddles: Beaver Roping Saddle", "", 0, 0, ["1 perfect Beaver Pelt"]],
+        ["trs05", "Saddles: Panther Trail Saddle", "", 0, 0, ["1 perfect Panther Pelt"]]
+      ] }
+    );
+    COLLECT.push(
+      { id: "pear", ch: 2, label: "Crafting: Pearson", title: "Pearson's crafts", grouped: "prefix", sub: "Pearson makes these once the camp has the Leather Working Tools upgrade, which costs $180. Pelts must be perfect quality.", items: [
+        ["prs01", "Satchel upgrades: Valuables Satchel", "", 0, 0, ["1 perfect Beaver Skin", "1 perfect Rabbit Skin", "1 perfect Deer Skin"]],
+        ["prs02", "Satchel upgrades: Materials Satchel", "", 0, 0, ["1 perfect Boar Hide", "1 perfect Iguana Skin", "1 perfect Deer Skin"]],
+        ["prs03", "Satchel upgrades: Provisions Satchel", "", 0, 0, ["1 perfect Bison Hide", "1 perfect Raccoon Skin", "1 perfect Deer Skin"]],
+        ["prs04", "Satchel upgrades: Kit Satchel", "", 0, 0, ["1 perfect Elk Skin", "1 perfect Panther Skin", "1 perfect Deer Skin"]],
+        ["prs05", "Satchel upgrades: Ingredients Satchel", "", 0, 0, ["1 perfect Badger Skin", "1 perfect Squirrel Carcass", "1 perfect Deer Skin"]],
+        ["prs06", "Satchel upgrades: Tonics Satchel", "", 0, 0, ["1 perfect Buck Hide", "1 perfect Elk Skin", "1 perfect Deer Skin"]],
+        ["prs07", "Satchel upgrades: Legend of the East Satchel", "", 0, 0, ["1 perfect Wolf Skin", "1 perfect Cougar Skin", "1 perfect Deer Skin"]],
+        ["prs08", "Camp decorations: Alligator Skull", "", 0, 0, ["1 perfect Alligator Skin"]],
+        ["prs09", "Camp decorations: Big Horn Ram Skull", "", 0, 0, ["1 perfect Ram Carcass"]],
+        ["prs10", "Camp decorations: Cougar Pelt Covered Chest", "", 0, 0, ["2 perfect Cougar Pelts"]],
+        ["prs11", "Camp decorations: Boar Skin Table Cover", "", 0, 0, ["1 perfect Boar Pelt"]],
+        ["prs12", "Camp decorations: Ox Hide Rug", "", 0, 0, ["2 perfect Ox Hides"]],
+        ["prs13", "Camp decorations: Boar Skin Rug", "", 0, 0, ["4 perfect Boar Pelts"]],
+        ["prs14", "Camp decorations: Pronghorn Leather Table Tops", "", 0, 0, ["2 perfect Pronghorn Hides"]],
+        ["prs15", "Camp decorations: Pronghorn Skull", "", 0, 0, ["1 perfect Pronghorn Carcass"]],
+        ["prs16", "Camp decorations: Moose Antlers", "", 0, 0, ["1 Moose Antler"]],
+        ["prs17", "Camp decorations: Wolf Skull", "", 0, 0, ["1 perfect Wolf Carcass"]],
+        ["prs18", "Camp decorations: Snake Skin Banjo Head", "", 0, 0, ["2 perfect Snake Skins"]],
+        ["prs19", "Camp decorations: Campfire Seat Cover", "", 0, 0, ["1 perfect Beaver Pelt", "1 perfect Muskrat Pelt", "1 perfect Fox Pelt"]],
+        ["prs20", "Camp decorations: Campfire Log Seat Cover", "", 0, 0, ["2 perfect Wolf Pelts"]],
+        ["prs21", "Camp decorations: Lean-to Cow Hide Ground Cover", "", 0, 0, ["1 perfect Cow Hide"]],
+        ["prs22", "Camp decorations: Scout Fire Ground Cover", "", 0, 0, ["2 perfect Goat Hides"]],
+        ["prs23", "Camp decorations: Elk Antlers", "", 0, 0, ["1 Elk Antler"]],
+        ["prs24", "Camp decorations: Hanging Bones", "", 0, 0, ["1 Buck Antlers"]]
+      ] }
     );
   })();
 
@@ -824,6 +842,9 @@
       list("wpn", "Weapons", "Every weapon in compendium order. Tick each one you own.", "Cattleman Revolver|Granger's Revolver|Flaco's Revolver|John's Cattleman Revolver|Double-Action Revolver|Algernon's Revolver|Micah's Revolver|Schofield Revolver|Calloway's Revolver|Otis Miller's Revolver|Volcanic Pistol|Semi-Automatic Pistol|Mauser Pistol|Midnight's Pistol|Carbine Repeater|Lancaster Repeater|Litchfield Repeater|Varmint Rifle|Springfield Rifle|Bolt Action Rifle|Rolling Block Rifle|Rare Rolling Block Rifle|Carcano Rifle|Sawed-Off Shotgun|Double-Barreled Shotgun|Rare Shotgun|Pump-Action Shotgun|Semi-Auto Shotgun|Repeating Shotgun|Bow|Unarmed|Fire Bottle|Volatile Fire Bottle|Dynamite|Volatile Dynamite|Throwing Knife|Improved Throwing Knife|Poison Throwing Knife|Tomahawk|Improved Tomahawk|Homing Tomahawk|Ancient Tomahawk|Cleaver|Machete|Broken Pirate Sword|Hunting Knife|John's Knife|Antler Knife|Civil War Knife|Jawbone Knife|Wide-Blade Knife|Ornate Dagger|Hatchet|Hewing Hatchet|Stone Hatchet|Viking Hatchet|Hunter Hatchet|Rusted Hunter Hatchet|Double Bit Hatchet|Rusted Double Bit Hatchet", "dxw")
     );
     by.eq = COLLECT[COLLECT.length - 4]; by.gang = COLLECT[COLLECT.length - 3]; by.hor = COLLECT[COLLECT.length - 2]; by.wpn = COLLECT[COLLECT.length - 1];
+    // Legendary animals live in their own list, wherever they came from.
+    by.leg.items = by.leg.items.concat(by.ani.items.filter(function (it) { return /^Legendary /.test(it[1]); }));
+    by.ani.items = by.ani.items.filter(function (it) { return !/^Legendary /.test(it[1]); });
     by.ani.items.sort(dexSort(DEX.animals));
     by.ani.title = "Animals";
     by.ani.sub = "Study and skin each one, using the right weapon for a perfect pelt. Domestic animals such as pigs, roosters and dogs spawn at random, so keep revisiting farms. West Elizabeth is open around Strawberry. Lemoyne looks to open at the start of Chapter 3, so check whether you can ride in. Blackwater is off-limits until the epilogue." + NOTE;
@@ -980,7 +1001,7 @@
     var k = (sec.key + " " + sec.title).toLowerCase();
     if (/^main/.test(sec.key)) return "flag";
     if (/^(todo|left)/.test(sec.key)) return "bookmark";
-    if (/^tr(leg|bcc|gv|hat|sad|mat)$/.test(sec.key)) return "paw";
+    if (/^(tr(set|non)|pear)$/.test(sec.key)) return "paw";
     if (/plant|herb|flower|mushroom|berr/.test(k)) return "leaf";
     if (/animal|wildlife|fish|bird|mammal|reptile|amphib|legend|exotic|trapper|pelt/.test(k)) return "paw";
     return "star";
@@ -996,6 +1017,12 @@
     h += "<ul>";
     var lastGroup = null;
     sec.items.forEach(function (it) {
+      if (sec.grouped === "prefix") {
+        var q = cardSplit(it[1]);
+        if (q[0] !== lastGroup) { lastGroup = q[0]; h += '<li class="ghead" role="presentation"><span>' + esc(q[0]) + '</span><span class="gc"></span></li>'; }
+        h += itemHtml([it[0], q[1], it[2], it[3], it[4], it[5]], false, q[0].toLowerCase());
+        return;
+      }
       if (sec.grouped) {
         var p = cardSplit(it[1]), g = cardPos(it) < 99999 ? p[0] : "Other";
         if (g !== lastGroup) { lastGroup = g; h += '<li class="ghead" role="presentation"><span>' + esc(g) + '</span><span class="gc"></span></li>'; }
@@ -1034,7 +1061,7 @@
       out.push({ key: s.id, title: s.title, sub: s.sub, items: s.items, grouped: s.grouped, from: "Chapter " + s.ch });
     });
     // Category chips: only categories present in this chapter are offered
-    var CATS = [["missions", "Missions"], ["animals", "Animals"], ["plants", "Plants"], ["gear", "Gear"], ["relics", "Relics"], ["cards", "Cards"], ["trapper", "Trapper"], ["other", "Other"]];
+    var CATS = [["missions", "Missions"], ["animals", "Animals"], ["plants", "Plants"], ["gear", "Gear"], ["relics", "Relics"], ["cards", "Cards"], ["trapper", "Crafting"], ["other", "Other"]];
     function catOf(key) {
       if (/^(main|todo|left)/.test(key)) return "missions";
       if (/^(leg|ani|fish|hor)$/.test(key)) return "animals";
@@ -1042,7 +1069,7 @@
       if (/^(eq|wpn)$/.test(key)) return "gear";
       if (/^(dc|bone|rock)$/.test(key)) return "relics";
       if (key === "cards") return "cards";
-      if (/^tr/.test(key)) return "trapper";
+      if (/^(tr|pear)/.test(key)) return "trapper";
       return "other";
     }
     var present = {};
@@ -1122,7 +1149,7 @@
   }
 
   // Header greeting: a random main character from the story says hello. Arthur and the gang greet you until the Epilogue opens.
-  // After that Arthur is gone, so only the survivors speak. Every line is original. {n} becomes the rider's name.
+  // After that only the people still around speak. Every line is original. {n} becomes the rider's name.
   // Each speaker has anytime lines (a) and one line per time of day (t: morning, afternoon, evening, night).
   var NPC = {
     "Arthur Morgan": { a: ["Well, if it ain't {n}.", "Howdy, {n}. Try not to shoot anything important.", "{n}! Got any tobacco? No? Pity.", "Seen any bears, {n}? Me neither. Yet.", "Ain't nothin' we can't loot, {n}.", "Keep at it, {n}. Hosea'd approve."], t: ["Mornin', {n}. Coffee's already gone cold.", "Afternoon, {n}. Lunch won't hunt itself.", "Evenin', {n}. Pull up a stump.", "Can't sleep, {n}? Same here."] },
@@ -1136,9 +1163,11 @@
     "Miss Grimshaw": { a: ["{n}! Stop dawdling and help.", "Wipe your boots, {n}.", "Chores, {n}. Chores don't do themselves.", "Don't make me ask twice, {n}.", "Idle hands, {n}. Idle hands."], t: ["Up, {n}! Day's wastin'.", "Afternoon, {n}. Anything left undone?", "Evenin', {n}. Dishes. Now.", "Bed, {n}. This minute."] },
     "Lenny Summers": { a: ["Hey, {n}! Good to see you.", "{n}, let's go see the world.", "Just keepin' an eye out, {n}.", "Ain't life grand, {n}?", "Stay sharp, {n}. And stay kind."], t: ["Mornin', {n}. Sun's up. So am I.", "Afternoon, {n}. Fine weather.", "Evenin', {n}. Can't beat a campfire.", "Late, {n}. But the stars are worth it."] },
     "Abigail Roberts": { a: ["{n}, did you eat?", "Careful, {n}. Jack's watchin'.", "Don't you get him in trouble, {n}.", "Good to see you, {n}. Truly.", "Hush, {n}. The baby's sleepin'."], t: ["Mornin', {n}. Breakfast's on.", "Afternoon, {n}. Washin's done.", "Evenin', {n}. Supper's ready.", "Still up, {n}? Get some rest."] },
+    "Pearson": { a: ["Stew's on, {n}. Don't ask what's in it.", "Careful, {n}. That knife's sharp.", "I once sailed the seas, {n}. Long story.", "Got any pelts, {n}? Asking for the camp.", "Don't tell Miss Grimshaw I salted it, {n}."], t: ["Mornin', {n}. Coffee's brewin'.", "Afternoon, {n}. Stew needs stirrin'.", "Evenin', {n}. Supper's ready. Mostly.", "Hungry, {n}? At this hour?"] },
+    "Jack Marston": { a: ["Hey, {n}! Wanna see my drawing?", "{n}, I'm readin' a book!", "Pa says hi, {n}.", "Look, {n}! I found a frog.", "Ma says wash up, {n}."], t: ["Mornin', {n}! Is it breakfast yet?", "Afternoon, {n}. Can we go fishin'?", "Evenin', {n}. Tell me a story?", "Not sleepy, {n}. Honest."] },
     "John Marston": { a: ["Well, look who it is. {n}.", "Howdy, {n}. Mind the chickens.", "Quiet life suits you, {n}. Mostly.", "Fixed another fence today, {n}. Ain't glamorous.", "Mind the dog, {n}. He bites. Sometimes.", "Nobody's shootin' at us, {n}. Odd feelin'."], t: ["Mornin', {n}. Cattle need feedin'.", "Afternoon, {n}. Fence ain't gonna mend itself.", "Evenin', {n}. Porch is open.", "Still up, {n}? Old habits."] }
   };
-  var GONE = { "Arthur Morgan": 1, "Dutch van der Linde": 1, "Hosea Matthews": 1, "Micah Bell": 1, "Lenny Summers": 1, "Miss Grimshaw": 1 };
+  var GONE = { "Arthur Morgan": 1, "Dutch van der Linde": 1, "Hosea Matthews": 1, "Micah Bell": 1, "Lenny Summers": 1, "Miss Grimshaw": 1, "Pearson": 1 };
   var greetPick = { key: "", who: "", text: "" };
   function greetLine(name, epilogue, h) {
     var slot = h >= 22 || h < 5 ? 3 : h < 12 ? 0 : h < 18 ? 1 : 2;
@@ -1151,6 +1180,7 @@
     }
     return { who: greetPick.who, text: greetPick.text.replace(/\{n\}/g, name) };
   }
+  var PIC = {"Arthur Morgan": "arthur-morgan", "Dutch van der Linde": "dutch-van-der-linde", "Hosea Matthews": "hosea-matthews", "Micah Bell": "micah-bell", "Charles Smith": "charles-smith", "Sadie Adler": "sadie-adler", "Javier Escuella": "javier-escuella", "Uncle": "uncle", "Miss Grimshaw": "miss-grimshaw", "Lenny Summers": "lenny-summers", "Abigail Roberts": "abigail-marston", "John Marston": "john-marston", "Pearson": "pearson", "Jack Marston": "jack-marston"};
   window.ledgerGreet = function () {
     var g = $("greet"), w = $("who");
     if (!g || !w) return;
@@ -1158,6 +1188,13 @@
     var r = greetLine(rider, isUnlocked(7), new Date().getHours());
     g.textContent = r.who + " says";
     w.textContent = r.text;
+    // The avatar shows whoever is speaking.
+    var av = $("avatar"), img = av && av.querySelector("img");
+    if (img && PIC[r.who]) {
+      img.src = "/characters/" + PIC[r.who] + ".webp";
+      av.classList.remove("is-logo");
+      av.classList.add("is-char");
+    }
   };
 
   function update() {

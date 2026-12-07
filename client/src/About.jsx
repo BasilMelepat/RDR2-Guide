@@ -24,9 +24,11 @@ export default function About({ user, guest, note, onSignIn, onSignOut, onBack }
         <p>Frontier Ledger is an unofficial, fan-made checklist. It is not an official guide for Red Dead Redemption 2 and it may contain mistakes or missing items. Please double-check against the in-game compendium. Red Dead Redemption 2 belongs to Rockstar Games, who are not affiliated with this app.</p>
       </aside>
 
+      <p className="imgcredit">Character portraits from <a href="https://www.gtabase.com/red-dead-redemption-2/characters/" target="_blank" rel="noopener noreferrer">GTABase</a>.</p>
+
       <div className="gate-actions">
         {user
-          ? <button type="button" className="primary" onClick={onSignOut}>Sign out</button>
+          ? <button type="button" onClick={onSignOut}>Sign out</button>
           : <button type="button" className="primary" onClick={onSignIn}>Sign in / Sign up</button>}
         <button type="button" onClick={onBack}>Back to the ledger</button>
       </div>
