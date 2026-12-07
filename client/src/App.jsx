@@ -11,7 +11,7 @@ import { readLocal, writeLocal, isDirty, setDirty } from "./storage.js";
 const GUEST = "frontier-ledger-guest";
 const getGuest = () => { try { return localStorage.getItem(GUEST) === "1"; } catch { return false; } };
 const setGuestFlag = (v) => { try { v ? localStorage.setItem(GUEST, "1") : localStorage.removeItem(GUEST); } catch { /* ignore */ } };
-const viewFromHash = () => (location.hash === "#about" ? "about" : location.hash === "#account" ? "account" : "ledger");
+const viewFromHash = () => (location.hash === "#about" ? "about" : location.hash === "#account" ? "account" : location.hash === "#compendium" ? "compendium" : "ledger");
 
 export default function App() {
   const [phase, setPhase] = useState("boot"); // boot | ready
@@ -22,6 +22,9 @@ export default function App() {
   const [guest, setGuest] = useState(getGuest());
   const [view, setView] = useState(viewFromHash());
   const userRef = useRef(null);
+  const modeRef = useRef("story");
+  if (view === "compendium") modeRef.current = "compendium"; else if (view === "ledger") modeRef.current = "story";
+  const ledgerMode = modeRef.current;
   const timer = useRef(null);
   const toastTimer = useRef(null);
 
@@ -131,7 +134,7 @@ export default function App() {
   return (
     <>
       {/* The tracker stays mounted so its state survives; it is only hidden. */}
-      <div hidden={view !== "ledger"} className="view"><Ledger name={user ? (user.name || user.email.split("@")[0]) : ""} /></div>
+      <div hidden={view !== "ledger" && view !== "compendium"} className="view"><Ledger mode={ledgerMode} name={user ? (user.name || user.email.split("@")[0]) : ""} /></div>
       {view === "account" && (
         <div className="view">
           <Account user={user} note={note} offline={offline} onDone={authed} onSignOut={signOut} onRename={rename} />

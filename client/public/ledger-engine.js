@@ -862,8 +862,60 @@
       CARD_SETS.forEach(function (s, si) { s[1].forEach(function (n, ci) { if (!have[si * 100 + ci]) by.cards.items.push(["dxc" + si + "x" + ci, s[0] + ": " + n, "", 0]); }); });
       by.cards.items.sort(function (a, b) { return cardPos(a) - cardPos(b); });
     })();
+    // Tasks the 100 percent total needs besides story, collectibles and the compendium.
+    COLLECT.push(
+      { id: "side", ch: 2, title: "Side activities", sub: "Counts the 100 percent total needs. Tick one box each time you finish one.", items: [
+        ["sd1", "Stranger missions", "Complete 10 of them.", 0, 10],
+        ["sd2", "Bounties", "Complete 5 bounties from the wanted posters.", 0, 5],
+        ["sd3", "Chance encounters", "Complete 25 of them.", 0, 25],
+        ["sd4", "Gang ambush", "Survive 1 gang ambush (Bushwhacked).", 0],
+        ["sd5", "Gang hideouts", "Clear 6 hideouts.", 0, 6],
+        ["sd6", "Point of interest", "Find 1.", 0],
+        ["sd7", "Treasure hunter chain", "Finish 1 chain from start to finish.", 0],
+        ["sd8", "Hunting requests from train stations", "Complete all of them.", 0]
+      ]},
+      { id: "pt", ch: 2, title: "Player tasks", sub: "Core maximums, horse bonding and the 90 challenges (9 categories of 10 levels each).", items: [
+        ["pt1", "Health core at maximum", "", 0],
+        ["pt2", "Stamina core at maximum", "", 0],
+        ["pt3", "Dead Eye core at maximum", "", 0],
+        ["pt4", "Maximum bonding with a horse you own", "", 0],
+        ["ch1", "Challenge: Bandit", "Tick each level as you finish it.", 0, 10],
+        ["ch2", "Challenge: Explorer", "Tick each level as you finish it.", 0, 10],
+        ["ch3", "Challenge: Gambler", "Tick each level as you finish it.", 0, 10],
+        ["ch4", "Challenge: Herbalist", "Tick each level as you finish it.", 0, 10],
+        ["ch5", "Challenge: Horseman", "Tick each level as you finish it.", 0, 10],
+        ["ch6", "Challenge: Master Hunter", "Tick each level as you finish it.", 0, 10],
+        ["ch7", "Challenge: Sharpshooter", "Tick each level as you finish it.", 0, 10],
+        ["ch8", "Challenge: Survivalist", "Tick each level as you finish it.", 0, 10],
+        ["ch9", "Challenge: Weapons Expert", "Tick each level as you finish it.", 0, 10]
+      ]},
+      { id: "misc", ch: 2, title: "Miscellaneous tasks", sub: "One-time activities the 100 percent total counts.", items: [
+        ["ms1", "Discover shacks", "Find 5 of them.", 0, 5],
+        ["ms2", "Kill legendary animals", "Kill 5 of the legendary animals listed in this app.", 0, 5],
+        ["ms3", "Play poker", "Table game.", 0],
+        ["ms4", "Play blackjack", "Table game.", 0],
+        ["ms5", "Play dominoes", "Table game.", 0],
+        ["ms6", "Play five finger fillet", "Table game.", 0],
+        ["ms7", "Interact with ranters, ravers and campaigners", "Do it 5 times.", 0, 5],
+        ["ms8", "Take a bath", "", 0],
+        ["ms9", "Watch a show", "", 0],
+        ["ms10", "Visit a theater", "", 0],
+        ["ms11", "Craft a cooking recipe", "", 0],
+        ["ms12", "Craft a tonic", "", 0],
+        ["ms13", "Craft a type of ammunition", "", 0],
+        ["ms14", "Craft a hunting item", "", 0],
+        ["ms15", "Craft a horse care item", "", 0],
+        ["ms16", "Craft a weapon", "", 0],
+        ["ms17", "Rob a coach", "", 0],
+        ["ms18", "Rob a home", "", 0],
+        ["ms19", "Rob a shop", "", 0],
+        ["ms20", "Rob a train", "", 0]
+      ]}
+    );
+    var NEED = { ani: "50 of 178", fish: "10 of 30", eq: "10 of 74", gang: "all 6", hor: "10 of 19", plant: "20 of 43", wpn: "48 of 59" };
+    COLLECT.forEach(function (s) { if (NEED[s.id]) s.sub = (s.sub ? s.sub + " " : "") + "For 100 percent you need " + NEED[s.id] + "."; });
     // Sections follow the order of the compendium page.
-    var ORDER = ["ani", "leg", "eq", "fish", "gang", "plant", "hor", "wpn", "cards"];
+    var ORDER = ["side", "pt", "misc", "ani", "leg", "eq", "fish", "gang", "plant", "hor", "wpn", "cards"];
     COLLECT = COLLECT.map(function (s, i) { return [ORDER.indexOf(s.id) < 0 ? 100 + i : ORDER.indexOf(s.id), s]; })
       .sort(function (a, b) { return a[0] - b[0]; }).map(function (p) { return p[1]; });
     by.cards.sub = "Spots come from guides that name landmarks, so use the in-game map to confirm. Cards in Blackwater stay out of reach until the epilogue. Saint Denis cards may stay locked until later chapters. Cards with no note come from the full list.";
@@ -916,6 +968,7 @@
   var checked = {};
   var hideDone = false;
   var cat = "all";
+  var mode = document.body.dataset.mode === "compendium" ? "compendium" : "story";
   var query = "";
   var cur = 1;
   var openState = {};
@@ -929,6 +982,7 @@
   function passable(k) { return missionsDone(k) || !!checked["ov" + (k + 1)]; }
   function isUnlocked(n) { for (var k = 1; k < n; k++) { if (!passable(k)) return false; } return true; }
   function blocker(n) { for (var k = 1; k < n; k++) { if (!passable(k)) return k; } return 0; }
+  function maxOpen() { var m = 1; for (var n = 2; n <= 7; n++) { if (isUnlocked(n)) m = n; } return m; }
   function chTitle(n) { return n === 7 ? "the Epilogue" : "Chapter " + n; }
   function firstOpen() {
     for (var n = 1; n <= 7; n++) { if (isUnlocked(n) && !missionsDone(n)) return n; }
@@ -1036,16 +1090,21 @@
 
   function renderSecs() {
     var host = $("secs");
+    var mh = $("mainh");
+    if (mh) mh.textContent = mode === "compendium" ? "Completion" : "Checklist";
+    var out = [];
+    if (mode === "compendium") {
+      var top = maxOpen();
+      COLLECT.filter(function (s) { return s.ch <= top; }).forEach(function (s) {
+        out.push({ key: s.id, title: s.title, sub: s.sub, items: s.items, grouped: s.grouped });
+      });
+    } else {
     if (!isUnlocked(cur)) { host.innerHTML = ""; return; }
     var c = CH[cur - 1];
-    var out = [];
     out.push({ key: "main" + cur, title: "Main missions", mission: true, open: true, items: c.missions,
       sub: cur === 7 ? "Both parts of the epilogue, in the order a guide lists them." : "In the order a guide lists them. Optional missions are not needed to unlock the next chapter." });
     if (c.todo.length) out.push({ key: "todo" + cur, title: "Before leaving " + (cur === 7 ? "the epilogue" : "this chapter"), open: true, items: c.todo,
       sub: "Camp tasks and one-time items that can be lost when the camp moves." });
-    COLLECT.filter(function (s) { return s.ch === cur; }).forEach(function (s) {
-      out.push({ key: s.id, title: s.title, sub: s.sub, items: s.items, grouped: s.grouped });
-    });
     var left = [];
     for (var k = 1; k < cur; k++) {
       CH[k - 1].missions.filter(function (m) { return m[3] && !checked[m[0]]; }).forEach(function (m) {
@@ -1057,11 +1116,9 @@
     }
     if (left.length) out.push({ key: "left", title: "Left behind in earlier chapters", open: false, items: left,
       sub: "Optional missions and camp tasks you have not ticked. Many can no longer be done after the camp moves. Tick any you finished." });
-    COLLECT.filter(function (s) { return s.ch < cur; }).forEach(function (s) {
-      out.push({ key: s.id, title: s.title, sub: s.sub, items: s.items, grouped: s.grouped, from: "Chapter " + s.ch });
-    });
+    }
     // Category chips: only categories present in this chapter are offered
-    var CATS = [["missions", "Missions"], ["animals", "Animals"], ["plants", "Plants"], ["gear", "Gear"], ["relics", "Relics"], ["cards", "Cards"], ["trapper", "Crafting"], ["other", "Other"]];
+    var CATS = [["missions", "Missions"], ["animals", "Animals"], ["plants", "Plants"], ["gear", "Gear"], ["relics", "Relics"], ["cards", "Cards"], ["trapper", "Crafting"], ["tasks", "Tasks"], ["other", "Other"]];
     function catOf(key) {
       if (/^(main|todo|left)/.test(key)) return "missions";
       if (/^(leg|ani|fish|hor)$/.test(key)) return "animals";
@@ -1069,6 +1126,7 @@
       if (/^(eq|wpn)$/.test(key)) return "gear";
       if (/^(dc|bone|rock)$/.test(key)) return "relics";
       if (key === "cards") return "cards";
+      if (/^(side|pt|misc)$/.test(key)) return "tasks";
       if (/^(tr|pear)/.test(key)) return "trapper";
       return "other";
     }
@@ -1084,7 +1142,7 @@
       }).join("");
     }
     if (cat !== "all") out = out.filter(function (s) { return catOf(s.key) === cat; });
-    host.innerHTML = out.map(secHtml).join("");
+    host.innerHTML = out.length ? out.map(secHtml).join("") : '<p class="empty"><b>Completion opens in Chapter 2.</b>Finish Chapter 1 or unlock Chapter 2 to start tracking tasks, collectibles, the compendium and crafting.</p>';
   }
 
   var LOCK = ico("lock", "lock");
@@ -1096,7 +1154,7 @@
     CH.forEach(function (c) {
       var un = isUnlocked(c.n), req = required(c.n), d = countDone(req);
       var st = !un ? LOCK + '<span class="sr">Locked</span>' : (d === req.length ? "Done" : d + " / " + req.length);
-      h += '<button type="button" class="tab' + (un ? "" : " locked") + '" role="tab" aria-selected="' + (c.n === cur) + '" data-act="tab" data-n="' + c.n + '">' +
+      h += '<button type="button" class="tab' + (un ? "" : " locked") + '" role="tab" aria-selected="' + (c.n === cur) + '" data-act="tab" data-n="' + c.n + '"">' +
         "<b>" + c.label + "</b><small>" + esc(c.short) + "</small><small>" + st + "</small></button>";
     });
     strip.innerHTML = h;
@@ -1104,6 +1162,7 @@
   }
 
   var tally = { done: 0, total: 0 };
+  var barPct = 0;
   function pillHtml() {
     return '<div class="count total" title="Ticked in this chapter view"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg><b>' + tally.done + "</b><span>/</span><span>" + tally.total + "</span></div>";
   }
@@ -1114,34 +1173,34 @@
     if (!isUnlocked(cur)) {
       var b = blocker(cur);
       var rem = required(b).length - countDone(required(b));
-      h = '<div class="card ch-' + cur + '">' + pillHtml() + '<p class="eyebrow">' + (c.n === 7 ? "Epilogue" : "Chapter " + c.n) + " &middot; " + LOCK + '<span class="sr">locked</span></p><h2>' + esc(c.name) + "</h2>" +
+      h = '<div class="card ch-' + cur + '"><p class="eyebrow">' + (c.n === 7 ? "Epilogue" : "Chapter " + c.n) + " &middot; " + LOCK + '<span class="sr">locked</span></p><h2>' + esc(c.name) + "</h2>" +
         '<p class="lockline">Tick the ' + rem + " required main mission" + (rem === 1 ? "" : "s") + " left in " + chTitle(b) + " to open " + chTitle(b + 1) + ".</p>" +
         '<div class="actions"><button type="button" class="primary" data-act="go" data-n="' + b + '">Go to ' + chTitle(b) + '</button>' +
-        '<button type="button" class="linkish" data-act="override" data-n="' + (b + 1) + '">Unlock ' + chTitle(b + 1) + " anyway</button></div></div>";
+        '<button type="button" data-act="unlockto" data-n="' + cur + '">Unlock ' + chTitle(cur) + "</button>" + pillHtml() + "</div></div>";
     } else {
       var req = required(cur), d = countDone(req), pct = req.length ? Math.round(d / req.length * 100) : 0;
-      h = '<div class="card ch-' + cur + '">' + pillHtml() + '<p class="eyebrow">' + (c.n === 7 ? "Epilogue" : "Chapter " + c.n) + " &middot; " + esc(c.camp) + "</p><h2>" + esc(c.name) + "</h2>" +
+      h = '<div class="card ch-' + cur + '"><p class="eyebrow">' + (c.n === 7 ? "Epilogue" : "Chapter " + c.n) + " &middot; " + esc(c.camp) + "</p><h2>" + esc(c.name) + "</h2>" +
         '<p class="blurb">' + esc(c.blurb) + "</p>" +
         '<div class="overall"><div class="bar" role="progressbar" aria-label="Required main missions" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '"><i style="width:' + pct + '%"></i></div>' +
         '<div class="count"><b>' + d + "</b> / " + req.length + " required missions</div></div>";
       if (cur < 7) {
         if (missionsDone(cur)) {
           h += '<p class="lockline">' + chTitle(cur + 1).replace(/^./, function (m) { return m.toUpperCase(); }) + " is unlocked.</p>" +
-            '<div class="actions"><button type="button" class="primary" data-act="go" data-n="' + (cur + 1) + '">Open ' + chTitle(cur + 1) + "</button></div>";
+            '<div class="actions"><button type="button" class="primary" data-act="go" data-n="' + (cur + 1) + '">Open ' + chTitle(cur + 1) + "</button>" + pillHtml() + "</div>";
         } else if (checked["ov" + (cur + 1)]) {
           h += '<p class="lockline">' + chTitle(cur + 1).replace(/^./, function (m) { return m.toUpperCase(); }) + " was unlocked early.</p>" +
             '<div class="actions"><button type="button" class="primary" data-act="markdone" data-n="' + cur + '">Mark required missions done</button>' +
             '<button type="button" data-act="go" data-n="' + (cur + 1) + '">Open ' + chTitle(cur + 1) + '</button>' +
-            '<button type="button" class="linkish" data-act="unoverride" data-n="' + (cur + 1) + '">Lock it again</button></div>';
+            '<button type="button" class="linkish" data-act="unoverride" data-n="' + (cur + 1) + '">Lock it again</button>' + pillHtml() + "</div>";
         } else {
           h += '<p class="lockline">Finish the ' + (req.length - d) + " required mission" + (req.length - d === 1 ? "" : "s") + " to unlock " + chTitle(cur + 1) + ".</p>" +
             '<div class="actions"><button type="button" class="primary" data-act="markdone" data-n="' + cur + '">Mark required missions done</button>' +
-            '<button type="button" class="linkish" data-act="override" data-n="' + (cur + 1) + '">Unlock ' + chTitle(cur + 1) + " anyway</button></div>";
+            pillHtml() + "</div>";
         }
       } else if (!missionsDone(cur)) {
-        h += '<div class="actions"><button type="button" class="primary" data-act="markdone" data-n="' + cur + '">Mark required missions done</button></div>';
+        h += '<div class="actions"><button type="button" class="primary" data-act="markdone" data-n="' + cur + '">Mark required missions done</button>' + pillHtml() + "</div>";
       } else {
-        h += '<p class="lockline">Every story mission is done. Finish the collectibles below for 100 percent.</p>';
+        h += '<p class="lockline">Every story mission is done. Finish the collectibles below for 100 percent.</p><div class="actions">' + pillHtml() + "</div>";
       }
       h += "</div>";
     }
@@ -1181,12 +1240,22 @@
     return { who: greetPick.who, text: greetPick.text.replace(/\{n\}/g, name) };
   }
   var PIC = {"Arthur Morgan": "arthur-morgan", "Dutch van der Linde": "dutch-van-der-linde", "Hosea Matthews": "hosea-matthews", "Micah Bell": "micah-bell", "Charles Smith": "charles-smith", "Sadie Adler": "sadie-adler", "Javier Escuella": "javier-escuella", "Uncle": "uncle", "Miss Grimshaw": "miss-grimshaw", "Lenny Summers": "lenny-summers", "Abigail Roberts": "abigail-marston", "John Marston": "john-marston", "Pearson": "pearson", "Jack Marston": "jack-marston"};
+  window.ledgerMode = function (m) {
+    m = m === "compendium" ? "compendium" : "story";
+    if (m === mode) return;
+    mode = m;
+    document.body.dataset.mode = m;
+    cat = "all"; query = "";
+    var qi = $("q"); if (qi) qi.value = "";
+    render();
+    try { window.scrollTo(0, 0); } catch (e) {}
+  };
   window.ledgerGreet = function () {
     var g = $("greet"), w = $("who");
     if (!g || !w) return;
     var rider = (document.body.dataset.rider || "").trim() || "rider";
     var r = greetLine(rider, isUnlocked(7), new Date().getHours());
-    g.textContent = r.who + " says";
+    g.textContent = r.who.replace(/^Miss /, "").split(" ")[0] + " says";
     w.textContent = r.text;
     // The avatar shows whoever is speaking.
     var av = $("avatar"), img = av && av.querySelector("img");
@@ -1249,8 +1318,7 @@
     if (nores) nores.hidden = anyShown > 0;
     tally.done = done; tally.total = total;
     var pct = total ? Math.round(done / total * 100) : 0;
-    $("barfill").style.width = pct + "%";
-    $("bar").setAttribute("aria-valuenow", pct);
+    barPct = pct;
     renderTabs();
     renderStatus();
     updateStats();
@@ -1399,6 +1467,13 @@
         for (k = 1; k <= cnt; k++) { if (!checked[id + "#" + k]) all = false; }
         if (all) checked[id] = true; else delete checked[id];
       } else if (t.checked) checked[id] = true; else delete checked[id];
+      if (!t.hasAttribute("data-all") && !t.hasAttribute("data-slot")) {
+        var own = t.closest("li");
+        if (own) own.querySelectorAll("input[data-mat]").forEach(function (inp) {
+          var mk2 = matKey(id, inp);
+          if (t.checked) checked[mk2] = true; else delete checked[mk2];
+        });
+      }
       if (LINKS[id]) LINKS[id].forEach(function (m) { setDone(m, t.checked); });
       syncLinks();
       update();
@@ -1417,6 +1492,7 @@
       for (var k = 1; k <= (idCount[m[0]] || 1); k++) { if (idCount[m[0]] > 1) checked[m[0] + "#" + k] = true; }
     }); }
     else if (act === "override") { checked["ov" + n] = true; }
+    else if (act === "unlockto") { for (var u = blocker(n) + 1; u <= n; u++) { checked["ov" + u] = true; } }
     else if (act === "unoverride") { delete checked["ov" + n]; }
     syncLinks();
     render();
@@ -1447,7 +1523,7 @@
     return out;
   }
   function comboFind(q) {
-    var starts = [], has = [], idx = comboIndex();
+    var starts = [], has = [], idx = comboIndex().filter(function (r) { return mode === "compendium" ? r.kind === "collect" : r.kind !== "collect"; });
     for (var i = 0; i < idx.length && starts.length < 8; i++) {
       var r = idx[i];
       if (r.nm.indexOf(q) === 0) starts.push(r);
@@ -1482,7 +1558,7 @@
   function comboPick(i) {
     var r = combo.list[i];
     if (!r || !isUnlocked(r.ch)) return;
-    var target = r.kind === "collect" ? Math.max(cur, r.ch) : r.ch;
+    var target = r.kind === "collect" ? cur : r.ch;
     cat = "all";
     $("q").value = r.name;
     query = r.name.toLowerCase();
@@ -1589,6 +1665,19 @@
   var savedView = null;
   try { savedView = parseInt(localStorage.getItem(VIEWKEY), 10); } catch (e) {}
   cur = (savedView >= 1 && savedView <= 7) ? savedView : firstOpen();
+  try {
+    if (!localStorage.getItem("rdr2-matsync-1")) {
+      var msd = false;
+      COLLECT.forEach(function (s) { s.items.forEach(function (it) {
+        if (it[5] && checked[it[0]]) it[5].forEach(function (m, j) {
+          var q = parseInt(m, 10) || 1;
+          for (var b = 1; b <= q; b++) { checked[it[0] + "@" + (j + 1) + (q > 1 ? "." + b : "")] = true; msd = true; }
+        });
+      }); });
+      localStorage.setItem("rdr2-matsync-1", "1");
+      if (msd) persist();
+    }
+  } catch (e) {}
   render();
 
 

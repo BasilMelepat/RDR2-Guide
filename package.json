@@ -1,6 +1,6 @@
 {
   "name": "frontier-ledger",
-  "version": "1.18.2",
+  "version": "1.23.2",
   "private": true,
   "scripts": {
     "install:all": "npm install --prefix server && npm install --prefix client",

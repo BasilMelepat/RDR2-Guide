@@ -3,6 +3,7 @@ import Icon from "./icons.jsx";
 
 const items = [
   { id: "ledger", label: "Checklist", icon: "checklist" },
+  { id: "compendium", label: "Completion", icon: "compendium" },
   { id: "account", label: "Account", icon: "person" },
   { id: "about", label: "About", icon: "info" }
 ];

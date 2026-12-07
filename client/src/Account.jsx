@@ -1,6 +1,21 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Icon from "./icons.jsx";
 import AuthForm from "./AuthForm.jsx";
+
+// The data card (export, import, reset, how it works) belongs to the tracker engine,
+// which wires its buttons by id. Moving that same node here keeps every handler working,
+// and it goes back to the tracker when this page closes.
+function DataCard() {
+  const slot = useRef(null);
+  useEffect(() => {
+    const el = document.querySelector(".foot");
+    if (!el || !slot.current) return undefined;
+    const parent = el.parentNode, next = el.nextSibling;
+    slot.current.appendChild(el);
+    return () => { if (parent) parent.insertBefore(el, next && next.parentNode === parent ? next : null); };
+  }, []);
+  return <div ref={slot} className="dataslot" />;
+}
 
 function NameEditor({ user, onRename }) {
   const [editing, setEditing] = useState(false);
@@ -53,6 +68,7 @@ export default function Account({ user, note, offline, onDone, onSignOut, onRena
           <p>You are using the ledger as a guest, so ticks are saved on this device only. Sign up or sign in to sync them across your devices. Ticks already on this device are kept.</p>
           <AuthForm onDone={onDone} />
         </section>
+        <DataCard />
       </main>
     );
   }
@@ -68,6 +84,7 @@ export default function Account({ user, note, offline, onDone, onSignOut, onRena
         <div className="row"><span className="row-ic"><Icon name="cloud" /></span><div><b>Sync</b><span>{offline ? "Offline. Changes sync when you reconnect." : note || "Synced to your account."}</span></div></div>
         <div className="row"><span className="row-ic"><Icon name="phone" /></span><div><b>This device</b><span>Progress is also kept here so the app works offline.</span></div></div>
       </section>
+      <DataCard />
       <button type="button" className={"signout" + (sure ? " sure" : "")} onClick={confirmOut}>{sure ? "Tap again to sign out" : "Sign out"}</button>
     </main>
   );
