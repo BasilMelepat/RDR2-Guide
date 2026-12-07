@@ -342,7 +342,7 @@ header.top {
 .topbar { display: flex; align-items: center; gap: 12px; min-width: 0; }
 .avatar-sm { display: grid; place-items: center; flex: none; width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(145deg, #ff6a4d, var(--accent) 55%, #8f1d18); color: #fff; font-size: 20px; font-weight: 700; box-shadow: 0 6px 16px rgba(226, 58, 48, 0.5), inset 0 0 0 2px rgba(255, 255, 255, 0.15); }
 .hello { flex: 1; min-width: 0; grid-column: auto; }
-.hello .eyebrow { margin: 0; font-size: 11.5px; letter-spacing: 0.08em; }
+.hello .eyebrow { margin: 0; font-size: 10.5px; letter-spacing: 0.06em; line-height: 1.25; }
 .hello h1 { font-family: var(--font-ui); font-size: 21px; font-weight: 700; line-height: 1.2; color: var(--fg); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .count.total { gap: 5px; align-items: center; padding: 8px 12px; background: rgba(0, 0, 0, 0.25); border-color: rgba(255, 255, 255, 0.08); flex: none; }
 .count.total svg { color: var(--accent); }
@@ -419,6 +419,24 @@ li.flash { animation: flash 2.2s ease; }
 
 #secs details[hidden], #nores[hidden] { display: none !important; }
 #nores { order: 5; margin: 28px 0 8px; text-align: center; color: var(--fg); font-size: 16px; }
+
+.hello h1 { white-space: normal; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; font-size: 16px; line-height: 1.25; overflow-wrap: anywhere; }
+@media (min-width: 960px) { .hello h1 { font-size: 24px; } }
+
+/* Ticked count pill sits on the chapter card */
+#status .card > .count.total { position: absolute; top: 14px; right: 14px; max-width: none; z-index: 1; background: rgba(0, 0, 0, 0.38); border-color: rgba(255, 255, 255, 0.14); color: #fff; text-shadow: none; }
+#status .card > .count.total svg { color: #fff; }
+#status .card > .count.total span { color: rgba(255, 255, 255, 0.7); }
+#status .card .eyebrow { padding-right: 92px; }
+
+
+/* Materials listed under each craft, each with its own tick */
+.mats { display: grid; gap: 4px; padding: 0 10px 12px 50px; }
+label.mat { display: flex; align-items: center; gap: 10px; padding: 4px 0; font-size: 13.5px; color: var(--muted); }
+label.mat.multi { flex-direction: column-reverse; align-items: flex-start; gap: 6px; }
+label.mat .mb { display: inline-flex; flex-wrap: wrap; gap: 6px; flex: none; }
+label.mat input[type="checkbox"] { width: 20px; height: 20px; margin: 0; border-radius: 6px; }
+label.mat.full > span:last-child { text-decoration: line-through; opacity: 0.7; }
 
 /* Chapter art: one scene per chapter on the hero card */
 #status .card.ch-1 { background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 200%22 preserveAspectRatio=%22xMaxYMax slice%22%3E%3Ccircle cx=%22470%22 cy=%2262%22 r=%2224%22 fill=%22%23ffd9b0%22 opacity=%22.75%22/%3E%3Cpath d=%22M0 150L90 70L160 130L250 52L340 128L420 82L520 140L600 98V200H0z%22 fill=%22%232c3556%22/%3E%3Cpath d=%22M250 52L220 78L233 72L244 80L258 72L268 79L280 78z%22 fill=%22%23eef3ff%22 opacity=%22.93%22/%3E%3Cpath d=%22M90 70L60 96L74 90L84 98L97 90L108 97L120 96z%22 fill=%22%23eef3ff%22 opacity=%22.93%22/%3E%3Cpath d=%22M420 82L375 108L395 102L411 110L431 102L447 109L465 108z%22 fill=%22%23eef3ff%22 opacity=%22.93%22/%3E%3Cpath d=%22M0 178L120 140L230 172L350 134L470 170L600 146V200H0z%22 fill=%22%231b2240%22/%3E%3Cpath d=%22M380 146l-8 20h15z%22 fill=%22%230d1224%22/%3E%3Cpath d=%22M380 159l-10 20h20z%22 fill=%22%230d1224%22/%3E%3Cpath d=%22M380 173l-13 20h26z%22 fill=%22%230d1224%22/%3E%3Crect x=%22378%22 y=%22190%22 width=%224%22 height=%228%22 fill=%22%230d1224%22/%3E%3Cpath d=%22M402 162l-8 14h15z%22 fill=%22%230d1224%22/%3E%3Cpath d=%22M402 171l-10 14h20z%22 fill=%22%230d1224%22/%3E%3Cpath d=%22M402 180l-13 14h26z%22 fill=%22%230d1224%22/%3E%3Crect x=%22400%22 y=%22190%22 width=%224%22 height=%228%22 fill=%22%230d1224%22/%3E%3Cpath d=%22M424 154l-8 17h15z%22 fill=%22%230d1224%22/%3E%3Cpath d=%22M424 165l-10 17h20z%22 fill=%22%230d1224%22/%3E%3Cpath d=%22M424 176l-13 17h26z%22 fill=%22%230d1224%22/%3E%3Crect x=%22422%22 y=%22190%22 width=%224%22 height=%228%22 fill=%22%230d1224%22/%3E%3Cpath d=%22M446 146l-8 20h15z%22 fill=%22%230d1224%22/%3E%3Cpath d=%22M446 159l-10 20h20z%22 fill=%22%230d1224%22/%3E%3Cpath d=%22M446 173l-13 20h26z%22 fill=%22%230d1224%22/%3E%3Crect x=%22444%22 y=%22190%22 width=%224%22 height=%228%22 fill=%22%230d1224%22/%3E%3Cpath d=%22M468 162l-8 14h15z%22 fill=%22%230d1224%22/%3E%3Cpath d=%22M468 171l-10 14h20z%22 fill=%22%230d1224%22/%3E%3Cpath d=%22M468 180l-13 14h26z%22 fill=%22%230d1224%22/%3E%3Crect x=%22466%22 y=%22190%22 width=%224%22 height=%228%22 fill=%22%230d1224%22/%3E%3Cpath d=%22M490 154l-8 17h15z%22 fill=%22%230d1224%22/%3E%3Cpath d=%22M490 165l-10 17h20z%22 fill=%22%230d1224%22/%3E%3Cpath d=%22M490 176l-13 17h26z%22 fill=%22%230d1224%22/%3E%3Crect x=%22488%22 y=%22190%22 width=%224%22 height=%228%22 fill=%22%230d1224%22/%3E%3Cpath d=%22M512 146l-8 20h15z%22 fill=%22%230d1224%22/%3E%3Cpath d=%22M512 159l-10 20h20z%22 fill=%22%230d1224%22/%3E%3Cpath d=%22M512 173l-13 20h26z%22 fill=%22%230d1224%22/%3E%3Crect x=%22510%22 y=%22190%22 width=%224%22 height=%228%22 fill=%22%230d1224%22/%3E%3Cpath d=%22M534 162l-8 14h15z%22 fill=%22%230d1224%22/%3E%3Cpath d=%22M534 171l-10 14h20z%22 fill=%22%230d1224%22/%3E%3Cpath d=%22M534 180l-13 14h26z%22 fill=%22%230d1224%22/%3E%3Crect x=%22532%22 y=%22190%22 width=%224%22 height=%228%22 fill=%22%230d1224%22/%3E%3Cpath d=%22M556 154l-8 17h15z%22 fill=%22%230d1224%22/%3E%3Cpath d=%22M556 165l-10 17h20z%22 fill=%22%230d1224%22/%3E%3Cpath d=%22M556 176l-13 17h26z%22 fill=%22%230d1224%22/%3E%3Crect x=%22554%22 y=%22190%22 width=%224%22 height=%228%22 fill=%22%230d1224%22/%3E%3Cpath d=%22M578 146l-8 20h15z%22 fill=%22%230d1224%22/%3E%3Cpath d=%22M578 159l-10 20h20z%22 fill=%22%230d1224%22/%3E%3Cpath d=%22M578 173l-13 20h26z%22 fill=%22%230d1224%22/%3E%3Crect x=%22576%22 y=%22190%22 width=%224%22 height=%228%22 fill=%22%230d1224%22/%3E%3C/svg%3E") right bottom / cover no-repeat, linear-gradient(120deg,#16213a 0%,#4b2a4c 55%,#a8403f 100%); }

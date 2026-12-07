@@ -4,11 +4,6 @@ import markup from "./ledgerMarkup.html?raw";
 // Hosts the tracker. The tracker engine is a plain script that renders into this
 // markup, reads its starting ticks from localStorage and announces every change
 // with a "ledger:change" event, which App turns into a save to the server.
-function greeting() {
-  const h = new Date().getHours();
-  return h < 12 ? "Good morning" : h < 18 ? "Good afternoon" : "Good evening";
-}
-
 export default function Ledger({ name }) {
   const host = useRef(null);
   useEffect(() => {
@@ -20,10 +15,8 @@ export default function Ledger({ name }) {
     document.body.appendChild(s);
   }, []);
   useEffect(() => {
-    const g = document.getElementById("greet");
-    const w = document.getElementById("who");
-    if (g) g.textContent = greeting();
-    if (w) w.textContent = name || "rider";
+    document.body.dataset.rider = name || "";
+    if (window.ledgerGreet) window.ledgerGreet();
     const av = document.getElementById("avatar");
     if (av) {
       if (!av.dataset.def) av.dataset.def = av.innerHTML;
