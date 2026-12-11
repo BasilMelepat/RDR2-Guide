@@ -19,12 +19,12 @@ export default function About({ user, guest, note, onSignIn, onSignOut, onBack }
         <div><dt>Status</dt><dd>{user ? (note || "Synced to your account.") : "Progress is saved on this device."}</dd></div>
       </dl>
 
-      <aside className="notice" role="note">
-        <svg className="ic" viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z" /></svg>
-        <p>Frontier Ledger is an unofficial, fan-made checklist. It is not an official guide for Red Dead Redemption 2 and it may contain mistakes or missing items. Please double-check against the in-game compendium. Red Dead Redemption 2 belongs to Rockstar Games, who are not affiliated with this app.</p>
-      </aside>
+      <aside className="notice" role="note"><div className="nhead"><svg className="ic" viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z" /></svg><b>Unofficial and fan-made</b></div><ul className="nlist"><li>Not an official guide for Red Dead Redemption 2. It may contain mistakes or missing items, so double-check against the in-game compendium.</li><li>Red Dead Redemption 2 belongs to Rockstar Games, who are not affiliated with this app.</li><li>Character portraits from <a href="https://www.gtabase.com/red-dead-redemption-2/characters/" target="_blank" rel="noopener noreferrer">GTABase</a>.</li></ul></aside>
 
-      <p className="imgcredit">Character portraits from <a href="https://www.gtabase.com/red-dead-redemption-2/characters/" target="_blank" rel="noopener noreferrer">GTABase</a>.</p>
+      <a className="sister" href="https://gta6-fullguide.vercel.app/" target="_blank" rel="noopener noreferrer">
+        <img className="logo" src="/gta6-logo.webp" width="44" height="44" alt="" />
+        <div><b>Try the GTA VI guide</b><span>The same kind of completion tracker for Grand Theft Auto VI.</span></div>
+      </a>
 
       <div className="gate-actions">
         {user

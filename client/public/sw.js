@@ -1,6 +1,6 @@
 /* Frontier Ledger service worker: works offline after the first visit.
    Bump CACHE when you change any file so installed copies update. */
-const CACHE = "frontier-ledger-mern-v55";
+const CACHE = "frontier-ledger-mern-v61";
 const FONTS = "frontier-ledger-fonts-v1";
 const ASSETS = [
   "/",
@@ -11,6 +11,7 @@ const ASSETS = [
   "/icons/icon-512.png",
   "/icons/maskable-512.png",
   "/icons/apple-touch-icon.png",
+  "/gta6-logo.webp",
   "/characters/arthur-morgan.webp",
   "/characters/dutch-van-der-linde.webp",
   "/characters/hosea-matthews.webp",

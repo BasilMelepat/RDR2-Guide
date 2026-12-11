@@ -15,6 +15,10 @@ if ("serviceWorker" in navigator && import.meta.env.PROD) {
 (function () {
   const el = document.getElementById("splash");
   if (!el) return;
+  const ver = document.createElement("small");
+  ver.className = "sp-ver";
+  ver.innerHTML = "Version " + __APP_VERSION__ + "<br>Fan-made, not affiliated with Rockstar Games";
+  el.appendChild(ver);
   const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const minMs = reduce ? 300 : 2500;
   const start = window.__splashStart || performance.now();
