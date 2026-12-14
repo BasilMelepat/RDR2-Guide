@@ -61,6 +61,18 @@ Check `https://rdr2-fullguide-api.vercel.app/api/health` returns `{"ok":true}`, 
 | PUT | `/api/progress` | Replace saved ticks with `{ checked }` |
 | POST | `/api/progress/merge` | Add ticks without removing any (used at first sign-in) |
 
+## Database layout
+
+The database is shared with other guides. There is one profile per person in `users`, and each guide keeps its progress in its own collection:
+
+| Collection | Holds |
+| --- | --- |
+| `users` | The single profile for every guide: email, name, password hash |
+| `rdr2-progress` | This app's ticks, one document per account (`userId`, `checked`, `updatedAt`) |
+| `<guide>-progress` | One more collection per other guide, kept by that guide's own app |
+
+Ticks saved before this split were stored on the user record. The server copies them into `rdr2-progress` the first time an account needs them, so nothing is lost if you deploy first. To move everything at once, run `node scripts/migrate-progress.js` from the `server` folder with `MONGODB_URI` set. It is a dry run by default: add `--apply` to copy, and `--cleanup` afterwards to remove the old tick fields from `users`.
+
 ## How sync behaves
 
 - Guests: the first screen offers sign up, sign in or **Skip for now**. Skipping keeps ticks in this browser only, and the account bar stays available for signing in later.
