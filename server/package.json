@@ -1,6 +1,6 @@
 {
   "name": "frontier-ledger-server",
-  "version": "1.25.0",
+  "version": "1.28.2",
   "private": true,
   "type": "module",
   "main": "index.js",

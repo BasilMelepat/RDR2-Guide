@@ -198,6 +198,15 @@ button.mini { display: inline-flex; align-items: center; gap: 6px; justify-self:
 .notice .ic { color: var(--rust); flex: none; margin-top: 1px; }
 .notice p { margin: 0; font-size: 13.5px; line-height: 1.5; color: var(--fg); }
 
+/* About notice: heading plus short points instead of one long paragraph */
+.notice { display: block; padding: 16px 18px; }
+.notice .nhead { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.notice .nhead b { font-size: 15px; }
+.notice .nhead .ic { margin-top: 0; }
+.notice ul.nlist { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.notice ul.nlist li { position: relative; padding: 0 0 0 16px; border: 0; background: none; font-size: 13.5px; line-height: 1.5; color: var(--fg); }
+.notice ul.nlist li::before { content: ""; position: absolute; left: 2px; top: 0.62em; width: 5px; height: 5px; border-radius: 50%; background: var(--rust); }
+
 /* Larger nav icons */
 .nav .pill svg { width: 27px; height: 27px; }
 @media (min-width: 960px) {

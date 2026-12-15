@@ -19,11 +19,17 @@ export default function About({ user, guest, note, onSignIn, onSignOut, onBack }
         <div><dt>Status</dt><dd>{user ? (note || "Synced to your account.") : "Progress is saved on this device."}</dd></div>
       </dl>
 
-      <aside className="notice" role="note"><div className="nhead"><svg className="ic" viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z" /></svg><b>Unofficial and fan-made</b></div><ul className="nlist"><li>Not an official guide for Red Dead Redemption 2. It may contain mistakes or missing items, so double-check against the in-game compendium.</li><li>Red Dead Redemption 2 belongs to Rockstar Games, who are not affiliated with this app.</li><li>Character portraits from <a href="https://www.gtabase.com/red-dead-redemption-2/characters/" target="_blank" rel="noopener noreferrer">GTABase</a>.</li></ul></aside>
+      <aside className="notice" role="note"><div className="nhead"><svg className="ic" viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M13 9h-2V7h2m0 10h-2v-6h2m-1-9A10 10 0 0 0 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10A10 10 0 0 0 12 2" /></svg><b>Unofficial and fan-made</b></div><ul className="nlist"><li>Not an official guide for Red Dead Redemption 2. It may contain mistakes or missing items, so double-check against the in-game compendium.</li><li>Red Dead Redemption 2 belongs to Rockstar Games, who are not affiliated with this app.</li><li>Character portraits from <a href="https://www.gtabase.com/red-dead-redemption-2/characters/" target="_blank" rel="noopener noreferrer">GTABase</a>.</li></ul></aside>
 
+      <p className="sisternote">Your account works across our other guides too. Sign in with the same email and password.</p>
       <a className="sister" href="https://gta6-fullguide.vercel.app/" target="_blank" rel="noopener noreferrer">
-        <img className="logo" src="/gta6-logo.webp" width="44" height="44" alt="" />
+        <img className="logo" src="/gta6-logo.svg" width="44" height="44" alt="" />
         <div><b>Try the GTA VI guide</b><span>The same kind of completion tracker for Grand Theft Auto VI.</span></div>
+      </a>
+
+      <a className="sister" href="https://bond-fullguide.vercel.app/" target="_blank" rel="noopener noreferrer">
+        <img className="logo" src="/bond-logo.svg" width="44" height="44" alt="" />
+        <div><b>Try the Bond guide</b><span>Another completion tracker from the same maker.</span></div>
       </a>
 
       <div className="gate-actions">
