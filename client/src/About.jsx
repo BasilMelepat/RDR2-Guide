@@ -24,12 +24,12 @@ export default function About({ user, guest, note, onSignIn, onSignOut, onBack }
       <p className="sisternote">Your account works across our other guides too. Sign in with the same email and password.</p>
       <a className="sister" href="https://gta6-fullguide.vercel.app/" target="_blank" rel="noopener noreferrer">
         <img className="logo" src="/gta6-logo.svg" width="44" height="44" alt="" />
-        <div><b>Try the GTA VI guide</b><span>The same kind of completion tracker for Grand Theft Auto VI.</span></div>
+        <div><b>Try Leonida Ledger</b><span>Completion tracker for Grand Theft Auto VI.</span></div>
       </a>
 
       <a className="sister" href="https://bond-fullguide.vercel.app/" target="_blank" rel="noopener noreferrer">
         <img className="logo" src="/bond-logo.svg" width="44" height="44" alt="" />
-        <div><b>Try the Bond guide</b><span>Another completion tracker from the same maker.</span></div>
+        <div><b>Try Bond Ledger</b><span>Completion tracker for 007 First Light.</span></div>
       </a>
 
       <div className="gate-actions">

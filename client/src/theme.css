@@ -356,8 +356,11 @@ header.top > .bar { grid-column: auto; height: 6px; margin: -2px 0 0; background
 }
 
 /* Give the active chapter chip's glow room so the scroller does not clip it */
-.tabs { padding: 4px 2px 16px; margin-bottom: -12px; }
-@media (min-width: 960px) { .tabs { padding: 0; margin-bottom: 0; } }
+.tabs { padding: 6px 16px 32px; margin: 8px -16px -28px; }
+.tab[aria-selected="true"] { z-index: 1; }
+/* The sticky side column scrolls, so give the active tab glow room inside it */
+@media (min-width: 960px) { .side { padding: 8px 22px 26px; margin: -8px -22px -26px; } }
+@media (min-width: 960px) { .tabs { padding: 0; margin: 0; } }
 
 /* Section titles stay pinned to the top while their list scrolls underneath */
 details { overflow: visible; }
