@@ -1,4 +1,4 @@
-# Frontier Ledger (MERN)
+# Frontier Ledger
 
 A chapter-by-chapter completionist checklist for Red Dead Redemption 2.
 
