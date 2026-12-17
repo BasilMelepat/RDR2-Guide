@@ -6,7 +6,7 @@ import Account from "./Account.jsx";
 import Nav from "./Nav.jsx";
 import Icon from "./icons.jsx";
 import * as api from "./api.js";
-import { readLocal, writeLocal, isDirty, setDirty } from "./storage.js";
+import { readLocal, writeLocal, isDirty, setDirty, getPt, setPt, clearView } from "./storage.js";
 
 const GUEST = "frontier-ledger-guest";
 const getGuest = () => { try { return localStorage.getItem(GUEST) === "1"; } catch { return false; } };
@@ -20,6 +20,7 @@ export default function App() {
   const [offline, setOffline] = useState(false);
   const [toast, setToast] = useState("");
   const [guest, setGuest] = useState(getGuest());
+  const [pts, setPts] = useState({ activeId: "", playthroughs: [] });
   const [view, setView] = useState(viewFromHash());
   const userRef = useRef(null);
   const modeRef = useRef("story");
@@ -47,12 +48,19 @@ export default function App() {
       try {
         const { user: u } = await api.getMe();
         setUser(u); userRef.current = u;
-        if (isDirty()) {
-          await api.putProgress(readLocal());   // changes made offline win
+        const saved = await api.getProgress();
+        setPts({ activeId: saved.activeId, playthroughs: saved.playthroughs });
+        if (isDirty() && getPt() && saved.playthroughs.some((p) => p.id === getPt())) {
+          await api.putProgress(readLocal(), getPt());   // changes made offline win
           setDirty(false);
+          if (getPt() !== saved.activeId) {
+            await api.setActivePlaythrough(getPt());
+            setPts({ activeId: getPt(), playthroughs: saved.playthroughs });
+          }
         } else {
-          const { checked } = await api.getProgress();
-          writeLocal(checked);
+          setPt(saved.activeId);
+          writeLocal(saved.checked);
+          setDirty(false);
         }
         setNote("Synced to your account.");
       } catch (e) {
@@ -65,7 +73,7 @@ export default function App() {
   const push = useCallback(async () => {
     if (!userRef.current) return;
     try {
-      await api.putProgress(readLocal());
+      await api.putProgress(readLocal(), getPt());
       setDirty(false);
       setOffline(false);
       setNote("Synced to your account.");
@@ -92,7 +100,8 @@ export default function App() {
 
   // Called by the form after a successful sign in or sign up.
   async function authed() {
-    const { checked } = await api.mergeProgress(readLocal()); // keep this device's ticks, add saved ones
+    const { checked, activeId } = await api.mergeProgress(readLocal()); // keep this device's ticks, add saved ones
+    setPt(activeId);
     writeLocal(checked);
     setDirty(false);
     setGuestFlag(false);
@@ -102,8 +111,9 @@ export default function App() {
 
   async function signOut() {
     try { await api.logout(); } catch { /* ignore */ }
-    setDirty(false);
+    setDirty(false); setPt("");
     setUser(null); userRef.current = null;
+    setPts({ activeId: "", playthroughs: [] });
     setNote(""); setOffline(false);
     setGuestFlag(true); setGuest(true);
     say("Signed out. Progress stays on this device.");
@@ -113,6 +123,39 @@ export default function App() {
     const { user: u } = await api.updateName(name);
     setUser(u); userRef.current = u;
     say("Name updated.");
+  }
+
+  // Playthroughs: the tracker keeps its ticks in memory, so changing the active one restarts it.
+  function restartWith(res) {
+    setPt(res.activeId);
+    writeLocal(res.checked);
+    clearView();
+    setDirty(false);
+    window.location.reload();
+  }
+  async function switchTo(id) {
+    if (id === pts.activeId) return;
+    clearTimeout(timer.current);
+    if (isDirty()) await api.putProgress(readLocal(), getPt());   // save what was ticked first
+    restartWith(await api.setActivePlaythrough(id));
+  }
+  async function addPlaythrough(name) {
+    clearTimeout(timer.current);
+    if (isDirty()) await api.putProgress(readLocal(), getPt());
+    restartWith(await api.addPlaythrough(name));
+  }
+  async function renamePlaythrough(id, name) {
+    const res = await api.renamePlaythrough(id, name);
+    setPts({ activeId: res.activeId, playthroughs: res.playthroughs });
+    say("Playthrough renamed.");
+  }
+  async function removePlaythrough(id) {
+    clearTimeout(timer.current);
+    if (isDirty() && id !== pts.activeId) await api.putProgress(readLocal(), getPt());
+    const res = await api.deletePlaythrough(id);
+    if (id === pts.activeId) { restartWith(res); return; }
+    setPts({ activeId: res.activeId, playthroughs: res.playthroughs });
+    say("Playthrough deleted.");
   }
 
   function skip() { setGuestFlag(true); setGuest(true); }
@@ -134,10 +177,10 @@ export default function App() {
   return (
     <>
       {/* The tracker stays mounted so its state survives; it is only hidden. */}
-      <div hidden={view !== "ledger" && view !== "compendium"} className="view"><Ledger mode={ledgerMode} name={user ? (user.name || user.email.split("@")[0]) : ""} /></div>
+      <div hidden={view !== "ledger" && view !== "compendium"} className="view"><Ledger mode={ledgerMode} ptName={user ? ((pts.playthroughs.find((p) => p.id === pts.activeId) || {}).name || "") : ""} playthrough={pts.playthroughs.length > 1 ? (pts.playthroughs.find((p) => p.id === pts.activeId) || {}).name : ""} name={user ? (user.name || user.email.split("@")[0]) : ""} /></div>
       {view === "account" && (
         <div className="view">
-          <Account user={user} note={note} offline={offline} onDone={authed} onSignOut={signOut} onRename={rename} />
+          <Account user={user} note={note} offline={offline} onDone={authed} onSignOut={signOut} onRename={rename} pts={pts} onSwitch={switchTo} onAddPt={addPlaythrough} onRenamePt={renamePlaythrough} onDeletePt={removePlaythrough} />
         </div>
       )}
       {view === "about" && (

@@ -1,4 +1,4 @@
-# Frontier Ledger
+# Frontier Ledger (MERN)
 
 A chapter-by-chapter completionist checklist for Red Dead Redemption 2.
 
@@ -68,8 +68,10 @@ The database is shared with other guides. There is one profile per person in `us
 | Collection | Holds |
 | --- | --- |
 | `users` | The single profile for every guide: email, name, password hash |
-| `rdr2-progress` | This app's ticks, one document per account (`userId`, `checked`, `updatedAt`) |
+| `rdr2-progress` | This app's ticks. One document per playthrough, saved on its own (`userId`, `pid`, `name`, `checked`, `activeAt`) |
 | `<guide>-progress` | One more collection per other guide, kept by that guide's own app |
+
+An account can keep up to four playthroughs, for example one per platform (PC, Xbox or PlayStation). The Account page switches between them, and every playthrough has separate progress. The playthrough with the newest `activeAt` is the one shown. Accounts created before playthroughs existed get one called Main holding their old ticks, created the first time it is needed. The old one-document-per-account unique index on `userId` is dropped automatically the first time the server starts, because it would block a second playthrough. Guests have a single progress on the device.
 
 Ticks saved before this split were stored on the user record. The server copies them into `rdr2-progress` the first time an account needs them, so nothing is lost if you deploy first. To move everything at once, run `node scripts/migrate-progress.js` from the `server` folder with `MONGODB_URI` set. It is a dry run by default: add `--apply` to copy, and `--cleanup` afterwards to remove the old tick fields from `users`.
 

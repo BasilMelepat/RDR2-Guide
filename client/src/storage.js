@@ -1,6 +1,14 @@
 // Same key the tracker engine (public/ledger-engine.js) uses.
 export const KEY = "rdr2-ch2-ledger-v1";
 const DIRTY = "frontier-ledger-dirty";
+const PT = "frontier-ledger-pt";
+
+// The tracker remembers which chapter was open. A different playthrough starts from its own first open chapter.
+export const clearView = () => { try { localStorage.removeItem(KEY + "-view"); } catch { /* ignore */ } };
+
+// Id of the playthrough this device is showing (signed-in accounts only).
+export const getPt = () => { try { return localStorage.getItem(PT) || ""; } catch { return ""; } };
+export const setPt = (id) => { try { id ? localStorage.setItem(PT, id) : localStorage.removeItem(PT); } catch { /* ignore */ } };
 
 export function readLocal() {
   try {

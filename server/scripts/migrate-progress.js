@@ -22,7 +22,10 @@ const say = (m) => console.log((apply ? "" : "[dry run] ") + m);
 // 1. RDR2 ticks: users.checked -> rdr2-progress
 const users = db.collection("users");
 const rdr2 = db.collection("rdr2-progress");
-if (apply) await rdr2.createIndex({ userId: 1 }, { unique: true });
+if (apply) {
+  try { await rdr2.dropIndex("userId_1"); } catch { /* not there */ }
+  await rdr2.createIndex({ userId: 1, pid: 1 }, { unique: true });
+}
 let rdr2Copied = 0;
 for await (const u of users.find({ checked: { $exists: true } }, { projection: { checked: 1, progressUpdatedAt: 1, updatedAt: 1 } })) {
   const checked = u.checked && typeof u.checked === "object" ? u.checked : {};
@@ -31,7 +34,7 @@ for await (const u of users.find({ checked: { $exists: true } }, { projection: {
   if (apply) {
     await rdr2.updateOne(
       { userId: u._id },
-      { $setOnInsert: { userId: u._id, checked, updatedAt: u.progressUpdatedAt || u.updatedAt || new Date(), createdAt: new Date() } },
+      { $setOnInsert: { userId: u._id, pid: "main", name: "Main", activeAt: new Date(), checked, updatedAt: u.progressUpdatedAt || u.updatedAt || new Date(), createdAt: new Date() } },
       { upsert: true }
     );
   }

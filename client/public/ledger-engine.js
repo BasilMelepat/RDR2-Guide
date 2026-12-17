@@ -982,6 +982,11 @@
   function passable(k) { return missionsDone(k) || !!checked["ov" + (k + 1)]; }
   function isUnlocked(n) { for (var k = 1; k < n; k++) { if (!passable(k)) return false; } return true; }
   function blocker(n) { for (var k = 1; k < n; k++) { if (!passable(k)) return k; } return 0; }
+  // A chapter may be unlocked early just to look around. Its main missions can only be ticked once every earlier chapter's required missions are done.
+  var missionCh = {};
+  CH.forEach(function (c) { c.missions.forEach(function (it) { missionCh[it[0]] = c.n; }); });
+  function earned(n) { for (var k = 1; k < n; k++) { if (!missionsDone(k)) return false; } return true; }
+  function earnedBlocker(n) { for (var k = 1; k < n; k++) { if (!missionsDone(k)) return k; } return 0; }
   function maxOpen() { var m = 1; for (var n = 2; n <= 7; n++) { if (isUnlocked(n)) m = n; } return m; }
   function chTitle(n) { return n === 7 ? "the Epilogue" : "Chapter " + n; }
   function firstOpen() {
@@ -1102,7 +1107,8 @@
     if (!isUnlocked(cur)) { host.innerHTML = ""; return; }
     var c = CH[cur - 1];
     out.push({ key: "main" + cur, title: "Main missions", mission: true, open: true, items: c.missions,
-      sub: cur === 7 ? "Both parts of the epilogue, in the order a guide lists them." : "In the order a guide lists them. Optional missions are not needed to unlock the next chapter." });
+      sub: !earned(cur) ? "Locked for ticking. Finish every required mission in " + chTitle(earnedBlocker(cur)) + " first. Unlocking a chapter early only lets you look around."
+        : cur === 7 ? "Both parts of the epilogue, in the order a guide lists them." : "In the order a guide lists them. Optional missions are not needed to unlock the next chapter." });
     if (c.todo.length) out.push({ key: "todo" + cur, title: "Before leaving " + (cur === 7 ? "the epilogue" : "this chapter"), open: true, items: c.todo,
       sub: "Camp tasks and one-time items that can be lost when the camp moves." });
     var left = [];
@@ -1174,31 +1180,33 @@
       var b = blocker(cur);
       var rem = required(b).length - countDone(required(b));
       h = '<div class="card ch-' + cur + '"><p class="eyebrow">' + (c.n === 7 ? "Epilogue" : "Chapter " + c.n) + " &middot; " + LOCK + '<span class="sr">locked</span></p><h2>' + esc(c.name) + "</h2>" +
-        '<p class="lockline">Tick the ' + rem + " required main mission" + (rem === 1 ? "" : "s") + " left in " + chTitle(b) + " to open " + chTitle(b + 1) + ".</p>" +
+        '<p class="lockline">Tick the ' + rem + " required main mission" + (rem === 1 ? "" : "s") + " left in " + chTitle(b) + " to open " + chTitle(b + 1) + ". Unlocking it early lets you look around, but its main missions stay locked until then.</p>" +
         '<div class="actions"><button type="button" class="primary" data-act="go" data-n="' + b + '">Go to ' + chTitle(b) + '</button>' +
         '<button type="button" data-act="unlockto" data-n="' + cur + '">Unlock ' + chTitle(cur) + "</button>" + pillHtml() + "</div></div>";
     } else {
       var req = required(cur), d = countDone(req), pct = req.length ? Math.round(d / req.length * 100) : 0;
+      var gateOk = earned(cur);
       h = '<div class="card ch-' + cur + '"><p class="eyebrow">' + (c.n === 7 ? "Epilogue" : "Chapter " + c.n) + " &middot; " + esc(c.camp) + "</p><h2>" + esc(c.name) + "</h2>" +
         '<p class="blurb">' + esc(c.blurb) + "</p>" +
         '<div class="overall"><div class="bar" role="progressbar" aria-label="Required main missions" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '"><i style="width:' + pct + '%"></i></div>' +
-        '<div class="count"><b>' + d + "</b> / " + req.length + " required missions</div></div>";
+        '<div class="count"><b>' + d + "</b> / " + req.length + " required missions</div></div>" +
+        (gateOk ? "" : '<p class="lockline">Main missions stay locked until every required mission in ' + chTitle(earnedBlocker(cur)) + " is ticked off.</p>");
       if (cur < 7) {
         if (missionsDone(cur)) {
           h += '<p class="lockline">' + chTitle(cur + 1).replace(/^./, function (m) { return m.toUpperCase(); }) + " is unlocked.</p>" +
             '<div class="actions"><button type="button" class="primary" data-act="go" data-n="' + (cur + 1) + '">Open ' + chTitle(cur + 1) + "</button>" + pillHtml() + "</div>";
         } else if (checked["ov" + (cur + 1)]) {
           h += '<p class="lockline">' + chTitle(cur + 1).replace(/^./, function (m) { return m.toUpperCase(); }) + " was unlocked early.</p>" +
-            '<div class="actions"><button type="button" class="primary" data-act="markdone" data-n="' + cur + '">Mark required missions done</button>' +
+            '<div class="actions">' + (gateOk ? '<button type="button" class="primary" data-act="markdone" data-n="' + cur + '">Mark required missions done</button>' : "") + '' +
             '<button type="button" data-act="go" data-n="' + (cur + 1) + '">Open ' + chTitle(cur + 1) + '</button>' +
             '<button type="button" class="linkish" data-act="unoverride" data-n="' + (cur + 1) + '">Lock it again</button>' + pillHtml() + "</div>";
         } else {
           h += '<p class="lockline">Finish the ' + (req.length - d) + " required mission" + (req.length - d === 1 ? "" : "s") + " to unlock " + chTitle(cur + 1) + ".</p>" +
-            '<div class="actions"><button type="button" class="primary" data-act="markdone" data-n="' + cur + '">Mark required missions done</button>' +
+            '<div class="actions">' + (gateOk ? '<button type="button" class="primary" data-act="markdone" data-n="' + cur + '">Mark required missions done</button>' : "") + '' +
             pillHtml() + "</div>";
         }
       } else if (!missionsDone(cur)) {
-        h += '<div class="actions"><button type="button" class="primary" data-act="markdone" data-n="' + cur + '">Mark required missions done</button>' + pillHtml() + "</div>";
+        h += '<div class="actions">' + (gateOk ? '<button type="button" class="primary" data-act="markdone" data-n="' + cur + '">Mark required missions done</button>' : "") + '' + pillHtml() + "</div>";
       } else {
         h += '<p class="lockline">Every story mission is done. Finish the collectibles below for 100 percent.</p><div class="actions">' + pillHtml() + "</div>";
       }
@@ -1273,6 +1281,9 @@
       d.querySelectorAll("li[data-id]").forEach(function (li) {
         var lid = li.getAttribute("data-id"), cnt = idCount[lid] || 1;
         var on = !!checked[lid];
+        var gated = mode === "story" && missionCh[lid] && !earned(missionCh[lid]) && !on;
+        li.classList.toggle("gated", !!gated);
+        li.querySelectorAll("input").forEach(function (inp) { inp.disabled = !!gated; });
         n++; if (on) sd++;
         if (cnt > 1) {
           var got = 0;
@@ -1444,6 +1455,7 @@
     var t = e.target;
     if (t && t.matches && t.matches('input[type="checkbox"][data-id]')) {
       var id = t.getAttribute("data-id");
+      if (t.checked && missionCh[id] && !earned(missionCh[id])) { t.checked = false; update(); return; }
       if (t.hasAttribute("data-mat")) {
         var mk = matKey(id, t);
         if (t.checked) checked[mk] = true; else delete checked[mk];
@@ -1487,6 +1499,7 @@
     var act = t.getAttribute("data-act");
     var n = parseInt(t.getAttribute("data-n"), 10);
     if (act === "tab" || act === "go") { gotoChapter(n); return; }
+    if (act === "markdone" && !earned(n)) return;
     if (act === "markdone") { required(n).forEach(function (m) {
       checked[m[0]] = true;
       for (var k = 1; k <= (idCount[m[0]] || 1); k++) { if (idCount[m[0]] > 1) checked[m[0] + "#" + k] = true; }
@@ -1638,6 +1651,8 @@
     update();
   });
 
+  // Name of the playthrough this device is showing (empty for guests). Export, import and reset all act on it.
+  function ptName() { return document.body.dataset.pt || ""; }
   function showResetButton() {
     var box = $("resetbox");
     box.innerHTML = '<button type="button" id="reset" class="tile danger"><span class="tic"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg></span><span>Reset</span></button>';
@@ -1645,7 +1660,7 @@
   }
   function showConfirm() {
     var box = $("resetbox");
-    box.innerHTML = '<div class="confirm"><span>Clear every tick?</span><button type="button" id="yes" class="danger">Yes, reset</button><button type="button" id="no">Keep them</button></div>';
+    box.innerHTML = '<div class="confirm"><span>' + (ptName() ? "Clear every tick in " + esc(ptName()) + "?" : "Clear every tick?") + '</span><button type="button" id="yes" class="danger">Yes, reset</button><button type="button" id="no">Keep them</button></div>';
     $("yes").addEventListener("click", function () {
       checked = {};
       cur = 1;
@@ -1684,11 +1699,12 @@
   // Backup, install and offline support
   function setNote(t) { $("sync").textContent = t; }
   $("export").addEventListener("click", function () {
-    var data = JSON.stringify({ app: "frontier-ledger", version: 1, exported: new Date().toISOString(), checked: checked }, null, 1);
+    var pn = ptName();
+    var data = JSON.stringify({ app: "frontier-ledger", version: 1, playthrough: pn || undefined, exported: new Date().toISOString(), checked: checked }, null, 1);
     var url = URL.createObjectURL(new Blob([data], { type: "application/json" }));
     var a = document.createElement("a");
     a.href = url;
-    a.download = "frontier-ledger-progress.json";
+    a.download = "frontier-ledger-progress" + (pn ? "-" + pn.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") : "") + ".json";
     document.body.appendChild(a);
     a.click();
     a.remove();
@@ -1714,7 +1730,7 @@
         migrate();
         saveLocal();
         render();
-        setNote("Imported " + added + " new tick" + (added === 1 ? "" : "s") + ".");
+        setNote("Imported " + added + " new tick" + (added === 1 ? "" : "s") + (ptName() ? " into " + ptName() : "") + ".");
       } catch (err) {
         setNote("That file is not a progress export.");
       }

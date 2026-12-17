@@ -224,3 +224,43 @@ button.mini { display: inline-flex; align-items: center; gap: 6px; justify-self:
   .rail-logo { background: none; box-shadow: 0 8px 20px rgba(226, 58, 48, 0.4); overflow: hidden; }
   .rail-logo img { display: block; width: 100%; height: 100%; }
 }
+
+/* Playthroughs */
+.pts .pthead { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.pts h2 { margin: 0; font-size: 18px; }
+.pts .ptcount { font-size: 12px; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); }
+.pts .ptsub { margin: 6px 0 14px; font-size: 13.5px; line-height: 1.5; }
+.pts .ptlist { border: 0; list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 10px; }
+.pt { display: flex; align-items: center; gap: 4px; padding: 6px 8px 6px 6px; border-radius: 20px; border: 1px solid var(--line); background: var(--bg); transition: border-color 0.15s, background 0.15s; }
+.pts .ptpick { box-shadow: none; transform: none; width: auto; flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; padding: 4px; margin: 0; border: 0; background: none; color: var(--fg); text-align: left; font: inherit; cursor: pointer; border-radius: 16px; }
+.ptava { flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; font-size: 17px; font-weight: 700; color: var(--muted); background: var(--surface); border: 1px solid var(--line); }
+.ptname { min-width: 0; display: grid; gap: 2px; }
+.ptname b { font-size: 15px; overflow-wrap: anywhere; }
+.ptname small { font-size: 12px; color: var(--muted); }
+.ptacts { flex: none; display: flex; gap: 2px; }
+.pts .ptbtn { display: grid; place-items: center; min-width: 38px; height: 38px; margin: 0; padding: 0 8px; border: 0; border-radius: 12px; background: none; color: var(--muted); font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+.pts .ptbtn:hover { background: rgba(255, 255, 255, 0.06); color: var(--fg); }
+.pts .ptbtn.del.sure { background: rgba(255, 138, 92, 0.16); color: var(--rust); }
+.pt.on { border-color: transparent; background: linear-gradient(135deg, #7d1814, #e23a30); box-shadow: 0 8px 22px -8px rgba(226, 58, 48, 0.55); }
+.pt.on .ptava { color: #fff; background: rgba(255, 255, 255, 0.18); border-color: rgba(255, 255, 255, 0.3); }
+.pt.on .ptname small { color: rgba(255, 255, 255, 0.85); }
+.pts .pt.on .ptbtn { color: rgba(255, 255, 255, 0.8); }
+.pts .pt.on .pts .ptbtn:hover { background: rgba(255, 255, 255, 0.16); color: #fff; }
+.pt.editing { padding: 10px; }
+.pt.editing form { flex: 1; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.pt.editing input { flex: 1 1 140px; }
+.pts .ptnew { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; margin: 0; padding: 13px; border-radius: 20px; border: 1.5px dashed var(--line); background: none; color: var(--fg); font: inherit; font-size: 14.5px; font-weight: 600; cursor: pointer; }
+.pts .ptnew:hover { border-color: var(--accent); }
+.ptadd { display: grid; gap: 14px; padding: 16px; border-radius: 20px; border: 1px solid var(--line); background: var(--bg); }
+.ptlabel { display: grid; gap: 8px; font-size: 12.5px; font-weight: 600; letter-spacing: 0.03em; color: var(--muted); }
+.ptplat { display: flex; flex-wrap: wrap; gap: 8px; margin-top: -4px; }
+.pts .ptchip { margin: 0; padding: 10px 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+.pts .ptchip[aria-pressed="true"] { border-color: transparent; background: linear-gradient(135deg, #8f1d18, var(--accent)); color: #fff; }
+.ptgo { display: flex; gap: 10px; }
+.ptgo button { flex: 1; margin: 0; white-space: nowrap; }
+.ptgo button:not(.primary) { flex: 0 0 34%; }
+.pts input { font: inherit; font-size: 16px; font-weight: 400; color: var(--fg); background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 11px 14px; width: 100%; min-width: 0; }
+.pts input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(226, 58, 48, 0.25); }
+.pts .mini { margin-top: 0; }
+.pts .ptpick:hover, .pts .ptpick:disabled { background: none; box-shadow: none; }
+.pts .ptbtn, .pts .ptnew, .pts .ptchip { box-shadow: none; }
